@@ -1,0 +1,9 @@
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name DEVICE EP2C20F484C7
+set_global_assignment -name TOP_LEVEL_ENTITY cordic_hyp
+set_global_assignment -name VHDL_FILE ../src/cordic_hyp_pkg.vhd
+set_global_assignment -name VHDL_FILE ../src/cordic_hyp.vhd
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output
+set_global_assignment -name SDC_FILE cordic_hyp.sdc
+
+set_global_assignment -name LAST_QUARTUS_VERSION "13.0 SP1"

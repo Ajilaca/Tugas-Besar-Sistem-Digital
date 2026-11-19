@@ -1,0 +1,19 @@
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name DEVICE EP2C20F484C7
+set_global_assignment -name TOP_LEVEL_ENTITY cordic_uart_top
+set_global_assignment -name VHDL_FILE ../src/cordic_hyp_pkg.vhd
+set_global_assignment -name VHDL_FILE ../src/cordic_hyp.vhd
+set_global_assignment -name VHDL_FILE ../src/uart_rx.vhd
+set_global_assignment -name VHDL_FILE ../src/uart_tx.vhd
+set_global_assignment -name VHDL_FILE ../src/cordic_uart_top.vhd
+set_global_assignment -name SDC_FILE cu_100.sdc
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY out_100
+# ---- PIN ASSIGNMENTS: isi sesuai board Anda (lihat manual board) ----
+# set_location_assignment PIN_xxx -to clk
+# set_location_assignment PIN_xxx -to rst_n
+# set_location_assignment PIN_xxx -to uart_rx
+# set_location_assignment PIN_xxx -to uart_tx
+# set_location_assignment PIN_xxx -to led[0]
+# set_location_assignment PIN_xxx -to led[1]
+
+set_global_assignment -name LAST_QUARTUS_VERSION "13.0 SP1"
