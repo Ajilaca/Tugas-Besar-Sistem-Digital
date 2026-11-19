@@ -1,16 +1,16 @@
 # Quartus: hasil generate (bisa dibuat ulang dengan compile)
-cordic_hyp/quartus/db/
-cordic_hyp/quartus/incremental_db/
-cordic_hyp/quartus/out_*/
-cordic_hyp/quartus/output/
-cordic_hyp/quartus/output_uart/*
+quartus/db/
+quartus/incremental_db/
+quartus/out_*/
+quartus/output/
+quartus/output_uart/*
 # tetap simpan file program siap pakai untuk board
-!cordic_hyp/quartus/output_uart/cordic_uart_top.sof
+!quartus/output_uart/cordic_uart_top.sof
 *.qws
 
 # ModelSim: library kerja dan log (bisa dibuat ulang)
-cordic_hyp/sim13/work/
-cordic_hyp/sim13/transcript
+sim13/work/
+sim13/transcript
 *.wlf
 vsim.wlf
 
