@@ -17,3 +17,5 @@ vsim.wlf
 # Python
 __pycache__/
 *.pyc
+training/.venv/
+training/data/
