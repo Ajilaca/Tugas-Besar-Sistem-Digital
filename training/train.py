@@ -31,9 +31,16 @@ def set_seed(seed: int) -> None:
     torch.cuda.manual_seed_all(seed)
 
 
-def downsize_to_10x10(x: torch.Tensor) -> torch.Tensor:
-    """Deterministically downsize (N, 1, 28, 28) images in [0, 1] to (N, 1, 10, 10)."""
-    return F.interpolate(x, size=(10, 10), mode="bilinear", align_corners=False, antialias=True)
+def downsize_to_10x10_binary(x: torch.Tensor) -> torch.Tensor:
+    """
+    Convert (N, 1, 28, 28) images to strictly binary 10x10 black-and-white {0.0, 1.0}:
+      - black (0.0) if pixel == 0
+      - white (1.0) if pixel > 0
+    Uses nearest-neighbor downsizing so (nearest(x) > 0) == nearest(x > 0), preserving
+    exact {0, 1} values and keeping digit loops/holes crisp at 10x10 resolution.
+    """
+    x_bin = (x > 0).float()
+    return F.interpolate(x_bin, size=(10, 10), mode="nearest")
 
 
 def gpu_random_affine_28x28(
@@ -43,7 +50,7 @@ def gpu_random_affine_28x28(
     scale_range: tuple[float, float] = (0.90, 1.10),
     max_shear_deg: float = 6.0,
 ) -> torch.Tensor:
-    """Apply fast batched random affine augmentation on (B, 1, 28, 28) GPU tensors."""
+    """Apply fast batched random affine augmentation on binary (B, 1, 28, 28) GPU tensors."""
     bsz = x.size(0)
     device = x.device
     dtype = x.dtype
@@ -69,7 +76,7 @@ def gpu_random_affine_28x28(
     theta[:, 1, 2] = ty
 
     grid = F.affine_grid(theta, size=x.size(), align_corners=False)
-    return F.grid_sample(x, grid, mode="bilinear", padding_mode="zeros", align_corners=False)
+    return F.grid_sample(x, grid, mode="nearest", padding_mode="zeros", align_corners=False)
 
 
 @torch.no_grad()
@@ -116,12 +123,12 @@ def refresh_bn_stats(model: nn.Module, x_train_10: torch.Tensor, batch_size: int
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Train ResNet-32 on 10x10 downsized MNIST")
-    parser.add_argument("--epochs", type=int, default=75, help="Total training epochs")
+    parser.add_argument("--epochs", type=int, default=90, help="Total training epochs")
     parser.add_argument("--batch-size", type=int, default=256, help="Mini-batch size")
     parser.add_argument("--lr", type=float, default=0.15, help="Peak learning rate for SGD")
-    parser.add_argument("--weight-decay", type=float, default=5e-4, help="Weight decay")
+    parser.add_argument("--weight-decay", type=float, default=3e-4, help="Weight decay")
     parser.add_argument("--warmup-epochs", type=int, default=5, help="Linear LR warmup epochs")
-    parser.add_argument("--label-smoothing", type=float, default=0.05, help="Cross-entropy label smoothing")
+    parser.add_argument("--label-smoothing", type=float, default=0.02, help="Cross-entropy label smoothing")
     parser.add_argument("--ema-decay", type=float, default=0.996, help="EMA weight decay")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
     parser.add_argument("--target-acc", type=float, default=99.10, help="Target minimum test accuracy (%)")
@@ -152,23 +159,24 @@ def main() -> None:
 
     t_start = time.time()
 
-    # Preload full dataset onto GPU (~188 MB VRAM total for float32 28x28)
-    x_train_28 = (train_ds.data.float().unsqueeze(1) / 255.0).to(device)
+    # Preload full binary dataset onto GPU: 0.0 (black) if pixel == 0, 1.0 (white) if pixel > 0
+    x_train_28 = (train_ds.data.unsqueeze(1) > 0).float().to(device)
     y_train = train_ds.targets.long().to(device)
-    x_test_28 = (test_ds.data.float().unsqueeze(1) / 255.0).to(device)
+    x_test_28 = (test_ds.data.unsqueeze(1) > 0).float().to(device)
     y_test = test_ds.targets.long().to(device)
 
-    # Compute exact 10x10 normalization statistics from training split
+    # Strict binary {0.0, 1.0} 10x10 input (no floating-point input normalization; FPGA-friendly)
     with torch.no_grad():
-        x_train_10_clean = downsize_to_10x10(x_train_28)
-        norm_mean = float(x_train_10_clean.mean().item())
-        norm_std = float(x_train_10_clean.std().item())
-        x_train_10_norm = (x_train_10_clean - norm_mean) / norm_std
-        x_test_10_norm = (downsize_to_10x10(x_test_28) - norm_mean) / norm_std
+        x_train_10_bin = downsize_to_10x10_binary(x_train_28)
+        x_test_10_bin = downsize_to_10x10_binary(x_test_28)
+        white_frac = float(x_train_10_bin.mean().item())
+        norm_mean = 0.0
+        norm_std = 1.0
 
     print(
-        f"MNIST 10x10 prepared | train={tuple(x_train_10_norm.shape)} | test={tuple(x_test_10_norm.shape)} | "
-        f"mean={norm_mean:.6f}, std={norm_std:.6f}"
+        f"MNIST 10x10 BINARY {{0, 1}} prepared | train={tuple(x_train_10_bin.shape)} | "
+        f"test={tuple(x_test_10_bin.shape)} | white_pixel_fraction={white_frac:.4f} | "
+        f"unique_vals={torch.unique(x_test_10_bin).tolist()}"
     )
 
     model = build_resnet32(num_classes=10, zero_init_residual=True).to(device)
@@ -213,8 +221,13 @@ def main() -> None:
         running_loss = 0.0
         running_correct = 0
 
-        # Slightly decay augmentation in the final 15% of epochs for sharp convergence on exact 10x10 distribution
-        aug_scale = 1.0 if epoch <= int(args.epochs * 0.85) else 0.5
+        # Taper light augmentation tailored to coarse 10x10 binary grids, finishing clean
+        if epoch <= int(args.epochs * 0.70):
+            aug_scale = 1.0
+        elif epoch <= int(args.epochs * 0.90):
+            aug_scale = 0.5
+        else:
+            aug_scale = 0.0
 
         for start in range(0, n_train, args.batch_size):
             idx = perm[start : start + args.batch_size]
@@ -222,14 +235,17 @@ def main() -> None:
             yb = y_train[idx]
 
             with torch.no_grad():
-                xb_aug = gpu_random_affine_28x28(
-                    xb_28,
-                    max_deg=10.0 * aug_scale,
-                    max_translate=0.08 * aug_scale,
-                    scale_range=(1.0 - 0.10 * aug_scale, 1.0 + 0.10 * aug_scale),
-                    max_shear_deg=6.0 * aug_scale,
-                )
-                xb_10 = (downsize_to_10x10(xb_aug) - norm_mean) / norm_std
+                if aug_scale > 0.0:
+                    xb_aug = gpu_random_affine_28x28(
+                        xb_28,
+                        max_deg=6.0 * aug_scale,
+                        max_translate=0.045 * aug_scale,
+                        scale_range=(1.0 - 0.05 * aug_scale, 1.0 + 0.05 * aug_scale),
+                        max_shear_deg=3.0 * aug_scale,
+                    )
+                    xb_10 = downsize_to_10x10_binary(xb_aug)
+                else:
+                    xb_10 = x_train_10_bin[idx]
 
             optimizer.zero_grad(set_to_none=True)
             logits = model(xb_10)
@@ -245,8 +261,8 @@ def main() -> None:
 
         train_loss = running_loss / n_train
         train_acc = 100.0 * running_correct / n_train
-        test_loss, test_acc = evaluate(model, x_test_10_norm, y_test)
-        ema_loss, ema_acc = evaluate(ema_model, x_test_10_norm, y_test)
+        test_loss, test_acc = evaluate(model, x_test_10_bin, y_test)
+        ema_loss, ema_acc = evaluate(ema_model, x_test_10_bin, y_test)
 
         improved = ""
         if test_acc > best_acc:
@@ -285,10 +301,10 @@ def main() -> None:
                 flush=True,
             )
 
-    # Also test BN-refreshed EMA model on clean 10x10 training distribution
+    # Also test BN-refreshed EMA model on clean 10x10 binary training distribution
     ema_bn_candidate = copy.deepcopy(ema_model)
-    refresh_bn_stats(ema_bn_candidate, x_train_10_norm)
-    _, ema_bn_acc = evaluate(ema_bn_candidate, x_test_10_norm, y_test)
+    refresh_bn_stats(ema_bn_candidate, x_train_10_bin)
+    _, ema_bn_acc = evaluate(ema_bn_candidate, x_test_10_bin, y_test)
     print(f"Final EMA with clean 10x10 BN refresh test_acc={ema_bn_acc:.2f}%")
     if ema_bn_acc > best_acc:
         best_acc = ema_bn_acc
@@ -300,8 +316,8 @@ def main() -> None:
     assert best_state_dict is not None
     best_bn_candidate = build_resnet32(num_classes=10, zero_init_residual=False).to(device)
     best_bn_candidate.load_state_dict(best_state_dict)
-    refresh_bn_stats(best_bn_candidate, x_train_10_norm)
-    _, best_bn_acc = evaluate(best_bn_candidate, x_test_10_norm, y_test)
+    refresh_bn_stats(best_bn_candidate, x_train_10_bin)
+    _, best_bn_acc = evaluate(best_bn_candidate, x_test_10_bin, y_test)
     print(f"Best checkpoint with clean 10x10 BN refresh test_acc={best_bn_acc:.2f}%")
     if best_bn_acc > best_acc:
         best_acc = best_bn_acc
@@ -320,7 +336,8 @@ def main() -> None:
         "metadata": {
             "architecture": "ResNet-32 (6n+2, n=5, Option B 1x1 projection shortcuts)",
             "input_size": [1, 10, 10],
-            "downsize_method": "torch.nn.functional.interpolate(size=(10, 10), mode='bilinear', align_corners=False, antialias=True)",
+            "pixel_mode": "binary_black_and_white (0 if pixel == 0 else 1)",
+            "downsize_method": "F.interpolate((x > 0).float(), size=(10, 10), mode='nearest')  # identical to (F.interpolate(x, size=(10, 10), mode='nearest') > 0).float()",
             "normalization": {"mean": norm_mean, "std": norm_std},
             "epochs": args.epochs,
             "batch_size": args.batch_size,

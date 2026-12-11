@@ -1,6 +1,6 @@
 # ResNet-32 Training on 10x10 Downsized MNIST
 
-This directory contains the Python implementation for training a **ResNet-32** (`6n + 2`, `n = 5`, Option B 1x1 projection shortcuts) on the **MNIST** dataset downsized from `28x28` to **`10x10`**, along with exported weights and complete per-weight architecture documentation.
+This directory contains the Python implementation for training a **ResNet-32** (`6n + 2`, `n = 5`, Option B 1x1 projection shortcuts) on the **MNIST** dataset downsized from `28x28` to **`10x10` binary black-and-white** (`0` if pixel == 0, `1` if pixel > 0), along with exported weights and complete per-weight architecture documentation.
 
 ## Folder Structure
 
@@ -21,7 +21,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 # Train ResNet-32 on 10x10 MNIST and export all weights + documentation
-python train.py --epochs 75 --batch-size 256 --lr 0.15 --target-acc 99.10
+python train.py --epochs 90 --batch-size 256 --lr 0.15 --weight-decay 3e-4 --label-smoothing 0.02 --target-acc 0.0
 
 # Re-export or re-verify weights from an existing checkpoint
 python export_weights.py

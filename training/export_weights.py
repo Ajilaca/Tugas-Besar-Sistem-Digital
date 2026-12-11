@@ -31,7 +31,7 @@ def _describe_tensor(key: str, shape: tuple[int, ...]) -> dict[str, Any]:
             "output_shape": "(16, 10, 10)",
             "role": (
                 "Initial 3x3 stem convolution filters extracting 16 low-level spatial features "
-                "(edges, strokes, curves) directly from the 10x10 grayscale MNIST input. "
+                "(edges, strokes, curves) directly from the 10x10 binary black-and-white {0, 1} MNIST input. "
                 "Tensor layout: [out_channels=16, in_channels=1, kH=3, kW=3]."
             ),
         }
@@ -285,7 +285,7 @@ def export_all_weights(
 
     manifest = {
         "model": "ResNet-32 (6n+2, n=5, Option B 1x1 projection shortcuts)",
-        "dataset": "MNIST downsized to 10x10 (bilinear antialiased)",
+        "dataset": "MNIST downsized to 10x10 binary black-and-white (0 if pixel == 0 else 1, nearest)",
         "input_shape": [1, 10, 10],
         "num_classes": 10,
         "total_exported_tensors": len(manifest_entries),
@@ -320,11 +320,11 @@ def verify_exported_npz(npz_path: Path, data_dir: Path, mean: float, std: float)
     model.eval()
 
     test_ds = datasets.MNIST(root=str(data_dir), train=False, download=False)
-    x_test = test_ds.data.float().unsqueeze(1) / 255.0  # (10000, 1, 28, 28)
+    x_test = (test_ds.data.unsqueeze(1) > 0).float()  # (10000, 1, 28, 28) in {0.0, 1.0}
     y_test = test_ds.targets.long()
 
     with torch.no_grad():
-        x_10 = F.interpolate(x_test, size=(10, 10), mode="bilinear", align_corners=False, antialias=True)
+        x_10 = F.interpolate(x_test, size=(10, 10), mode="nearest")
         x_10 = (x_10 - mean) / std
         correct = 0
         batch_size = 512
@@ -358,9 +358,9 @@ def _render_markdown(manifest: dict[str, Any]) -> str:
     lines.append("| Property | Value |")
     lines.append("|---|---|")
     lines.append(f"| Architecture | `{manifest['model']}` |")
-    lines.append("| Input Tensor | `(1, 10, 10)` grayscale MNIST downsized from `28x28` via antialiased bilinear interpolation |")
+    lines.append("| Input Tensor | `(1, 10, 10)` binary black-and-white MNIST (`0` if pixel == 0, `1` if pixel > 0), downsized from `28x28` via nearest-neighbor |")
     if norm:
-        lines.append(f"| Normalization | `(x - {norm['mean']:.6f}) / {norm['std']:.6f}` (computed on 10x10 MNIST training set, `x in [0, 1]`) |")
+        lines.append(f"| Input Scaling | Raw binary `{{0.0, 1.0}}` (`mean={norm['mean']:.1f}, std={norm['std']:.1f}` — no floating-point input normalization required) |")
     lines.append(f"| Trainable Parameters | **{manifest['total_trainable_parameters']:,}** (`float32`) |")
     lines.append(f"| BatchNorm Inference Buffers (`running_mean`, `running_var`) | **{manifest['total_bn_inference_buffer_elements']:,}** (`float32`) |")
     lines.append(f"| Total Exported Inference Floats | **{manifest['total_inference_floats']:,}** ({manifest['total_exported_tensors']} tensors) |")
