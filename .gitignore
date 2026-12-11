@@ -19,3 +19,6 @@ __pycache__/
 *.pyc
 training/.venv/
 training/data/
+
+
+.vscode/
