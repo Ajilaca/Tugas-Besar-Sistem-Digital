@@ -1,0 +1,537 @@
+{
+  "model": "FoldedTinyResNet8 (4 -> 8 -> 16, BatchNorm pre-folded into Conv weights & biases)",
+  "total_tensors": 20,
+  "total_weights": 4964,
+  "total_biases": 94,
+  "total_parameters": 5058,
+  "weight_range": {
+    "min": -13.734070777893066,
+    "max": 15.70361328125
+  },
+  "bias_range": {
+    "min": -0.4902586340904236,
+    "max": 2.492264986038208
+  },
+  "metadata": {
+    "architecture": "Tiny ResNet-8 (4 -> 8 -> 16, BN pre-folded)",
+    "input_size": [
+      1,
+      10,
+      10
+    ],
+    "input_range": "[0.0, 1.0] grayscale (antialiased bilinear from 28x28, no normalization)",
+    "epochs": 180,
+    "batch_size": 256,
+    "lr": 0.1,
+    "weight_decay": 0.0005,
+    "seed": 42,
+    "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "training_time_seconds": 607.2083280086517,
+    "best_epoch": 169,
+    "best_source": "raw",
+    "unfolded_test_accuracy_pct": 99.1,
+    "folded_test_accuracy_pct": 99.1,
+    "max_fold_logit_diff": 5.345791578292847e-06,
+    "fp32_max_abs_activation": 10.519830703735352
+  },
+  "quantization_benchmarks": [
+    {
+      "config": "FP32 (reference)",
+      "input_bits": 32,
+      "weight_bits": 32,
+      "weight_format": "FP32",
+      "act_bits": 32,
+      "act_format": "FP32",
+      "weight_dffs": 161856,
+      "test_accuracy_pct": 99.1,
+      "max_abs_activation": 10.5198
+    },
+    {
+      "config": "8-bit W:Q5.3, 8-bit A:Q5.3 (8b in)",
+      "input_bits": 8,
+      "weight_bits": 8,
+      "weight_format": "Q5.3",
+      "act_bits": 8,
+      "act_format": "Q5.3",
+      "weight_dffs": 40464,
+      "test_accuracy_pct": 90.07,
+      "max_abs_activation": 14.375
+    },
+    {
+      "config": "8-bit W:Q5.3, 12-bit A:Q5.7 (8b in)",
+      "input_bits": 8,
+      "weight_bits": 8,
+      "weight_format": "Q5.3",
+      "act_bits": 12,
+      "act_format": "Q5.7",
+      "weight_dffs": 40464,
+      "test_accuracy_pct": 94.06,
+      "max_abs_activation": 12.0703
+    },
+    {
+      "config": "9-bit W:Q5.4, 9-bit A:Q5.4 (8b in)",
+      "input_bits": 8,
+      "weight_bits": 9,
+      "weight_format": "Q5.4",
+      "act_bits": 9,
+      "act_format": "Q5.4",
+      "weight_dffs": 45522,
+      "test_accuracy_pct": 98.3,
+      "max_abs_activation": 11.1875
+    },
+    {
+      "config": "10-bit W:Q5.5, 12-bit A:Q5.7 (8b in)",
+      "input_bits": 8,
+      "weight_bits": 10,
+      "weight_format": "Q5.5",
+      "act_bits": 12,
+      "act_format": "Q5.7",
+      "weight_dffs": 50580,
+      "test_accuracy_pct": 98.98,
+      "max_abs_activation": 10.875
+    },
+    {
+      "config": "12-bit W:Q5.7, 12-bit A:Q5.7 (8b in)",
+      "input_bits": 8,
+      "weight_bits": 12,
+      "weight_format": "Q5.7",
+      "act_bits": 12,
+      "act_format": "Q5.7",
+      "weight_dffs": 60696,
+      "test_accuracy_pct": 99.03,
+      "max_abs_activation": 10.2891
+    },
+    {
+      "config": "12-bit W:Q5.7, 12-bit A:Q5.7 (4b in)",
+      "input_bits": 4,
+      "weight_bits": 12,
+      "weight_format": "Q5.7",
+      "act_bits": 12,
+      "act_format": "Q5.7",
+      "weight_dffs": 60696,
+      "test_accuracy_pct": 98.91,
+      "max_abs_activation": 9.9531
+    },
+    {
+      "config": "16-bit W:Q5.11, 16-bit A:Q5.11 (8b in)",
+      "input_bits": 8,
+      "weight_bits": 16,
+      "weight_format": "Q5.11",
+      "act_bits": 16,
+      "act_format": "Q5.11",
+      "weight_dffs": 80928,
+      "test_accuracy_pct": 99.12,
+      "max_abs_activation": 10.626
+    }
+  ],
+  "tensors": [
+    {
+      "key": "conv1.weight",
+      "npy_file": "layers/conv1__weight.npy",
+      "csv_file": "layers/conv1__weight.csv",
+      "type": "weight",
+      "stage": "Stem",
+      "layer_position": "Layer 1 / 8",
+      "shape": [
+        4,
+        1,
+        3,
+        3
+      ],
+      "num_elements": 36,
+      "input_shape": "(1, 10, 10)",
+      "output_shape": "(4, 10, 10)",
+      "min": -2.0469908714294434,
+      "max": 1.4898560047149658,
+      "mean": -0.08516046404838562,
+      "std": 0.7647465467453003,
+      "role": "BN-folded 3x3 stem conv filters extracting 4 base features from 10x10 input. Layout [4, 1, 3, 3]."
+    },
+    {
+      "key": "conv1.bias",
+      "npy_file": "layers/conv1__bias.npy",
+      "csv_file": "layers/conv1__bias.csv",
+      "type": "bias",
+      "stage": "Stem",
+      "layer_position": "Layer 1 / 8",
+      "shape": [
+        4
+      ],
+      "num_elements": 4,
+      "input_shape": "(4, 10, 10)",
+      "output_shape": "(4, 10, 10)",
+      "min": -0.016399145126342773,
+      "max": 0.37923818826675415,
+      "mean": 0.21015211939811707,
+      "std": 0.15878881514072418,
+      "role": "BN-folded bias added per channel after conv1, immediately before ReLU."
+    },
+    {
+      "key": "layer1.conv1.weight",
+      "npy_file": "layers/layer1__conv1__weight.npy",
+      "csv_file": "layers/layer1__conv1__weight.csv",
+      "type": "weight",
+      "stage": "Stage 1 (4->4)",
+      "layer_position": "Layer 2 / 8",
+      "shape": [
+        4,
+        4,
+        3,
+        3
+      ],
+      "num_elements": 144,
+      "input_shape": "(4, 10, 10)",
+      "output_shape": "(4, 10, 10)",
+      "min": -0.8894361257553101,
+      "max": 0.7164081931114197,
+      "mean": -0.015419953502714634,
+      "std": 0.336152583360672,
+      "role": "BN-folded first 3x3 conv of Stage 1 residual block (stride=1, pad=1). Layout [4, 4, 3, 3]."
+    },
+    {
+      "key": "layer1.conv1.bias",
+      "npy_file": "layers/layer1__conv1__bias.npy",
+      "csv_file": "layers/layer1__conv1__bias.csv",
+      "type": "bias",
+      "stage": "Stage 1 (4->4)",
+      "layer_position": "Layer 2 / 8",
+      "shape": [
+        4
+      ],
+      "num_elements": 4,
+      "input_shape": "(4, 10, 10)",
+      "output_shape": "(4, 10, 10)",
+      "min": -0.08523842692375183,
+      "max": 0.3424924612045288,
+      "mean": 0.1127687469124794,
+      "std": 0.16351260244846344,
+      "role": "BN-folded bias for layer1.conv1 before inner ReLU."
+    },
+    {
+      "key": "layer1.conv2.weight",
+      "npy_file": "layers/layer1__conv2__weight.npy",
+      "csv_file": "layers/layer1__conv2__weight.csv",
+      "type": "weight",
+      "stage": "Stage 1 (4->4)",
+      "layer_position": "Layer 3 / 8",
+      "shape": [
+        4,
+        4,
+        3,
+        3
+      ],
+      "num_elements": 144,
+      "input_shape": "(4, 10, 10)",
+      "output_shape": "(4, 10, 10)",
+      "min": -1.3555219173431396,
+      "max": 0.8180550336837769,
+      "mean": -0.03129543736577034,
+      "std": 0.33146893978118896,
+      "role": "BN-folded second 3x3 conv of Stage 1 residual block (stride=1, pad=1). Output added to identity skip x before ReLU. Layout [4, 4, 3, 3]."
+    },
+    {
+      "key": "layer1.conv2.bias",
+      "npy_file": "layers/layer1__conv2__bias.npy",
+      "csv_file": "layers/layer1__conv2__bias.csv",
+      "type": "bias",
+      "stage": "Stage 1 (4->4)",
+      "layer_position": "Layer 3 / 8",
+      "shape": [
+        4
+      ],
+      "num_elements": 4,
+      "input_shape": "(4, 10, 10)",
+      "output_shape": "(4, 10, 10)",
+      "min": -0.16658788919448853,
+      "max": 0.3553304076194763,
+      "mean": 0.06850990653038025,
+      "std": 0.18962322175502777,
+      "role": "BN-folded bias for layer1.conv2 before residual addition (+ x) and ReLU."
+    },
+    {
+      "key": "layer2.conv1.weight",
+      "npy_file": "layers/layer2__conv1__weight.npy",
+      "csv_file": "layers/layer2__conv1__weight.csv",
+      "type": "weight",
+      "stage": "Stage 2 (4->8)",
+      "layer_position": "Layer 4 / 8",
+      "shape": [
+        8,
+        4,
+        3,
+        3
+      ],
+      "num_elements": 288,
+      "input_shape": "(4, 10, 10)",
+      "output_shape": "(8, 5, 5)",
+      "min": -0.48697617650032043,
+      "max": 0.33595597743988037,
+      "mean": -0.014948124997317791,
+      "std": 0.1319083422422409,
+      "role": "BN-folded first 3x3 conv of Stage 2 (stride=2, pad=1): downsamples 10x10 -> 5x5 and doubles channels 4 -> 8. Layout [8, 4, 3, 3]."
+    },
+    {
+      "key": "layer2.conv1.bias",
+      "npy_file": "layers/layer2__conv1__bias.npy",
+      "csv_file": "layers/layer2__conv1__bias.csv",
+      "type": "bias",
+      "stage": "Stage 2 (4->8)",
+      "layer_position": "Layer 4 / 8",
+      "shape": [
+        8
+      ],
+      "num_elements": 8,
+      "input_shape": "(8, 5, 5)",
+      "output_shape": "(8, 5, 5)",
+      "min": -0.2765215337276459,
+      "max": 1.093180537223816,
+      "mean": 0.27666038274765015,
+      "std": 0.3779153525829315,
+      "role": "BN-folded bias for layer2.conv1 before inner ReLU."
+    },
+    {
+      "key": "layer2.conv2.weight",
+      "npy_file": "layers/layer2__conv2__weight.npy",
+      "csv_file": "layers/layer2__conv2__weight.csv",
+      "type": "weight",
+      "stage": "Stage 2 (4->8)",
+      "layer_position": "Layer 5 / 8",
+      "shape": [
+        8,
+        8,
+        3,
+        3
+      ],
+      "num_elements": 576,
+      "input_shape": "(8, 5, 5)",
+      "output_shape": "(8, 5, 5)",
+      "min": -0.7212758660316467,
+      "max": 0.667616605758667,
+      "mean": -0.010241947136819363,
+      "std": 0.21079790592193604,
+      "role": "BN-folded second 3x3 conv of Stage 2 (stride=1, pad=1). Output added to layer2.shortcut before ReLU. Layout [8, 8, 3, 3]."
+    },
+    {
+      "key": "layer2.conv2.bias",
+      "npy_file": "layers/layer2__conv2__bias.npy",
+      "csv_file": "layers/layer2__conv2__bias.csv",
+      "type": "bias",
+      "stage": "Stage 2 (4->8)",
+      "layer_position": "Layer 5 / 8",
+      "shape": [
+        8
+      ],
+      "num_elements": 8,
+      "input_shape": "(8, 5, 5)",
+      "output_shape": "(8, 5, 5)",
+      "min": -0.4902586340904236,
+      "max": 0.840815007686615,
+      "mean": 0.2551925778388977,
+      "std": 0.43169471621513367,
+      "role": "BN-folded bias for layer2.conv2 before residual addition (+ shortcut) and ReLU."
+    },
+    {
+      "key": "layer2.shortcut.weight",
+      "npy_file": "layers/layer2__shortcut__weight.npy",
+      "csv_file": "layers/layer2__shortcut__weight.csv",
+      "type": "weight",
+      "stage": "Stage 2 (4->8)",
+      "layer_position": "Shortcut (L4-L5)",
+      "shape": [
+        8,
+        4,
+        1,
+        1
+      ],
+      "num_elements": 32,
+      "input_shape": "(4, 10, 10)",
+      "output_shape": "(8, 5, 5)",
+      "min": -0.19220994412899017,
+      "max": 0.17471545934677124,
+      "mean": -0.016878433525562286,
+      "std": 0.07343761622905731,
+      "role": "BN-folded 1x1 projection shortcut (stride=2, pad=0) aligning skip input (4,10,10) -> (8,5,5). Layout [8, 4, 1, 1]."
+    },
+    {
+      "key": "layer2.shortcut.bias",
+      "npy_file": "layers/layer2__shortcut__bias.npy",
+      "csv_file": "layers/layer2__shortcut__bias.csv",
+      "type": "bias",
+      "stage": "Stage 2 (4->8)",
+      "layer_position": "Shortcut (L4-L5)",
+      "shape": [
+        8
+      ],
+      "num_elements": 8,
+      "input_shape": "(8, 5, 5)",
+      "output_shape": "(8, 5, 5)",
+      "min": 0.038538895547389984,
+      "max": 0.1642000824213028,
+      "mean": 0.09655559062957764,
+      "std": 0.03525390848517418,
+      "role": "BN-folded bias for layer2.shortcut before elementwise addition with layer2.conv2."
+    },
+    {
+      "key": "layer3.conv1.weight",
+      "npy_file": "layers/layer3__conv1__weight.npy",
+      "csv_file": "layers/layer3__conv1__weight.csv",
+      "type": "weight",
+      "stage": "Stage 3 (8->16)",
+      "layer_position": "Layer 6 / 8",
+      "shape": [
+        16,
+        8,
+        3,
+        3
+      ],
+      "num_elements": 1152,
+      "input_shape": "(8, 5, 5)",
+      "output_shape": "(16, 3, 3)",
+      "min": -0.5360363721847534,
+      "max": 0.3648872375488281,
+      "mean": -0.019084377214312553,
+      "std": 0.1172984391450882,
+      "role": "BN-folded first 3x3 conv of Stage 3 (stride=2, pad=1): downsamples 5x5 -> 3x3 and doubles channels 8 -> 16. Layout [16, 8, 3, 3]."
+    },
+    {
+      "key": "layer3.conv1.bias",
+      "npy_file": "layers/layer3__conv1__bias.npy",
+      "csv_file": "layers/layer3__conv1__bias.csv",
+      "type": "bias",
+      "stage": "Stage 3 (8->16)",
+      "layer_position": "Layer 6 / 8",
+      "shape": [
+        16
+      ],
+      "num_elements": 16,
+      "input_shape": "(16, 3, 3)",
+      "output_shape": "(16, 3, 3)",
+      "min": -0.43104439973831177,
+      "max": 0.4594365358352661,
+      "mean": -0.09945212304592133,
+      "std": 0.24133871495723724,
+      "role": "BN-folded bias for layer3.conv1 before inner ReLU."
+    },
+    {
+      "key": "layer3.conv2.weight",
+      "npy_file": "layers/layer3__conv2__weight.npy",
+      "csv_file": "layers/layer3__conv2__weight.csv",
+      "type": "weight",
+      "stage": "Stage 3 (8->16)",
+      "layer_position": "Layer 7 / 8",
+      "shape": [
+        16,
+        16,
+        3,
+        3
+      ],
+      "num_elements": 2304,
+      "input_shape": "(16, 3, 3)",
+      "output_shape": "(16, 3, 3)",
+      "min": -13.734070777893066,
+      "max": 15.70361328125,
+      "mean": -1.072173833847046,
+      "std": 2.5733165740966797,
+      "role": "BN-folded second 3x3 conv of Stage 3 (stride=1, pad=1). Output added to layer3.shortcut before ReLU. Layout [16, 16, 3, 3]."
+    },
+    {
+      "key": "layer3.conv2.bias",
+      "npy_file": "layers/layer3__conv2__bias.npy",
+      "csv_file": "layers/layer3__conv2__bias.csv",
+      "type": "bias",
+      "stage": "Stage 3 (8->16)",
+      "layer_position": "Layer 7 / 8",
+      "shape": [
+        16
+      ],
+      "num_elements": 16,
+      "input_shape": "(16, 3, 3)",
+      "output_shape": "(16, 3, 3)",
+      "min": 0.9062914848327637,
+      "max": 2.492264986038208,
+      "mean": 1.769007682800293,
+      "std": 0.43811774253845215,
+      "role": "BN-folded bias for layer3.conv2 before residual addition (+ shortcut) and ReLU."
+    },
+    {
+      "key": "layer3.shortcut.weight",
+      "npy_file": "layers/layer3__shortcut__weight.npy",
+      "csv_file": "layers/layer3__shortcut__weight.csv",
+      "type": "weight",
+      "stage": "Stage 3 (8->16)",
+      "layer_position": "Shortcut (L6-L7)",
+      "shape": [
+        16,
+        8,
+        1,
+        1
+      ],
+      "num_elements": 128,
+      "input_shape": "(8, 5, 5)",
+      "output_shape": "(16, 3, 3)",
+      "min": -0.917979896068573,
+      "max": 0.4880276322364807,
+      "mean": -0.025858087465167046,
+      "std": 0.20384244620800018,
+      "role": "BN-folded 1x1 projection shortcut (stride=2, pad=0) aligning skip input (8,5,5) -> (16,3,3). Layout [16, 8, 1, 1]."
+    },
+    {
+      "key": "layer3.shortcut.bias",
+      "npy_file": "layers/layer3__shortcut__bias.npy",
+      "csv_file": "layers/layer3__shortcut__bias.csv",
+      "type": "bias",
+      "stage": "Stage 3 (8->16)",
+      "layer_position": "Shortcut (L6-L7)",
+      "shape": [
+        16
+      ],
+      "num_elements": 16,
+      "input_shape": "(16, 3, 3)",
+      "output_shape": "(16, 3, 3)",
+      "min": -0.2094268798828125,
+      "max": 0.7011399269104004,
+      "mean": 0.20463475584983826,
+      "std": 0.2298116832971573,
+      "role": "BN-folded bias for layer3.shortcut before elementwise addition with layer3.conv2."
+    },
+    {
+      "key": "fc.weight",
+      "npy_file": "layers/fc__weight.npy",
+      "csv_file": "layers/fc__weight.csv",
+      "type": "weight",
+      "stage": "Head (FC)",
+      "layer_position": "Layer 8 / 8",
+      "shape": [
+        10,
+        16
+      ],
+      "num_elements": 160,
+      "input_shape": "(16,)",
+      "output_shape": "(10,)",
+      "min": -1.0814565420150757,
+      "max": 1.4928958415985107,
+      "mean": -1.519918441772461e-06,
+      "std": 0.5015538334846497,
+      "role": "Classifier weight matrix mapping the 16 Global-Average-Pooled features to 10 digit logits (0-9). Layout [10, 16]."
+    },
+    {
+      "key": "fc.bias",
+      "npy_file": "layers/fc__bias.npy",
+      "csv_file": "layers/fc__bias.csv",
+      "type": "bias",
+      "stage": "Head (FC)",
+      "layer_position": "Layer 8 / 8",
+      "shape": [
+        10
+      ],
+      "num_elements": 10,
+      "input_shape": "(10,)",
+      "output_shape": "(10,)",
+      "min": -0.2705601453781128,
+      "max": 0.30079659819602966,
+      "mean": -1.860968723121914e-06,
+      "std": 0.16621670126914978,
+      "role": "Classifier bias vector (10 values, one per digit 0-9)."
+    }
+  ]
+}

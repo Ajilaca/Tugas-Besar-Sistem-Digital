@@ -1,0 +1,398 @@
+{
+  "format": "Signed 12-bit Q5.7 (scale = 128 = 2^7, range [-2048..+2047] = [-16.0..+15.9921875])",
+  "gap_mode": "9-element sum (fc.weight pre-divided by 9 offline)",
+  "max_sum9_q77_int": 3677,
+  "max_sum9_float": 28.7265625,
+  "bit_exact_integer_test_accuracy_pct": 99.04,
+  "total_parameters": 5058,
+  "tensors": [
+    {
+      "key": "conv1.weight",
+      "note": "BN-folded",
+      "shape": [
+        4,
+        1,
+        3,
+        3
+      ],
+      "num_elements": 36,
+      "float_min": -2.0469908714294434,
+      "float_max": 1.4898560047149658,
+      "q57_int_min": -262,
+      "q57_int_max": 191,
+      "files": {
+        "npy": "layers/conv1__weight_q57.npy",
+        "dec": "layers/conv1__weight_q57_dec.txt",
+        "hex": "layers/conv1__weight_q57_hex.txt",
+        "bin": "layers/conv1__weight_q57_bin.txt"
+      }
+    },
+    {
+      "key": "conv1.bias",
+      "note": "BN-folded",
+      "shape": [
+        4
+      ],
+      "num_elements": 4,
+      "float_min": -0.016399145126342773,
+      "float_max": 0.37923818826675415,
+      "q57_int_min": -2,
+      "q57_int_max": 49,
+      "files": {
+        "npy": "layers/conv1__bias_q57.npy",
+        "dec": "layers/conv1__bias_q57_dec.txt",
+        "hex": "layers/conv1__bias_q57_hex.txt",
+        "bin": "layers/conv1__bias_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer1.conv1.weight",
+      "note": "BN-folded",
+      "shape": [
+        4,
+        4,
+        3,
+        3
+      ],
+      "num_elements": 144,
+      "float_min": -0.8894361257553101,
+      "float_max": 0.7164081931114197,
+      "q57_int_min": -114,
+      "q57_int_max": 92,
+      "files": {
+        "npy": "layers/layer1__conv1__weight_q57.npy",
+        "dec": "layers/layer1__conv1__weight_q57_dec.txt",
+        "hex": "layers/layer1__conv1__weight_q57_hex.txt",
+        "bin": "layers/layer1__conv1__weight_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer1.conv1.bias",
+      "note": "BN-folded",
+      "shape": [
+        4
+      ],
+      "num_elements": 4,
+      "float_min": -0.08523842692375183,
+      "float_max": 0.3424924612045288,
+      "q57_int_min": -11,
+      "q57_int_max": 44,
+      "files": {
+        "npy": "layers/layer1__conv1__bias_q57.npy",
+        "dec": "layers/layer1__conv1__bias_q57_dec.txt",
+        "hex": "layers/layer1__conv1__bias_q57_hex.txt",
+        "bin": "layers/layer1__conv1__bias_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer1.conv2.weight",
+      "note": "BN-folded",
+      "shape": [
+        4,
+        4,
+        3,
+        3
+      ],
+      "num_elements": 144,
+      "float_min": -1.3555219173431396,
+      "float_max": 0.8180550336837769,
+      "q57_int_min": -174,
+      "q57_int_max": 105,
+      "files": {
+        "npy": "layers/layer1__conv2__weight_q57.npy",
+        "dec": "layers/layer1__conv2__weight_q57_dec.txt",
+        "hex": "layers/layer1__conv2__weight_q57_hex.txt",
+        "bin": "layers/layer1__conv2__weight_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer1.conv2.bias",
+      "note": "BN-folded",
+      "shape": [
+        4
+      ],
+      "num_elements": 4,
+      "float_min": -0.16658788919448853,
+      "float_max": 0.3553304076194763,
+      "q57_int_min": -21,
+      "q57_int_max": 45,
+      "files": {
+        "npy": "layers/layer1__conv2__bias_q57.npy",
+        "dec": "layers/layer1__conv2__bias_q57_dec.txt",
+        "hex": "layers/layer1__conv2__bias_q57_hex.txt",
+        "bin": "layers/layer1__conv2__bias_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer2.conv1.weight",
+      "note": "BN-folded",
+      "shape": [
+        8,
+        4,
+        3,
+        3
+      ],
+      "num_elements": 288,
+      "float_min": -0.48697617650032043,
+      "float_max": 0.33595597743988037,
+      "q57_int_min": -62,
+      "q57_int_max": 43,
+      "files": {
+        "npy": "layers/layer2__conv1__weight_q57.npy",
+        "dec": "layers/layer2__conv1__weight_q57_dec.txt",
+        "hex": "layers/layer2__conv1__weight_q57_hex.txt",
+        "bin": "layers/layer2__conv1__weight_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer2.conv1.bias",
+      "note": "BN-folded",
+      "shape": [
+        8
+      ],
+      "num_elements": 8,
+      "float_min": -0.2765215337276459,
+      "float_max": 1.093180537223816,
+      "q57_int_min": -35,
+      "q57_int_max": 140,
+      "files": {
+        "npy": "layers/layer2__conv1__bias_q57.npy",
+        "dec": "layers/layer2__conv1__bias_q57_dec.txt",
+        "hex": "layers/layer2__conv1__bias_q57_hex.txt",
+        "bin": "layers/layer2__conv1__bias_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer2.conv2.weight",
+      "note": "BN-folded",
+      "shape": [
+        8,
+        8,
+        3,
+        3
+      ],
+      "num_elements": 576,
+      "float_min": -0.7212758660316467,
+      "float_max": 0.667616605758667,
+      "q57_int_min": -92,
+      "q57_int_max": 85,
+      "files": {
+        "npy": "layers/layer2__conv2__weight_q57.npy",
+        "dec": "layers/layer2__conv2__weight_q57_dec.txt",
+        "hex": "layers/layer2__conv2__weight_q57_hex.txt",
+        "bin": "layers/layer2__conv2__weight_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer2.conv2.bias",
+      "note": "BN-folded",
+      "shape": [
+        8
+      ],
+      "num_elements": 8,
+      "float_min": -0.4902586340904236,
+      "float_max": 0.840815007686615,
+      "q57_int_min": -63,
+      "q57_int_max": 108,
+      "files": {
+        "npy": "layers/layer2__conv2__bias_q57.npy",
+        "dec": "layers/layer2__conv2__bias_q57_dec.txt",
+        "hex": "layers/layer2__conv2__bias_q57_hex.txt",
+        "bin": "layers/layer2__conv2__bias_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer2.shortcut.weight",
+      "note": "BN-folded",
+      "shape": [
+        8,
+        4,
+        1,
+        1
+      ],
+      "num_elements": 32,
+      "float_min": -0.19220994412899017,
+      "float_max": 0.17471545934677124,
+      "q57_int_min": -25,
+      "q57_int_max": 22,
+      "files": {
+        "npy": "layers/layer2__shortcut__weight_q57.npy",
+        "dec": "layers/layer2__shortcut__weight_q57_dec.txt",
+        "hex": "layers/layer2__shortcut__weight_q57_hex.txt",
+        "bin": "layers/layer2__shortcut__weight_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer2.shortcut.bias",
+      "note": "BN-folded",
+      "shape": [
+        8
+      ],
+      "num_elements": 8,
+      "float_min": 0.038538895547389984,
+      "float_max": 0.1642000824213028,
+      "q57_int_min": 5,
+      "q57_int_max": 21,
+      "files": {
+        "npy": "layers/layer2__shortcut__bias_q57.npy",
+        "dec": "layers/layer2__shortcut__bias_q57_dec.txt",
+        "hex": "layers/layer2__shortcut__bias_q57_hex.txt",
+        "bin": "layers/layer2__shortcut__bias_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer3.conv1.weight",
+      "note": "BN-folded",
+      "shape": [
+        16,
+        8,
+        3,
+        3
+      ],
+      "num_elements": 1152,
+      "float_min": -0.5360363721847534,
+      "float_max": 0.3648872375488281,
+      "q57_int_min": -69,
+      "q57_int_max": 47,
+      "files": {
+        "npy": "layers/layer3__conv1__weight_q57.npy",
+        "dec": "layers/layer3__conv1__weight_q57_dec.txt",
+        "hex": "layers/layer3__conv1__weight_q57_hex.txt",
+        "bin": "layers/layer3__conv1__weight_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer3.conv1.bias",
+      "note": "BN-folded",
+      "shape": [
+        16
+      ],
+      "num_elements": 16,
+      "float_min": -0.43104439973831177,
+      "float_max": 0.4594365358352661,
+      "q57_int_min": -55,
+      "q57_int_max": 59,
+      "files": {
+        "npy": "layers/layer3__conv1__bias_q57.npy",
+        "dec": "layers/layer3__conv1__bias_q57_dec.txt",
+        "hex": "layers/layer3__conv1__bias_q57_hex.txt",
+        "bin": "layers/layer3__conv1__bias_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer3.conv2.weight",
+      "note": "BN-folded",
+      "shape": [
+        16,
+        16,
+        3,
+        3
+      ],
+      "num_elements": 2304,
+      "float_min": -13.734070777893066,
+      "float_max": 15.70361328125,
+      "q57_int_min": -1758,
+      "q57_int_max": 2010,
+      "files": {
+        "npy": "layers/layer3__conv2__weight_q57.npy",
+        "dec": "layers/layer3__conv2__weight_q57_dec.txt",
+        "hex": "layers/layer3__conv2__weight_q57_hex.txt",
+        "bin": "layers/layer3__conv2__weight_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer3.conv2.bias",
+      "note": "BN-folded",
+      "shape": [
+        16
+      ],
+      "num_elements": 16,
+      "float_min": 0.9062914848327637,
+      "float_max": 2.492264986038208,
+      "q57_int_min": 116,
+      "q57_int_max": 319,
+      "files": {
+        "npy": "layers/layer3__conv2__bias_q57.npy",
+        "dec": "layers/layer3__conv2__bias_q57_dec.txt",
+        "hex": "layers/layer3__conv2__bias_q57_hex.txt",
+        "bin": "layers/layer3__conv2__bias_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer3.shortcut.weight",
+      "note": "BN-folded",
+      "shape": [
+        16,
+        8,
+        1,
+        1
+      ],
+      "num_elements": 128,
+      "float_min": -0.917979896068573,
+      "float_max": 0.4880276322364807,
+      "q57_int_min": -118,
+      "q57_int_max": 62,
+      "files": {
+        "npy": "layers/layer3__shortcut__weight_q57.npy",
+        "dec": "layers/layer3__shortcut__weight_q57_dec.txt",
+        "hex": "layers/layer3__shortcut__weight_q57_hex.txt",
+        "bin": "layers/layer3__shortcut__weight_q57_bin.txt"
+      }
+    },
+    {
+      "key": "layer3.shortcut.bias",
+      "note": "BN-folded",
+      "shape": [
+        16
+      ],
+      "num_elements": 16,
+      "float_min": -0.2094268798828125,
+      "float_max": 0.7011399269104004,
+      "q57_int_min": -27,
+      "q57_int_max": 90,
+      "files": {
+        "npy": "layers/layer3__shortcut__bias_q57.npy",
+        "dec": "layers/layer3__shortcut__bias_q57_dec.txt",
+        "hex": "layers/layer3__shortcut__bias_q57_hex.txt",
+        "bin": "layers/layer3__shortcut__bias_q57_bin.txt"
+      }
+    },
+    {
+      "key": "fc.weight",
+      "note": "divided by 9 offline (GAP = 9-element sum)",
+      "shape": [
+        10,
+        16
+      ],
+      "num_elements": 160,
+      "float_min": -0.12016183882951736,
+      "float_max": 0.1658773124217987,
+      "q57_int_min": -15,
+      "q57_int_max": 21,
+      "files": {
+        "npy": "layers/fc__weight_q57.npy",
+        "dec": "layers/fc__weight_q57_dec.txt",
+        "hex": "layers/fc__weight_q57_hex.txt",
+        "bin": "layers/fc__weight_q57_bin.txt"
+      }
+    },
+    {
+      "key": "fc.bias",
+      "note": "BN-folded",
+      "shape": [
+        10
+      ],
+      "num_elements": 10,
+      "float_min": -0.2705601453781128,
+      "float_max": 0.30079659819602966,
+      "q57_int_min": -35,
+      "q57_int_max": 39,
+      "files": {
+        "npy": "layers/fc__bias_q57.npy",
+        "dec": "layers/fc__bias_q57_dec.txt",
+        "hex": "layers/fc__bias_q57_hex.txt",
+        "bin": "layers/fc__bias_q57_bin.txt"
+      }
+    }
+  ]
+}
