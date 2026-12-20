@@ -420,14 +420,5 @@ begin
             q   => acc_q
         );
 
-    -- relu
-    relu_cmp_inst : entity work.comparator_12bit
-        port map (
-            a       => acc_q,
-            b       => (others => '0'),
-            lt_flag => relu_lt_zero
-        );
-
-    relu_out <= (others => '0') when relu_lt_zero = '1' else acc_q;
-
+    out_data <= acc_q;
 end architecture structural;
