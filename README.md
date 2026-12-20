@@ -104,39 +104,6 @@ Bagian ini mendokumentasikan core CORDIC yang dikerjakan lebih dulu sebagai modu
 - **Gain:** `x0 = 1/Kh` (sekitar 1,2075) dihitung otomatis dari jumlah stage, begitu juga konstanta atanh.
 - **Batas input:** |z| < 1,118 rad (batas konvergensi). Top-level UART membatasi (clamp) input ke ±1,1 rad.
 
-#### Protokol UART
-
-| Arah | Isi |
-|---|---|
-| PC ke FPGA | 2 byte: `z` signed Q2.14, MSB dulu |
-| FPGA ke PC | 4 byte: `cosh` (MSB, LSB), `sinh` (MSB, LSB), signed Q2.14 |
-
-Byte yang masuk saat FPGA masih menghitung atau mengirim diabaikan, jadi host harus menunggu 4 byte balasan sebelum mengirim lagi. LEDR[0] berganti status tiap permintaan selesai, LEDR[1] menyala kalau input di-clamp.
-
-#### Pin DE1
-
-Sumber: DE1 User Manual (tabel pin dan Figure 4.10).
-
-| Sinyal | Pin FPGA | Keterangan |
-|---|---|---|
-| `clk` | PIN_L1 | CLOCK_50 |
-| `rst_n` | PIN_R22 | KEY[0], aktif rendah |
-| `uart_rx` | PIN_A13 | GPIO_0[0], header JP1 pin 1, ke TXD adapter |
-| `uart_tx` | PIN_B13 | GPIO_0[1], header JP1 pin 2, ke RXD adapter |
-| `led[0]` | PIN_R20 | LEDR[0] |
-| `led[1]` | PIN_R19 | LEDR[1] |
-
-Sambungan adapter USB-TTL ke header JP1 (GPIO_0):
-
-| Pin adapter | Pin header | Catatan |
-|---|---|---|
-| TXD | 1 | Silang: TX adapter ke RX FPGA |
-| RXD | 2 | Silang: RX adapter ke TX FPGA |
-| GND | 12 (atau 30) | |
-| DTR, 3V3, 5V | tidak disambung | |
-
-Pin 11 adalah 5 V dan pin 29 adalah 3,3 V di header yang sama. Hati-hati saat menancapkan kabel, dan atur jumper level logika adapter ke 3,3 V.
-
 ### Kebutuhan tool
 
 | Tool | Versi | Lokasi |
@@ -170,12 +137,6 @@ cd quartus
 ```bash
 cd quartus
 /data/altera_lite/launch_quartus13.sh quartus_pgm -c USB-Blaster -m jtag -o "p;output_uart/cordic_uart_top.sof"
-```
-
-**Kirim sudut dari PC** (sudut dalam radian):
-```bash
-python3 host_cordic.py /dev/ttyUSB0            # mode interaktif, ketik sendiri
-python3 host_cordic.py /dev/ttyUSB0 0.5 -0.9   # sekali kirim
 ```
 
 ### Hasil compile
