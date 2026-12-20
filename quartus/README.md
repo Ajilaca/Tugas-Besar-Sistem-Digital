@@ -10,9 +10,8 @@ Tiap revisi terdiri dari tiga file: `.qpf` (project), `.qsf` (setting dan pin), 
 |---|---|---|---|
 | `cordic_hyp` | `cordic_hyp` (core saja, 64 pin otomatis) | 50 MHz | `output/` |
 | `cordic_uart_top` | `cordic_uart_top` (core + UART, pin DE1 sudah di-assign) | 50 MHz | `output_uart/` |
-| `cu_50`, `cu_100`, `cu_140`, `cu_150`, `cu_160`, `cu_170`, `cu_180`, `cu_190`, `cu_195`, `cu_196`, `cu_197`, `cu_200` | `cordic_uart_top` | sesuai nama (MHz) | `out_<MHz>/` |
 
-Revisi `cu_<MHz>` hanya berbeda di constraint clock di file `.sdc`-nya. Revisi ini dipakai untuk mencari frekuensi maksimum dan di-compile sebelum pin DE1 di-assign, jadi pin-nya ditempatkan otomatis oleh Fitter. Untuk program yang dipakai di board, gunakan revisi `cordic_uart_top`.
+Revisi `cu_<MHz>` (clock 50 sampai 200 MHz) dulu dipakai untuk mencari frekuensi maksimum dan di-compile sebelum pin DE1 di-assign, jadi pin-nya ditempatkan otomatis oleh Fitter. File revisinya sudah dihapus agar folder rapi. Hasilnya tetap ada di tabel di bawah, dan sapuan bisa diulang dengan `timing/sapuan_frekuensi.py` (lihat `timing/README.md`). Untuk program yang dipakai di board, gunakan revisi `cordic_uart_top`.
 
 `cordic_uart_top.qws` adalah file workspace dari Quartus GUI (tata letak jendela), bukan setting desain.
 
@@ -45,11 +44,6 @@ Standar I/O: 3.3-V LVTTL. Kalau memakai board lain, ganti pin-pin ini sesuai man
 Compile penuh (synthesis, fit, assemble, timing):
 ```bash
 /data/altera_lite/launch_quartus13.sh quartus_sh --flow compile cordic_uart_top
-```
-
-Compile satu revisi frekuensi tertentu, misalnya 150 MHz:
-```bash
-/data/altera_lite/launch_quartus13.sh quartus_sh --flow compile cu_150
 ```
 
 Buat revisi baru untuk frekuensi lain (contoh 175 MHz, periode 5,714 ns):
