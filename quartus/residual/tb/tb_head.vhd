@@ -1,5 +1,4 @@
--- Testbench bagian 9-11: jalankan 30 sampel dari GAP_ROM, bandingkan logit, prediksi, dan persen
--- dengan referensi bit-exact dari Python (tb/head_ref.txt, dibuat gen_head_vhdl.py).
+-- Testbench bagian 9-11: logit, prediksi, dan persen 30 sampel dibandingkan dengan referensi Python head_ref.txt.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -22,7 +21,7 @@ architecture sim of tb_head is
     signal tens, ones : std_logic_vector(3 downto 0);
     signal finished : boolean := false;
 begin
-    clk <= not clk after 10 ns when not finished;   -- 50 MHz
+    clk <= not clk after 10 ns when not finished;
 
     dut : entity work.head_top
         port map (clk => clk, rst_n => rst_n, start => start, gap => gap,
@@ -37,7 +36,7 @@ begin
         variable errs, good : integer := 0;
         variable t0, cycles : time;
     begin
-        readline(f, ln);   -- header
+        readline(f, ln);
         wait for 55 ns;
         rst_n <= '1';
         wait until rising_edge(clk);

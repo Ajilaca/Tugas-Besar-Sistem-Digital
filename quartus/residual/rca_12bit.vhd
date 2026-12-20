@@ -1,3 +1,4 @@
+-- Ripple carry adder 12 bit dari full_adder dengan flag overflow.
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -26,6 +27,5 @@ begin
             );
     end generate adder_chain;
 
-    -- overflow flag
     overflow <= c(11) xor c(12);
 end architecture structural;

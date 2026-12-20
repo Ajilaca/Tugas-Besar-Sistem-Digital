@@ -1,10 +1,4 @@
--- Bagian 1-8: tabel konstanta bobot + bias konvolusi satu stage (isi dari backbone_const_pkg):
---   STAGE 1: W_CONST1 (conv1, layer1)            336 konstanta
---   STAGE 2: W_CONST2 (layer2 + shortcut)         920 konstanta
---   STAGE 3: W_CONST3 (layer3 + shortcut)       3.632 konstanta
--- Bukan blok memori: tabel adalah konstanta, sehingga pemilihan nilai menurut alamat menjadi
--- rangkaian kombinasional (LUT) biasa. AUTO_ROM_RECOGNITION OFF di .qsf mencegah Quartus
--- memindahkannya ke M4K. Keluarannya diregister (1 clock).
+-- Memilih satu bobot atau bias dari tabel konstanta stage-nya (336, 920, atau 3632 entri) berdasarkan alamat.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -20,7 +14,7 @@ entity weight_const is
 end entity weight_const;
 
 architecture rtl of weight_const is
-    signal w_sel : std_logic_vector(11 downto 0);   -- hasil multiplexer konstanta
+    signal w_sel : std_logic_vector(11 downto 0);
 begin
     g1 : if STAGE = 1 generate
         w_sel <= W_CONST1(to_integer(unsigned(addr)));

@@ -1,7 +1,4 @@
--- Testbench bagian 1-11: gambar 10x10 -> resnet_backbone (bagian 1-8) -> head_top (bagian 9-11).
--- Membaca tb/backbone_ref.txt (dibuat gen_backbone_vhdl.py): 30 sampel asli + gambar tambahan
--- (sampel diubah 3 piksel, kosong, penuh, papan catur, acak). Untuk tiap gambar dibandingkan
--- 16 nilai GAP, prediksi, dan persen dengan model Python bit-exact.
+-- Testbench bagian 1-11: hasil tiap gambar dibandingkan dengan referensi Python backbone_ref.txt.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -11,9 +8,9 @@ library modelsim_lib;
 use modelsim_lib.util.all;
 
 entity tb_resnet is
-    generic (N_IMG : integer := 1000;    -- jumlah gambar maksimum yang diuji (berhenti di akhir file)
-             I0    : integer := 0;       -- lewati I0 gambar pertama (untuk menjalankan beberapa simulasi paralel)
-             DUMP  : boolean := false);  -- tulis semua penulisan feature map ke fmap_writes.txt (debug)
+    generic (N_IMG : integer := 1000;
+             I0    : integer := 0;
+             DUMP  : boolean := false);
 end entity tb_resnet;
 
 architecture sim of tb_resnet is
@@ -30,9 +27,8 @@ architecture sim of tb_resnet is
     signal finished : boolean := false;
     signal spy_we   : std_logic;
     signal spy_wa   : std_logic_vector(10 downto 0);
-    signal spy_wd   : std_logic_vector(7 downto 0);    -- nilai 8 bit yang disimpan
+    signal spy_wd   : std_logic_vector(7 downto 0);
 begin
-    -- debug: catat setiap penulisan register feature map (pass, alamat, nilai 8 bit Q3.5)
     gen_dump : if DUMP generate
         process
             file fd : text open write_mode is "fmap_writes.txt";
@@ -53,7 +49,7 @@ begin
         end process;
     end generate;
 
-    clk <= not clk after 10 ns when not finished;   -- 50 MHz
+    clk <= not clk after 10 ns when not finished;
 
     bb : entity work.resnet_backbone
         port map (clk => clk, rst_n => rst_n, start => start, image => image, gap => gap,
@@ -75,7 +71,7 @@ begin
         variable t0   : time;
         variable cyc, cyc_max : integer := 0;
     begin
-        readline(f, ln);   -- header
+        readline(f, ln);
         wait for 55 ns;
         rst_n <= '1';
         wait until rising_edge(clk);
@@ -85,7 +81,6 @@ begin
         k := 0;
         while not endfile(f) and k < N_IMG loop
             readline(f, ln);
-            -- nama gambar (sampai spasi)
             name := (others => ' ');
             nlen := 0;
             loop

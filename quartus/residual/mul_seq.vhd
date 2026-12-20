@@ -1,7 +1,4 @@
--- Bagian 9 (blok MUL): pengali sekuensial shift-and-add, signed 12 bit x signed 14 bit -> signed 26 bit.
--- Satu bit pengali per clock (14 clock). Bit tanda pengali (bit 13) bernilai -2^13, jadi langkah terakhir
--- mengurangkan (two's complement). Penjumlahan memakai rca_n (full_adder tim).
--- Hasil penuh (tanpa pemotongan / pembulatan) supaya bit-exact dengan model Python.
+-- Pengali sekuensial shift-and-add signed 12 x 14 bit untuk FC layer (14 clock).
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -9,18 +6,18 @@ entity mul_seq is
     port (
         clk   : in  std_logic;
         rst_n : in  std_logic;
-        start : in  std_logic;                      -- pulsa 1 clock, diabaikan saat busy
-        w     : in  std_logic_vector(11 downto 0);  -- bobot Q5.7 (multiplicand)
-        x     : in  std_logic_vector(13 downto 0);  -- input Q7.7 (multiplier)
-        prod  : out std_logic_vector(25 downto 0);  -- hasil Q?.14
+        start : in  std_logic;
+        w     : in  std_logic_vector(11 downto 0);
+        x     : in  std_logic_vector(13 downto 0);
+        prod  : out std_logic_vector(25 downto 0);
         busy  : out std_logic;
-        done  : out std_logic                       -- pulsa 1 clock saat prod valid
+        done  : out std_logic
     );
 end entity mul_seq;
 
 architecture rtl of mul_seq is
-    signal md     : std_logic_vector(25 downto 0);  -- multiplicand, digeser kiri tiap langkah
-    signal mr     : std_logic_vector(13 downto 0);  -- multiplier, digeser kanan tiap langkah
+    signal md     : std_logic_vector(25 downto 0);
+    signal mr     : std_logic_vector(13 downto 0);
     signal acc    : std_logic_vector(25 downto 0);
     signal cnt    : std_logic_vector(3 downto 0);
     signal busy_r : std_logic;
@@ -32,7 +29,7 @@ architecture rtl of mul_seq is
     signal acc_nx  : std_logic_vector(25 downto 0);
     signal cnt_nx  : std_logic_vector(3 downto 0);
 begin
-    last   <= '1' when cnt = "1101" else '0';            -- langkah ke-13 = bit tanda
+    last   <= '1' when cnt = "1101" else '0';
     sub    <= last and mr(0);
     addend <= md when mr(0) = '1' else (others => '0');
     b_in   <= not addend when sub = '1' else addend;
@@ -52,7 +49,7 @@ begin
             done <= '0';
             if busy_r = '0' then
                 if start = '1' then
-                    md     <= (25 downto 12 => w(11)) & w;   -- sign extend ke 26 bit
+                    md     <= (25 downto 12 => w(11)) & w;
                     mr     <= x;
                     acc    <= (others => '0');
                     cnt    <= (others => '0');

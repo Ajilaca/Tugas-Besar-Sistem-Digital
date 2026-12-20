@@ -1,3 +1,4 @@
+-- Penerima UART 8N1 satu byte.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -7,7 +8,7 @@ entity uart_rx is
   port (
     clk, rst : in  std_logic;
     rx       : in  std_logic;
-    valid    : out std_logic;                    -- 1-clk pulse
+    valid    : out std_logic;
     data     : out std_logic_vector(7 downto 0)
   );
 end entity;
@@ -32,7 +33,7 @@ begin
           when IDLE =>
             cnt <= 0; idx <= 0;
             if sync(1) = '0' then st <= START; end if;
-          when START =>                         -- verify start bit at its middle
+          when START =>
             if cnt = CLKS_PER_BIT / 2 - 1 then
               cnt <= 0;
               if sync(1) = '0' then st <= BITS; else st <= IDLE; end if;
@@ -42,7 +43,7 @@ begin
           when BITS =>
             if cnt = CLKS_PER_BIT - 1 then
               cnt <= 0;
-              sh  <= sync(1) & sh(7 downto 1);  -- LSB first
+              sh  <= sync(1) & sh(7 downto 1);
               if idx = 7 then st <= STOP; else idx <= idx + 1; end if;
             else
               cnt <= cnt + 1;

@@ -1,19 +1,4 @@
--- Uji input gambar 10x10 lewat 10 switch di board DE1 (Cyclone II EP2C20F484C7).
--- Cara pakai:
---   1. Atur SW9..SW0 = satu baris gambar (SW9 = piksel paling kiri). LEDR menyala = 1, mati = 0.
---   2. Tekan KEY[1] untuk menyimpan baris. HEX0 = nomor baris yang akan diisi (0..9).
---   3. Ulangi sampai 10 baris (baris 0 = paling atas). Setelah penuh LEDG[0] menyala.
---   4. Setelah penuh, seluruh Tiny ResNet-8 langsung dijalankan (sekitar 12 ms):
---        bagian 1-8  (resnet_backbone): conv1, 3 residual block, Global Average Pooling
---        bagian 9-11 (head_top)       : FC, softmax (e^x dengan CORDIC), prediksi
---        HEX1    = digit prediksi
---        HEX3..2 = keyakinan (persen softmax, 2 digit)
---      Mode lihat: KEY[1] menampilkan baris tersimpan berikutnya di LEDR, HEX0 = nomor barisnya.
---      Gambar apa saja bisa diprediksi (tidak harus salah satu dari 30 sampel).
---      sample_match hanya untuk informasi: LEDG[1] menyala bila gambar sama dengan salah satu sampel uji.
---   LEDG[0] = gambar penuh, LEDG[1] = gambar = sampel uji, LEDG[2] = hasil prediksi valid, LEDG[3] = sedang menghitung
---   KEY[2] : input baru (kosongkan gambar)     KEY[0] : reset
--- Tombol DE1 sudah di-debounce di board (Schmitt trigger), jadi cukup sinkronisasi + deteksi tepi.
+-- Top level board DE1: gambar 10x10 dari switch masuk ke Tiny ResNet-8, lalu prediksi dan persen ditampilkan di HEX.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -59,7 +44,6 @@ architecture rtl of input_board_top is
 begin
     rst_n <= KEY(0);
 
-    -- sinkronisasi tombol (aktif rendah) + deteksi tepi tekan
     process (CLOCK_50, rst_n)
     begin
         if rst_n = '0' then
@@ -81,7 +65,6 @@ begin
     match_u : entity work.sample_match
         port map (image => image, found => found, idx => idx);
 
-    -- nomor baris yang dilihat (mode lihat), 0..9 lalu kembali ke 0
     view_u : entity work.rca_n
         generic map (N => 4)
         port map (a => view_r, b => "0000", cin => '1', sum => view_inc, cout => open, overflow => open);
@@ -94,7 +77,7 @@ begin
         elsif rising_edge(CLOCK_50) then
             full_d <= full;
             if full = '1' and full_d = '0' then
-                view_r <= (others => '0');               -- baru penuh: mulai dari baris 0
+                view_r <= (others => '0');
             elsif full = '1' and k1_press = '1' then
                 if view_r = "1001" then
                     view_r <= (others => '0');
@@ -105,7 +88,6 @@ begin
         end if;
     end process;
 
-    -- ambil baris view_r dari gambar: baris r = image(99-10r downto 90-10r)
     process (image, view_r)
         variable r : integer range 0 to 15;
     begin
@@ -120,7 +102,6 @@ begin
 
     LEDR <= row_view when full = '1' else SW;
 
-    -- bagian 1-11: dijalankan sekali saat gambar baru saja penuh
     busy  <= bb_busy or hd_busy;
     start <= full and not full_d and not busy;
 
@@ -134,7 +115,7 @@ begin
             pred_r <= (others => '0'); pct_r <= (others => '0'); valid <= '0';
         elsif rising_edge(CLOCK_50) then
             if full = '0' then
-                valid <= '0';                       -- gambar dikosongkan / sedang diisi
+                valid <= '0';
             end if;
             if start = '1' then
                 valid <= '0';
@@ -151,13 +132,12 @@ begin
         port map (clk => CLOCK_50, rst_n => rst_n, start => bb_done, gap => gap,
                   pred => pred, pct => pct, logits => open, busy => hd_busy, done => done);
 
-    -- 7-segment: HEX0 = baris, HEX1 = prediksi, HEX3..2 = keyakinan persen
     hex0_d <= view_r when full = '1' else row_cnt;
     bcd_u : entity work.bin2bcd_2d port map (bin => pct_r, tens => tens, ones => ones);
-    d1 <= pred_r when valid = '1' else "1111";    -- "1111" ditampilkan '-' oleh seg7_dec
+    d1 <= pred_r when valid = '1' else "1111";
     d2 <= ones   when valid = '1' else "1111";
     d3 <= tens   when valid = '1' else "1111";
-    blank_hi <= not full;                         -- kosong selama gambar belum penuh
+    blank_hi <= not full;
 
     h0 : entity work.seg7_dec port map (d => hex0_d, blank => '0',      seg => hex0_s);
     h1 : entity work.seg7_dec port map (d => d1,     blank => blank_hi, seg => hex1_s);

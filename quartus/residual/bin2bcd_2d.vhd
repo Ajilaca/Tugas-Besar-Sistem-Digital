@@ -1,5 +1,4 @@
--- Biner 7 bit (0..99) -> 2 digit BCD dengan algoritma double dabble (shift-and-add-3).
--- Blok "add 3 jika >= 5" ditulis sebagai tabel kebenaran (tanpa operator aritmetika).
+-- Mengubah bilangan biner 0..99 menjadi 2 digit BCD dengan algoritma double dabble.
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -20,12 +19,12 @@ architecture rtl of bin2bcd_2d is
             when "0111" => return "1010";
             when "1000" => return "1011";
             when "1001" => return "1100";
-            when others => return d;       -- 0..4 tetap
+            when others => return d;
         end case;
     end function;
 begin
     process (bin)
-        variable sh : std_logic_vector(14 downto 0);   -- [14:11]=tens [10:7]=ones [6:0]=bin
+        variable sh : std_logic_vector(14 downto 0);
     begin
         sh := "00000000" & bin;
         for k in 0 to 6 loop

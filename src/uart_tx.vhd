@@ -1,3 +1,4 @@
+-- Pengirim UART 8N1 satu byte.
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -5,7 +6,7 @@ entity uart_tx is
   generic (CLKS_PER_BIT : positive := 434);
   port (
     clk, rst : in  std_logic;
-    start    : in  std_logic;                    -- pulse, ignored while busy
+    start    : in  std_logic;
     data     : in  std_logic_vector(7 downto 0);
     busy     : out std_logic;
     tx       : out std_logic
@@ -27,7 +28,7 @@ begin
       elsif active = '0' then
         tx <= '1';
         if start = '1' then
-          frame  <= '1' & data & '0';           -- stop, data, start
+          frame  <= '1' & data & '0';
           active <= '1'; cnt <= 0; idx <= 0;
         end if;
       else

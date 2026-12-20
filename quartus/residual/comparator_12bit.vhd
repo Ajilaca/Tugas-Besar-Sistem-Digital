@@ -1,8 +1,7 @@
+-- Pembanding 12 bit signed dari gerbang logika yang mengeluarkan lt_flag = 1 jika a < b.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
-
--- formula : $$\text{LT} = (a_{11}\,\overline{b_{11}}) + \sum_{i=0}^{10} \left( \overline{a_i}\,b_i \prod_{j=i+1}^{11} E_j \right)$$
 
 entity comparator_12bit is
     port (
@@ -13,7 +12,7 @@ entity comparator_12bit is
 end entity comparator_12bit;
 
 architecture rtl of comparator_12bit is
-    signal e : std_logic_vector(11 downto 1); -- for storing the e values
+    signal e : std_logic_vector(11 downto 1);
 begin
     e(11) <= not (a(11) xor b(11));
     e(10) <= not (a(10) xor b(10));
@@ -27,7 +26,6 @@ begin
     e(2)  <= not (a(2)  xor b(2));
     e(1)  <= not (a(1)  xor b(1));
 
-	 -- expand the lt_flag
     lt_flag <=
            (a(11) and (not b(11)))
         or (e(11) and (not a(10)) and b(10))

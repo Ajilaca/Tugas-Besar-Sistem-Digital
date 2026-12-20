@@ -167,10 +167,10 @@ def main():
     fw = P["fc.weight"]  # (10,16)
     fb = P["fc.bias"]
     L = []
-    L.append("-- DIBUAT OTOMATIS oleh training/tiny_resnet8/gen_head_vhdl.py. Jangan diedit manual.")
+    L.append("-- Konstanta bobot FC dan data 30 sampel uji untuk bagian 9-11, dibuat otomatis oleh "
+             "training/tiny_resnet8/gen_head_vhdl.py.")
     L.append("library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n")
     L.append("package head_const_pkg is")
-    L.append("    -- FC: alamat = kelas*16 + input (8 bit, kelas 0..9, input 0..15), Q5.7 signed 12 bit, sudah /9")
     L.append("    type fc_w_rom_t is array (0 to 255) of std_logic_vector(11 downto 0);")
     L.append("    type fc_b_rom_t is array (0 to 15) of std_logic_vector(11 downto 0);")
     L.append("    type gap_rom_t is array (0 to 31, 0 to 15) of std_logic_vector(13 downto 0);")
@@ -184,15 +184,12 @@ def main():
     L.append("    constant FC_W_ROM : fc_w_rom_t := (\n" + ",\n".join(ent) + ",\n        others => (others => '0'));")
     ent = [f"        {j} => {slv(int(fb[j]), 12)}" for j in range(10)]
     L.append("    constant FC_B_ROM : fc_b_rom_t := (\n" + ",\n".join(ent) + ",\n        others => (others => '0'));")
-    L.append("    -- 30 sampel biner (training/samples), sum9 hasil GAP dari inferensi integer bagian 1-8")
     ent = []
     for n, (s9, _) in enumerate(rows):
         ent.append(f"        {n} => (" + ", ".join(slv(int(v), 14) for v in s9) + ")")
     L.append("    constant GAP_ROM : gap_rom_t := (\n" + ",\n".join(ent) + ",\n        others => (others => (others => '0')));")
     ent = [f"        {n} => {slv(lab, 4)}" for n, (_, lab) in enumerate(rows)]
     L.append("    constant LABEL_ROM : label_rom_t := (\n" + ",\n".join(ent) + ",\n        others => \"1111\");")
-    L.append("    -- gambar 10x10 biner tiap sampel: bit 99 = baris 0 kolom 0 (kiri atas), bit 0 = baris 9 kolom 9.")
-    L.append("    -- baris r = bit (99-10r) downto (90-10r); di dalam baris, kolom 0 = SW9 ... kolom 9 = SW0")
     ent = [f'        {n} => "{sm["bitstring_100"]}"' for n, sm in enumerate(samples)]
     L.append("    constant IMG_ROM : img_rom_t := (\n" + ",\n".join(ent) + ",\n        others => (others => '1'));")
     L.append("end package head_const_pkg;")

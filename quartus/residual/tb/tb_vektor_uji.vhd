@@ -1,22 +1,4 @@
--- ============================================================================
--- TEST VECTOR DINAMIS dari laptop (tanpa board): ModelSim menjalankan input_board_top,
--- sistem yang sama persis dengan yang diprogram ke board DE1.
--- Testbench ini berperan sebagai "tangan": menekan KEY2 (gambar baru), mengatur SW9..SW0
--- dan menekan KEY1 untuk tiap baris, lalu membaca HEX3..HEX0 dan LEDG seperti di board.
---
--- Sampel TIDAK ditulis di file ini. Cara biasa (dari folder tb):
---   python3 uji_sampel.py <file sampel>     atau tanpa argumen untuk menempel sampel
--- Skrip itu mengubah sampel menjadi FILE_IN lalu menjalankan vektor_uji.do.
---
--- Format FILE_IN (satu baris per sampel):   <harapan> <100 karakter 0/1>
---   harapan = angka yang dimaksud (0..9) atau -1 bila tidak dinilai.
---   100 karakter = baris 0 (atas) sampai baris 9, tiap baris SW9 (kiri) .. SW0.
--- FILE_OUT (satu baris per sampel):
---   <no> <harapan> <prediksi> <persen> <t_mulai_ns> <t_penuh_ns> <t_hasil_ns> <100 bit>
---
--- Sinyal detail_on = '1' selama 12 us sejak pass 2 dimulai; dipakai vektor_uji.do untuk
--- merekam detail MAC (clock, FSM, pengali, akumulator) hanya pada jendela itu.
--- ============================================================================
+-- Testbench test vector dinamis: menjalankan input_board_top dengan sampel dari vektor_input.txt dan menulis hasilnya ke hasil_vektor_uji.txt.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -27,31 +9,29 @@ use modelsim_lib.util.all;
 entity tb_vektor_uji is
     generic (FILE_IN  : string := "vektor_input.txt";
              FILE_OUT : string := "hasil_vektor_uji.txt";
-             MAKS     : integer := 200);       -- jumlah sampel maksimum per file
+             MAKS     : integer := 200);
 end entity tb_vektor_uji;
 
 architecture sim of tb_vektor_uji is
-    constant T_TEKAN    : time := 20 us;       -- lama tombol ditekan
-    constant T_JEDA     : time := 80 us;       -- jeda setelah tombol dilepas
-    constant T_DETAIL   : time := 12 us;       -- lama jendela rekam detail MAC
-    constant T_TAHAN    : time := 1 ms;        -- hasil ditahan sebelum sampel berikutnya
+    constant T_TEKAN    : time := 20 us;
+    constant T_JEDA     : time := 80 us;
+    constant T_DETAIL   : time := 12 us;
+    constant T_TAHAN    : time := 1 ms;
 
     signal CLOCK_50 : std_logic := '0';
-    signal KEY      : std_logic_vector(3 downto 0) := "1110";   -- KEY0 = reset (aktif rendah)
+    signal KEY      : std_logic_vector(3 downto 0) := "1110";
     signal SW       : std_logic_vector(9 downto 0) := (others => '0');
     signal HEX0, HEX1, HEX2, HEX3 : std_logic_vector(6 downto 0);
     signal LEDR     : std_logic_vector(9 downto 0);
     signal LEDG     : std_logic_vector(7 downto 0);
     signal selesai  : boolean := false;
 
-    -- angka yang terbaca di 7-segment (15 / 127 = kosong atau bukan angka)
     signal tampil_digit  : std_logic_vector(3 downto 0);
     signal tampil_persen : std_logic_vector(6 downto 0);
 
     signal spy_pass  : std_logic_vector(3 downto 0) := (others => '0');
     signal detail_on : std_logic := '0';
 
-    -- baca kembali angka dari pola 7-segment (aktif rendah, seperti di board)
     function seg_ke_char(s : std_logic_vector(6 downto 0)) return character is
     begin
         case s is
@@ -87,7 +67,7 @@ architecture sim of tb_vektor_uji is
         return s;
     end function;
 begin
-    CLOCK_50 <= not CLOCK_50 after 10 ns when not selesai;   -- 50 MHz
+    CLOCK_50 <= not CLOCK_50 after 10 ns when not selesai;
 
     dut : entity work.input_board_top
         port map (CLOCK_50 => CLOCK_50, KEY => KEY, SW => SW,
@@ -99,7 +79,6 @@ begin
     tampil_persen <= std_logic_vector(to_unsigned(10 * ke_int(seg_ke_char(HEX3)) + ke_int(seg_ke_char(HEX2)), 7))
                      when ke_int(seg_ke_char(HEX3)) >= 0 and ke_int(seg_ke_char(HEX2)) >= 0 else "1111111";
 
-    -- jendela rekam detail MAC: 12 us pertama dari pass 2 (layer1.conv2 + residual) tiap sampel
     spy_u : process
     begin
         init_signal_spy("/tb_vektor_uji/dut/pass_no", "/tb_vektor_uji/spy_pass");
@@ -133,7 +112,7 @@ begin
         variable r_harap, r_pred, r_pct : ringkas_t := (others => -1);
         variable t_mulai, t_penuh, t_hasil : time;
 
-        procedure tekan(k : integer) is      -- tombol DE1 aktif rendah
+        procedure tekan(k : integer) is
         begin
             KEY(k) <= '0';
             wait for T_TEKAN;
@@ -152,7 +131,7 @@ begin
         assert st = open_ok report "Tidak bisa menulis " & FILE_OUT severity failure;
 
         for i in 1 to 3 loop wait until rising_edge(CLOCK_50); end loop;
-        KEY(0) <= '1';                                   -- lepas reset
+        KEY(0) <= '1';
         wait for T_JEDA;
 
         while not endfile(fi) and n_uji < MAKS loop
@@ -161,7 +140,7 @@ begin
             read(li, harap, ok);
             assert ok report "Baris " & integer'image(n_uji + 1) & " FILE_IN: harapan tidak terbaca" severity failure;
             ch := ' ';
-            while ch = ' ' loop read(li, ch); end loop;  -- lewati spasi
+            while ch = ' ' loop read(li, ch); end loop;
             bits(1) := ch;
             read(li, bits(2 to 100), ok);
             assert ok report "Sampel " & integer'image(n_uji) & ": harus 100 karakter 0/1" severity failure;
@@ -178,17 +157,16 @@ begin
             end if;
 
             t_mulai := now;
-            tekan(2);                                    -- KEY2: gambar baru
+            tekan(2);
             for r in 0 to 9 loop
                 for c in 1 to 10 loop
                     if bits(10 * r + c) = '1' then SW(10 - c) <= '1'; else SW(10 - c) <= '0'; end if;
                 end loop;
                 wait until rising_edge(CLOCK_50);
-                -- sama seperti di board: HEX0 = nomor baris yang akan diisi
                 assert seg_ke_char(HEX0) = character'val(character'pos('0') + r)
                     report "HEX0 seharusnya " & integer'image(r) severity error;
-                tekan(1);                                -- KEY1: simpan baris
-                write(l, string'("   "));                -- gambar ASCII (# = 1, . = 0)
+                tekan(1);
+                write(l, string'("   "));
                 for c in 1 to 10 loop
                     if bits(10 * r + c) = '1' then write(l, string'(" #")); else write(l, string'(" .")); end if;
                 end loop;
@@ -199,7 +177,7 @@ begin
 
             assert LEDG(0) = '1' report "LEDG0 (gambar penuh) tidak menyala" severity error;
             cetak("   10 baris tersimpan. ResNet sedang menghitung (sekitar 8 ms waktu simulasi)...");
-            wait until LEDG(2) = '1' for 50 ms;          -- LEDG2 = hasil prediksi valid
+            wait until LEDG(2) = '1' for 50 ms;
             r_harap(n_uji) := harap;
             if LEDG(2) /= '1' then
                 cetak("   GAGAL: hasil tidak muncul dalam 50 ms");
@@ -229,7 +207,7 @@ begin
                          integer'image(t_mulai / 1 ns) & " " & integer'image(t_penuh / 1 ns) & " " &
                          integer'image(t_hasil / 1 ns) & " " & bits);
                 writeline(fo, l);
-                wait for T_TAHAN;                        -- biar hasil terlihat di waveform
+                wait for T_TAHAN;
             end if;
             n_uji := n_uji + 1;
         end loop;

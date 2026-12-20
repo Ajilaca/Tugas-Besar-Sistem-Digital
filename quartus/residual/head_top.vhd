@@ -1,5 +1,4 @@
--- Bagian 9-11 digabung: FC -> argmax (Comp max) -> softmax (persen).
--- Urutan argmax sebelum softmax karena softmax butuh z_max.
+-- Menggabungkan FC layer, argmax, dan softmax (bagian 9-11) menjadi digit prediksi dan persen keyakinan.
 library ieee;
 use ieee.std_logic_1164.all;
 use work.head_types_pkg.all;
@@ -8,10 +7,10 @@ entity head_top is
     port (
         clk     : in  std_logic;
         rst_n   : in  std_logic;
-        start   : in  std_logic;                      -- pulsa 1 clock dari bagian 8 (GAP selesai)
-        gap     : in  gap_vec_t;                      -- harus stabil sampai fc selesai
-        pred    : out std_logic_vector(3 downto 0);   -- digit hasil prediksi (idx)
-        pct     : out std_logic_vector(6 downto 0);   -- confidence 0..99 %
+        start   : in  std_logic;
+        gap     : in  gap_vec_t;
+        pred    : out std_logic_vector(3 downto 0);
+        pct     : out std_logic_vector(6 downto 0);
         logits  : out logit_vec_t;
         busy    : out std_logic;
         done    : out std_logic

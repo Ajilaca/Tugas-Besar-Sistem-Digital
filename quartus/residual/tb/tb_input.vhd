@@ -1,6 +1,4 @@
--- Testbench input_loader_10x10 + sample_match:
--- tiap sampel dimasukkan baris demi baris (10 pulsa load), lalu dicek image = IMG_ROM, full, dan nomor sampel.
--- Juga dicek: load ke-11 diabaikan, clear mengosongkan, gambar acak tidak cocok.
+-- Testbench input_loader_10x10 dan sample_match: tiap sampel dimasukkan baris demi baris lalu dicek.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -46,7 +44,7 @@ begin
                 pulse(load);
             end loop;
             row_in <= (others => '1');
-            pulse(load);                                   -- load ke-11 harus diabaikan
+            pulse(load);
             wait for 1 ns;
             if image /= IMG_ROM(n) or full /= '1' or found /= '1'
                or to_integer(unsigned(idx)) /= n or row_cnt /= "1010" then
@@ -56,7 +54,6 @@ begin
                 report "sampel " & integer'image(n) & " OK -> cocok sampel " & integer'image(to_integer(unsigned(idx)));
             end if;
         end loop;
-        -- gambar yang bukan sampel
         pulse(clear);
         for r in 0 to 9 loop
             row_in <= "1010101010"; pulse(load);

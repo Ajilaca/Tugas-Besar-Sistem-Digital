@@ -1,5 +1,4 @@
--- Ripple carry adder lebar N, disusun dari full_adder buatan tim (sama seperti rca_12bit, tapi lebar generic
--- dan punya carry-in agar bisa dipakai untuk pengurangan: a - b = a + not(b) + 1).
+-- Ripple carry adder lebar N dari full_adder dengan carry-in, dipakai juga untuk pengurangan.
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -11,7 +10,7 @@ entity rca_n is
         cin      : in  std_logic;
         sum      : out std_logic_vector(N - 1 downto 0);
         cout     : out std_logic;
-        overflow : out std_logic   -- overflow untuk bilangan signed
+        overflow : out std_logic
     );
 end entity rca_n;
 

@@ -1,8 +1,4 @@
--- Bagian 11 (Comp max): cari logit terbesar dan indeksnya, satu logit per clock.
--- Nilai awal max = -inf (bilangan paling negatif). Update hanya jika max < z[j] (ketat), jadi
--- bila seri yang diambil indeks terkecil (sama dengan numpy argmax).
--- Perbandingan signed: max < z  <=>  tanda(max - z) xor overflow, dengan pengurang rca_n.
--- Catatan: argmax(softmax(z)) = argmax(z), jadi prediksi cukup dari logit; softmax hanya untuk persen.
+-- Mencari logit terbesar dari 10 kelas beserta indeksnya (digit prediksi), satu logit per clock.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -35,7 +31,7 @@ begin
     z <= logits(to_integer(unsigned(j_cnt)));
     z_n <= not z;
 
-    sub_u : entity work.rca_n generic map (N => LOGIT_W)        -- maxv - z
+    sub_u : entity work.rca_n generic map (N => LOGIT_W)
         port map (a => maxv, b => z_n, cin => '1', sum => diff, cout => open, overflow => ovf);
     lt <= diff(LOGIT_W - 1) xor ovf;
 

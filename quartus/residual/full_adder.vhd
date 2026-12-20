@@ -1,3 +1,4 @@
+-- Full adder 1 bit, dasar semua penjumlah di proyek ini.
 library ieee;
 use ieee.std_logic_1164.all;
 

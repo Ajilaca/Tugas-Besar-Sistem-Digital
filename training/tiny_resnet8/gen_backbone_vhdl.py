@@ -191,38 +191,35 @@ def main():
     print(f"model hardware == forward_sum9 untuk {len(lines)} gambar | clock terburuk {worst_clk} "
           f"(~{worst_clk / 50e3:.1f} ms @50 MHz) | |acc'| maks {worst_acc} | lebar akumulator stage {ACC_W}")
 
-    L = ["-- DIBUAT OTOMATIS oleh training/tiny_resnet8/gen_backbone_vhdl.py. Jangan diedit manual.",
-         "-- Bagian 1-8: bobot + bias konvolusi Tiny ResNet-8 (BN sudah dilipat), Q5.7 signed 12 bit,",
-         "-- tabel 9 pass (3 per stage), dan lebar akumulator tiap stage. Tabel bobot jadi logika (bukan blok memori M4K).",
+    L = ["-- Konstanta bobot, bias, dan tabel pass Tiny ResNet-8 bagian 1-8, dibuat otomatis oleh "
+         "training/tiny_resnet8/gen_backbone_vhdl.py.",
          "library ieee;\nuse ieee.std_logic_1164.all;\n",
          "package backbone_const_pkg is",
          "    type w_const_t is array (0 to 4095) of std_logic_vector(11 downto 0);",
          "    type int_stage_t is array (1 to 3) of integer;",
-         "    -- lebar akumulator acc' per stage (cukup untuk gambar apa pun, dihitung dari bobot)",
          f"    constant ACC_W : int_stage_t := ({ACC_W[0]}, {ACC_W[1]}, {ACC_W[2]});",
          "",
-         "    -- satu baris tabel = satu lapisan konvolusi",
          "    type pass_t is record",
-         "        src_img  : std_logic;                      -- 1: input dari gambar switch (0 / 128)",
-         "        relu     : std_logic;                      -- ReLU setelah konvolusi",
-         "        res_en   : std_logic;                      -- tambah residual dari feature map lalu ReLU",
-         "        gap_en   : std_logic;                      -- jumlahkan keluaran per channel (GAP, bagian 8)",
-         "        in_base  : std_logic_vector(10 downto 0);  -- alamat feature map input",
-         "        out_base : std_logic_vector(10 downto 0);  -- alamat feature map output",
-         "        res_base : std_logic_vector(10 downto 0);  -- alamat feature map residual (shortcut)",
-         "        cin_m1   : std_logic_vector(3 downto 0);   -- jumlah channel input - 1",
-         "        cout_m1  : std_logic_vector(3 downto 0);   -- jumlah channel output - 1",
-         "        hout_m1  : std_logic_vector(3 downto 0);   -- ukuran output - 1",
-         "        k_m1     : std_logic_vector(1 downto 0);   -- ukuran kernel - 1 (2 = 3x3, 0 = 1x1)",
-         "        h_in     : std_logic_vector(4 downto 0);   -- ukuran input (batas padding)",
-         "        hh       : std_logic_vector(10 downto 0);  -- H*H (loncatan alamat per channel)",
-         "        row_init : std_logic_vector(11 downto 0);  -- alamat piksel kiri atas = -(pad*H + pad)",
-         "        row_step : std_logic_vector(11 downto 0);  -- stride*H (loncatan alamat per baris output)",
+         "        src_img  : std_logic;",
+         "        relu     : std_logic;",
+         "        res_en   : std_logic;",
+         "        gap_en   : std_logic;",
+         "        in_base  : std_logic_vector(10 downto 0);",
+         "        out_base : std_logic_vector(10 downto 0);",
+         "        res_base : std_logic_vector(10 downto 0);",
+         "        cin_m1   : std_logic_vector(3 downto 0);",
+         "        cout_m1  : std_logic_vector(3 downto 0);",
+         "        hout_m1  : std_logic_vector(3 downto 0);",
+         "        k_m1     : std_logic_vector(1 downto 0);",
+         "        h_in     : std_logic_vector(4 downto 0);",
+         "        hh       : std_logic_vector(10 downto 0);",
+         "        row_init : std_logic_vector(11 downto 0);",
+         "        row_step : std_logic_vector(11 downto 0);",
          "        stride   : std_logic_vector(4 downto 0);",
-         "        pad_neg  : std_logic_vector(4 downto 0);   -- -pad",
-         "        koff_row : std_logic_vector(7 downto 0);   -- H - K + 1 (pindah baris kernel)",
-         "        w_base   : std_logic_vector(11 downto 0);  -- indeks bobot pertama di tabel stage-nya",
-         "        b_base   : std_logic_vector(11 downto 0);  -- indeks bias pertama di tabel stage-nya",
+         "        pad_neg  : std_logic_vector(4 downto 0);",
+         "        koff_row : std_logic_vector(7 downto 0);",
+         "        w_base   : std_logic_vector(11 downto 0);",
+         "        b_base   : std_logic_vector(11 downto 0);",
          "    end record;",
          "    type pass_tab_t is array (0 to 15) of pass_t;",
          f"    constant N_PASS : integer := {len(PASSES)};",
@@ -230,8 +227,6 @@ def main():
     ent = []
     for pi, (name, si, ib, ob, rb, cin, h, hout, cout, s, k, pad, relu, res_en, gap_en, _) in enumerate(PASSES):
         ent.append(
-            f"        -- pass {pi}: {name}  {cin}x{h}x{h} -> {cout}x{hout}x{hout}, {k}x{k}, stride {s}"
-            + (", ReLU" if relu else "") + (", + residual, ReLU" if res_en else "") + (", GAP" if gap_en else "") + "\n"
             f"        {pi} => ('{si}', '{relu}', '{res_en}', '{gap_en}', {slv(ib, 11)}, {slv(ob, 11)}, {slv(rb, 11)},\n"
             f"              {slv(cin - 1, 4)}, {slv(cout - 1, 4)}, {slv(hout - 1, 4)}, {slv(k - 1, 2)}, {slv(h, 5)}, "
             f"{slv(h * h, 11)},\n"
@@ -242,18 +237,14 @@ def main():
     L.append("    constant PASS_TAB : pass_tab_t := (\n" + ",\n".join(ent) + f",\n        others => {zero});")
     L.append("")
     for st in range(N_STAGE):
-        L.append(f"    -- tabel konstanta stage {st + 1}: bobot pass {3 * st}..{3 * st + 2} berurutan "
-                 "([cout][cin][ky][kx]), lalu biasnya")
         ROM, ent = ROMS[st], []
         for pi in range(3 * st, 3 * st + 3):
             p = PASSES[pi]
-            ent.append(f"        -- {p[0]}.weight mulai {W_BASE[pi]}")
             ws = ROM[W_BASE[pi]:W_BASE[pi] + P[p[15] + '.weight'].size]
             for j in range(0, len(ws), 6):
                 ent.append("        " + " ".join(f"{W_BASE[pi] + j + t} => {slv(v, 12)}," for t, v in enumerate(ws[j:j + 6])))
         for pi in range(3 * st, 3 * st + 3):
             p = PASSES[pi]
-            ent.append(f"        -- {p[0]}.bias mulai {B_BASE[pi]}")
             bs = ROM[B_BASE[pi]:B_BASE[pi] + P[p[15] + '.bias'].size]
             for j in range(0, len(bs), 6):
                 ent.append("        " + " ".join(f"{B_BASE[pi] + j + t} => {slv(v, 12)}," for t, v in enumerate(bs[j:j + 6])))

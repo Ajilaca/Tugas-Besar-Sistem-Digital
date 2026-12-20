@@ -1,3 +1,4 @@
+-- Kerangka top module dari branch feat/res, belum berisi dan tidak dipakai di desain board.
 library ieee;
 use ieee.std_logic_1164.all;
 

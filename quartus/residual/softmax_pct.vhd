@@ -1,11 +1,4 @@
--- Bagian 10: Softmax, hanya untuk confidence kelas pemenang dalam persen 2 digit.
---   p_max = e^0 / sum_j e^(z_j - z_max) = 1 / S
--- Langkah:
---   1. zp   = z_max + 256                                   (256 = setengah langkah, untuk pembulatan)
---   2. k_j  = (zp - z_j) >> 9, clamp 255                    (selisih dalam langkah 1/32, maks 8.0)
---   3. S   += E(k_j) = 32768*e^(-k_j/32)                    (dihitung CORDIC hiperbolik, exp_cordic.vhd)
---   4. pct  = (100*32768 + S/2) / S                         (pembagian restoring 7 bit), clamp 99
--- Semua penjumlahan/pengurangan memakai rca_n (full_adder tim).
+-- Menghitung keyakinan kelas pemenang dalam persen 2 digit dengan softmax p = 1/S.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -17,8 +10,8 @@ entity softmax_pct is
         rst_n  : in  std_logic;
         start  : in  std_logic;
         logits : in  logit_vec_t;
-        zmax   : in  logit_t;                       -- dari argmax_unit
-        pct    : out std_logic_vector(6 downto 0);  -- 0..99
+        zmax   : in  logit_t;
+        pct    : out std_logic_vector(6 downto 0);
         done   : out std_logic
     );
 end entity softmax_pct;
@@ -31,14 +24,13 @@ architecture rtl of softmax_pct is
     signal zp, zp_nx     : logit_t;
     signal t_nx          : logit_t;
     signal k_reg, k_nx   : std_logic_vector(7 downto 0);
-    signal s_sum, s_nx   : std_logic_vector(20 downto 0);   -- maks 10 * 32768 = 327680
+    signal s_sum, s_nx   : std_logic_vector(20 downto 0);
     signal e_val         : std_logic_vector(20 downto 0);
     signal exp_start     : std_logic;
     signal exp_e         : std_logic_vector(15 downto 0);
     signal exp_done      : std_logic;
 
-    -- pembagian: R / T, T = S << 6 lalu digeser kanan, 7 langkah
-    signal r_reg, t_reg  : std_logic_vector(26 downto 0);   -- unsigned, bit 26 = 0 (cadangan tanda)
+    signal r_reg, t_reg  : std_logic_vector(26 downto 0);
     signal n_nx          : std_logic_vector(26 downto 0);
     signal d_nx          : std_logic_vector(26 downto 0);
     signal ge            : std_logic;
@@ -59,18 +51,15 @@ begin
     t_n    <= not t_reg;
     q_ext  <= '0' & q_reg;
 
-    -- 1. zp = zmax + 256
     add256 : entity work.rca_n generic map (N => LOGIT_W)
         port map (a => zmax, b => C256, cin => '0', sum => zp_nx, cout => open, overflow => open);
 
-    -- 2. t = zp - z_j  (selalu >= 0)
     subz : entity work.rca_n generic map (N => LOGIT_W)
         port map (a => zp, b => zj_n, cin => '1', sum => t_nx,
                   cout => open, overflow => open);
     k_nx <= t_nx(16 downto 9) when t_nx(LOGIT_W - 1 downto 17) = (LOGIT_W - 1 downto 17 => '0')
             else (others => '1');
 
-    -- 3. E(k) dari CORDIC, lalu S += E(k)
     exp_u : entity work.exp_cordic
         port map (clk => clk, rst_n => rst_n, start => exp_start, k => k_reg,
                   e_out => exp_e, done => exp_done);
@@ -79,15 +68,12 @@ begin
     adde : entity work.rca_n generic map (N => 21)
         port map (a => s_sum, b => e_val, cin => '0', sum => s_nx, cout => open, overflow => open);
 
-    -- 4a. N = 100*32768 + S/2
     addn : entity work.rca_n generic map (N => 27)
         port map (a => N100, b => s_half, cin => '0', sum => n_nx,
                   cout => open, overflow => open);
-    -- 4b. R - T, ge = (R >= T)
     subd : entity work.rca_n generic map (N => 27)
         port map (a => r_reg, b => t_n, cin => '1', sum => d_nx, cout => open, overflow => open);
     ge <= not d_nx(26);
-    -- 4c. clamp: q >= 100 -> 99
     subq : entity work.rca_n generic map (N => 8)
         port map (a => q_ext, b => NEG100, cin => '1', sum => q100, cout => open, overflow => open);
 
@@ -117,7 +103,7 @@ begin
                 when S_DIFF =>
                     k_reg <= k_nx;
                     st    <= S_EXP;
-                when S_EXP =>                          -- exp_start = '1' di state ini
+                when S_EXP =>
                     st <= S_EXPW;
                 when S_EXPW =>
                     if exp_done = '1' then
@@ -133,7 +119,7 @@ begin
                     end if;
                 when S_DIV_INIT =>
                     r_reg <= n_nx;
-                    t_reg <= '0' & s_sum(19 downto 0) & "000000";      -- S << 6 (S <= 327680 < 2^19)
+                    t_reg <= '0' & s_sum(19 downto 0) & "000000";
                     q_reg <= (others => '0');
                     c_cnt <= (others => '0');
                     st    <= S_DIV;
@@ -149,7 +135,7 @@ begin
                         c_cnt <= c_nx;
                     end if;
                 when S_CLAMP =>
-                    if q100(7) = '0' then                 -- q - 100 >= 0
+                    if q100(7) = '0' then
                         pct_r <= std_logic_vector(to_unsigned(99, 7));
                     else
                         pct_r <= q_reg;

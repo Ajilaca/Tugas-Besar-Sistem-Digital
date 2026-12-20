@@ -1,4 +1,4 @@
--- Decoder 7-segment untuk DE1 (aktif rendah). seg(0)=a ... seg(6)=g.
+-- Decoder 7-segment aktif rendah untuk HEX di board DE1.
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -11,7 +11,7 @@ entity seg7_dec is
 end entity seg7_dec;
 
 architecture rtl of seg7_dec is
-    signal s : std_logic_vector(6 downto 0);   -- aktif tinggi, urutan gfedcba
+    signal s : std_logic_vector(6 downto 0);
 begin
     with d select s <=
         "0111111" when "0000",
@@ -24,6 +24,6 @@ begin
         "0000111" when "0111",
         "1111111" when "1000",
         "1101111" when "1001",
-        "1000000" when others;                 -- tanda '-' untuk nilai di luar 0..9
+        "1000000" when others;
     seg <= (others => '1') when blank = '1' else not s;
 end architecture rtl;

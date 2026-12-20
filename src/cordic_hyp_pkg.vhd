@@ -1,12 +1,11 @@
+-- Fungsi pendukung CORDIC hiperbolik (urutan geser tiap tahap dan gain).
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use ieee.math_real.all;
 
 package cordic_hyp_pkg is
-  -- Shift amount for pipeline stage k (0-based): 1,2,3,4,4,5,...,13,13,14,...,40,40,...
   function shift_of(k : natural) return natural;
-  -- Product of sqrt(1-2^-2i) over first n stages (hyperbolic gain Kh ~ 0.82816)
   function gain_of(n : natural) return real;
 end package;
 
@@ -17,7 +16,7 @@ package body cordic_hyp_pkg is
   begin
     for j in 0 to k - 1 loop
       if (s = 4 or s = 13 or s = 40) and not rep then
-        rep := true;           -- repeat this shift once
+        rep := true;
       else
         rep := false;
         s   := s + 1;

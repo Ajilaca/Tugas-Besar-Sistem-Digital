@@ -1,6 +1,4 @@
--- Mencari apakah gambar 10x10 sama persis dengan salah satu dari 30 sampel uji (IMG_ROM).
---   found = '1' dan idx = nomor sampel (0..29) bila cocok; found = '0' bila tidak ada yang sama.
---   Kombinasional: 30 pembanding 100 bit terhadap konstanta.
+-- Mengecek apakah gambar 10x10 sama persis dengan salah satu dari 30 sampel uji.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -22,7 +20,7 @@ begin
     begin
         f := '0';
         k := 0;
-        for n in N_SAMPLES - 1 downto 0 loop     -- nomor terkecil menang bila ada gambar kembar
+        for n in N_SAMPLES - 1 downto 0 loop
             if image = IMG_ROM(n) then
                 f := '1';
                 k := n;

@@ -1,7 +1,4 @@
--- Pipelined hyperbolic CORDIC, rotation mode.
--- Input : angle z (signed, Q3.17 by default), valid range |z| < 1.1182
--- Output: cosh(z), sinh(z) in same format, latency = STAGES clocks.
--- exp(z) = cosh(z) + sinh(z)
+-- CORDIC hiperbolik pipelined mode rotasi yang menghitung cosh(z) dan sinh(z).
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -10,9 +7,9 @@ use work.cordic_hyp_pkg.all;
 
 entity cordic_hyp is
   generic (
-    W      : positive := 20;   -- word width
-    FRAC   : positive := 17;   -- fractional bits
-    STAGES : positive := 16    -- pipeline stages (incl. repeated iterations)
+    W      : positive := 20;
+    FRAC   : positive := 17;
+    STAGES : positive := 16
   );
   port (
     clk      : in  std_logic;
@@ -39,7 +36,6 @@ architecture rtl of cordic_hyp is
   constant X0 : signed(W-1 downto 0) :=
     to_signed(integer(round((1.0 / gain_of(STAGES)) * 2.0 ** FRAC)), W);
 begin
-  -- stage 0 registers inputs, pre-scaled by 1/Kh
   process (clk)
   begin
     if rising_edge(clk) then
@@ -66,11 +62,11 @@ begin
         else
           v(k+1) <= v(k);
         end if;
-        if z(k)(W-1) = '0' then   -- z >= 0 : d = +1
+        if z(k)(W-1) = '0' then
           x(k+1) <= x(k) + shift_right(y(k), SH);
           y(k+1) <= y(k) + shift_right(x(k), SH);
           z(k+1) <= z(k) - AT;
-        else                      -- z < 0  : d = -1
+        else
           x(k+1) <= x(k) - shift_right(y(k), SH);
           y(k+1) <= y(k) - shift_right(x(k), SH);
           z(k+1) <= z(k) + AT;

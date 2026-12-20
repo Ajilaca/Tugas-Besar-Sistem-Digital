@@ -1,5 +1,6 @@
+-- FSM tiga state dari branch feat/res, tidak dipakai di desain board.
 library ieee;
-use ieee.std_logic_1164.all;  
+use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 entity residual_fsm is
@@ -7,9 +8,8 @@ entity residual_fsm is
         clk         : in  std_logic;
         start       : in  std_logic;
         stp         : in  std_logic;
-        comp_less   : in  std_logic; 
-        
-        -- output
+        comp_less   : in  std_logic;
+
         en_regA        : out std_logic;
         selector_regA  : out std_logic;
         en_regB        : out std_logic;

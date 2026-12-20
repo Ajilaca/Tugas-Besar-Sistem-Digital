@@ -1,5 +1,4 @@
--- Testbench exp_cordic: semua k = 0..255 dibandingkan dengan exp_ref.txt (model bit-exact Python).
--- Juga mencatat selisih terbesar terhadap nilai ideal round(32768*e^(-k/32)).
+-- Testbench exp_cordic: semua k = 0..255 dibandingkan dengan referensi Python exp_ref.txt.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -28,7 +27,7 @@ begin
         variable ch   : character;
     begin
         wait until rising_edge(clk); rst_n <= '1'; wait until rising_edge(clk);
-        readline(f, l);                                    -- baris judul
+        readline(f, l);
         while not endfile(f) loop
             readline(f, l);
             read(l, kk); read(l, e_ref); read(l, e_ideal);

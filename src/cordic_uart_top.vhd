@@ -1,8 +1,4 @@
--- UART front-end for the hyperbolic CORDIC (8N1).
---   PC -> FPGA : 2 bytes  z   = signed Q2.14, big-endian (MSB first)
---   FPGA -> PC : 4 bytes  cosh(z) MSB,LSB, sinh(z) MSB,LSB  (signed Q2.14)
--- z is clamped to +-1.1 rad (CORDIC convergence limit is 1.118).
--- led(0)=activity (toggles per request), led(1)=input was clamped.
+-- Antarmuka UART 8N1 untuk CORDIC hiperbolik: menerima z dari PC dan mengirim balik cosh(z) dan sinh(z).
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -14,9 +10,9 @@ entity cordic_uart_top is
   );
   port (
     clk     : in  std_logic;
-    rst_n   : in  std_logic;     -- active-low push button
-    uart_rx : in  std_logic;     -- from USB-TTL TXD
-    uart_tx : out std_logic;     -- to   USB-TTL RXD
+    rst_n   : in  std_logic;
+    uart_rx : in  std_logic;
+    uart_tx : out std_logic;
     led     : out std_logic_vector(1 downto 0)
   );
 end entity;
@@ -25,7 +21,7 @@ architecture rtl of cordic_uart_top is
   constant CPB    : positive := CLK_HZ / BAUD;
   constant W      : positive := 20;
   constant FRAC   : positive := 17;
-  constant LIM    : integer  := 18022;   -- round(1.1 * 2^14)
+  constant LIM    : integer  := 18022;
 
   signal rst, rst_s1, rst_s2 : std_logic;
   signal rx_v, tx_start, tx_busy : std_logic;
@@ -43,14 +39,13 @@ architecture rtl of cordic_uart_top is
   signal tx_wait : std_logic := '0';
   signal act, clamped : std_logic := '0';
 
-  function q14(v : signed) return std_logic_vector is   -- Q3.17 -> Q2.14
+  function q14(v : signed) return std_logic_vector is
     variable t : signed(15 downto 0);
   begin
     t := resize(shift_right(v, FRAC - 14), 16);
     return std_logic_vector(t);
   end function;
 begin
-  -- reset synchroniser
   process (clk) begin
     if rising_edge(clk) then
       rst_s1 <= not rst_n; rst_s2 <= rst_s1; rst <= rst_s2;
@@ -99,7 +94,7 @@ begin
               else
                 tx_d     <= res(31 - 8*nsent downto 24 - 8*nsent);
                 tx_start <= '1';
-                tx_wait  <= '1';          -- wait one clk for busy to rise
+                tx_wait  <= '1';
                 nsent    <= nsent + 1;
               end if;
             elsif tx_wait = '1' then

@@ -1,10 +1,4 @@
--- Bagian 1-8: penyimpan feature map 800 x 8 bit dari register (flip-flop), TANPA blok memori M4K.
--- Isi: nilai Q3.5 (= Q5.7 >> 2, dibulatkan dan dijenuhkan di resnet_backbone.vhd).
--- Tulis: register nomor waddr diisi wdata saat we = 1 (enable flip-flop dari dekoder alamat).
--- Baca : multiplexer 800:1 memilih register nomor raddr, hasilnya diregister (keluar 1 clock kemudian,
---        sama seperti RAM sinkron sebelumnya sehingga FSM tidak berubah).
--- Alamat >= 800 tidak menulis apa pun dan terbaca 0.
--- Atribut ramstyle "logic" + AUTO_RAM_RECOGNITION OFF di .qsf memastikan Quartus tidak memakai M4K.
+-- Penyimpan feature map 800 x 8 bit dari flip-flop, tanpa blok memori M4K.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;

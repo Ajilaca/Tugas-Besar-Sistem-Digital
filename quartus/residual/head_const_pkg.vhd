@@ -1,10 +1,9 @@
--- DIBUAT OTOMATIS oleh training/tiny_resnet8/gen_head_vhdl.py. Jangan diedit manual.
+-- Konstanta bobot FC dan data 30 sampel uji untuk bagian 9-11, dibuat otomatis oleh training/tiny_resnet8/gen_head_vhdl.py.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 package head_const_pkg is
-    -- FC: alamat = kelas*16 + input (8 bit, kelas 0..9, input 0..15), Q5.7 signed 12 bit, sudah /9
     type fc_w_rom_t is array (0 to 255) of std_logic_vector(11 downto 0);
     type fc_b_rom_t is array (0 to 15) of std_logic_vector(11 downto 0);
     type gap_rom_t is array (0 to 31, 0 to 15) of std_logic_vector(13 downto 0);
@@ -185,7 +184,6 @@ package head_const_pkg is
         8 => "111111011101",
         9 => "000000000011",
         others => (others => '0'));
-    -- 30 sampel biner (training/samples), sum9 hasil GAP dari inferensi integer bagian 1-8
     constant GAP_ROM : gap_rom_t := (
         0 => ("00000100011111", "00100010001011", "00000010101000", "00100110010001", "00000001110010", "00011110101011", "00001001111001", "00000100011000", "00000001101101", "00001011010011", "00000000000000", "00000000000000", "00010000101110", "00010001011001", "00011101001000", "00010010100110"),
         1 => ("00000011000001", "00011010011100", "00000000000011", "00011100000101", "00000000000000", "00100011000000", "00000100100010", "00000000000000", "00000000000000", "00001000010000", "00000000000000", "00000000000000", "00001010110101", "00010100011111", "00011011001110", "00001101110001"),
@@ -250,8 +248,6 @@ package head_const_pkg is
         28 => "1001",
         29 => "1001",
         others => "1111");
-    -- gambar 10x10 biner tiap sampel: bit 99 = baris 0 kolom 0 (kiri atas), bit 0 = baris 9 kolom 9.
-    -- baris r = bit (99-10r) downto (90-10r); di dalam baris, kolom 0 = SW9 ... kolom 9 = SW0
     constant IMG_ROM : img_rom_t := (
         0 => "0000000000000000000000000110000000111100000111011000010001100001001110000111110000011110000000000000",
         1 => "0000000000000000000000001111000001100110000100001000010000100001000010000100010000011110000000000000",

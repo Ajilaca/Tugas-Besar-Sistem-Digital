@@ -1,15 +1,4 @@
--- FSM satu stage residual (dipasang 3 kali di resnet_backbone, STAGE = 1, 2, 3).
--- Berasal dari FSM Brian (layer1_conv1_fsm): state IDLE -> INIT_OUT -> MUL_START -> MUL_WAIT -> WRITE_OUT,
--- loop out_ch / out_row / out_col / in_ch / k_row / k_col, dan deteksi padding.
--- Perbaikan:
---   * diparameterkan: satu entity untuk semua layer; tiap stage menjalankan 3 pass dari PASS_TAB
---     (stage 1: conv1, layer1.conv1, layer1.conv2; stage 2: layer2.shortcut, .conv1, .conv2;
---      stage 3: layer3.shortcut, .conv1, .conv2 + GAP). Ukuran, channel, stride, kernel 1x1/3x3,
---     ReLU, residual dan alamat feature map diambil dari tabel, bukan disalin per layer;
---   * alamat feature map linear di fmap_reg bersama: ch_base + pix_base + koff (lihat resnet_backbone);
---   * stride 2 dan shortcut 1x1 didukung; perkalian dengan input 0 (padding atau nilai 0) dilewati;
---   * state tambahan: BIAS (akumulator = bias), ROUND (pembulatan + ReLU), RES_READ / RES_ADD
---     (baca shortcut lalu jumlahkan), dan semua penghitung memakai rca_n (full_adder tim).
+-- FSM satu stage residual yang mengatur urutan 3 pass konvolusi dari PASS_TAB, dipasang 3 kali di resnet_backbone.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -20,17 +9,15 @@ entity residual_stage_fsm is
     port (
         clk           : in  std_logic;
         rst_n         : in  std_logic;
-        start         : in  std_logic;                      -- pulsa 1 clock
-        act_zero      : in  std_logic;                      -- dari datapath: input = 0
+        start         : in  std_logic;
+        act_zero      : in  std_logic;
         mul_done      : in  std_logic;
         busy          : out std_logic;
-        done          : out std_logic;                      -- pulsa 1 clock, stage selesai
-        pass_no       : out std_logic_vector(3 downto 0);   -- nomor pass global (0..8)
-        -- ke fmap_reg / gambar
+        done          : out std_logic;
+        pass_no       : out std_logic_vector(3 downto 0);
         raddr         : out std_logic_vector(10 downto 0);
         waddr         : out std_logic_vector(10 downto 0);
         fm_we         : out std_logic;
-        -- ke datapath
         w_addr        : out std_logic_vector(11 downto 0);
         src_img       : out std_logic;
         relu          : out std_logic;
@@ -50,11 +37,10 @@ architecture behavioral of residual_stage_fsm is
                      S_ROUND, S_RES_READ, S_RES_ADD, S_WRITE_OUT);
     signal state : state_t;
 
-    constant P0 : integer := 3 * (STAGE - 1);                 -- pass global pertama stage ini
-    signal lp   : std_logic_vector(1 downto 0);              -- pass lokal 0..2
+    constant P0 : integer := 3 * (STAGE - 1);
+    signal lp   : std_logic_vector(1 downto 0);
     signal cfg  : pass_t;
 
-    -- penghitung loop (o = out_ch, oy/ox = out_row/out_col, c = in_ch, ky/kx = k_row/k_col)
     signal o, oy, ox, c        : std_logic_vector(3 downto 0);
     signal ky, kx              : std_logic_vector(1 downto 0);
     signal iy, ix, iy0, ix0    : std_logic_vector(4 downto 0);
@@ -64,7 +50,6 @@ architecture behavioral of residual_stage_fsm is
     signal w_row, w_ptr, b_ptr : std_logic_vector(11 downto 0);
     signal out_ptr             : std_logic_vector(10 downto 0);
 
-    -- hasil penjumlah (rca_n)
     signal o_n, oy_n, ox_n, c_n         : std_logic_vector(3 downto 0);
     signal lp_n, ky_n, kx_n             : std_logic_vector(1 downto 0);
     signal iy_n, ix_n, iy0_n, ix0_n     : std_logic_vector(4 downto 0);
@@ -77,14 +62,12 @@ architecture behavioral of residual_stage_fsm is
     signal out_ptr_n, waddr_i, res_addr : std_logic_vector(10 downto 0);
     signal lp4, p0_4                    : std_logic_vector(3 downto 0);
 
-    -- status loop
     signal kx_last, ky_last, c_last, mac_last : std_logic;
     signal ox_last, oy_last, o_last, pass_last : std_logic;
     signal in_pad_zero, iy_eq, ix_eq : std_logic;
 begin
     cfg <= PASS_TAB(P0 + to_integer(unsigned(lp)));
 
-    ---------------------------------------------------------------- penghitung (semua rca_n)
     inc_kx : entity work.rca_n generic map (N => 2)
         port map (a => kx, b => "00", cin => '1', sum => kx_n, cout => open, overflow => open);
     inc_ky : entity work.rca_n generic map (N => 2)
@@ -122,7 +105,6 @@ begin
     add_rowb : entity work.rca_n generic map (N => 12)
         port map (a => row_base, b => cfg.row_step, cin => '0', sum => row_base_n, cout => open, overflow => open);
 
-    -- alamat input = ch_base + pix_base + koff (12 bit two's complement, 11 bit bawah dipakai)
     add_addr1 : entity work.rca_n generic map (N => 12)
         port map (a => ch_base12, b => pix_base, cin => '0', sum => addr_a, cout => open, overflow => open);
     add_addr2 : entity work.rca_n generic map (N => 12)
@@ -139,7 +121,6 @@ begin
     add_raddr : entity work.rca_n generic map (N => 11)
         port map (a => cfg.res_base, b => out_ptr, cin => '0', sum => res_addr, cout => open, overflow => open);
 
-    -- nomor pass global = P0 + lp (hanya untuk tampilan)
     lp4  <= "00" & lp;
     p0_4 <= std_logic_vector(to_unsigned(P0, 4));
     add_pass : entity work.rca_n generic map (N => 4)
@@ -154,13 +135,11 @@ begin
     o_last    <= '1' when o = cfg.cout_m1 else '0';
     pass_last <= '1' when lp = "10" else '0';
 
-    -- padding: koordinat input negatif atau = H (koordinat terbesar yang mungkin adalah H)
     iy_eq       <= '1' when iy = cfg.h_in else '0';
     ix_eq       <= '1' when ix = cfg.h_in else '0';
     in_pad_zero <= iy(4) or ix(4) or iy_eq or ix_eq;
 
-    ---------------------------------------------------------------- keluaran ke fmap dan datapath
-    w_addr  <= b_ptr when state = S_INIT_OUT else w_ptr;      -- INIT_OUT: tabel membaca bias[o]
+    w_addr  <= b_ptr when state = S_INIT_OUT else w_ptr;
     raddr   <= res_addr when state = S_RES_READ else addr_b(10 downto 0);
     waddr   <= waddr_i;
     fm_we   <= '1' when state = S_WRITE_OUT else '0';
@@ -190,9 +169,7 @@ begin
         end case;
     end process comb_proc;
 
-    ---------------------------------------------------------------- FSM
     seq_proc : process (clk, rst_n)
-        -- maju ke langkah MAC berikutnya (k_col, lalu k_row, lalu in_ch)
         procedure next_mac is
         begin
             w_ptr <= w_ptr_n;
@@ -234,7 +211,7 @@ begin
                         state <= S_INIT_PASS;
                     end if;
 
-                when S_INIT_PASS =>                  -- awal satu pass (satu lapisan konvolusi)
+                when S_INIT_PASS =>
                     o <= (others => '0'); oy <= (others => '0'); ox <= (others => '0');
                     out_ptr  <= (others => '0');
                     w_row    <= cfg.w_base;
@@ -244,7 +221,7 @@ begin
                     iy0 <= cfg.pad_neg; ix0 <= cfg.pad_neg;
                     state <= S_INIT_OUT;
 
-                when S_INIT_OUT =>                   -- awal satu piksel output
+                when S_INIT_OUT =>
                     c <= (others => '0'); ky <= "00"; kx <= "00";
                     koff    <= (others => '0');
                     ch_base <= cfg.in_base;
@@ -252,17 +229,17 @@ begin
                     w_ptr <= w_row;
                     state <= S_BIAS;
 
-                when S_BIAS =>                       -- datapath: acc' = bias << 5
+                when S_BIAS =>
                     state <= S_FETCH;
 
-                when S_FETCH =>                      -- fmap / tabel bobot membaca input dan bobot
+                when S_FETCH =>
                     if in_pad_zero = '1' then
-                        next_mac;                    -- padding: nilainya 0, lewati
+                        next_mac;
                     else
                         state <= S_MUL_START;
                     end if;
 
-                when S_MUL_START =>                  -- mulai kali bila input /= 0
+                when S_MUL_START =>
                     if act_zero = '1' then
                         next_mac;
                     else
@@ -270,24 +247,24 @@ begin
                     end if;
 
                 when S_MUL_WAIT =>
-                    if mul_done = '1' then           -- datapath: acc' += input * bobot
+                    if mul_done = '1' then
                         next_mac;
                     end if;
 
-                when S_ROUND =>                      -- datapath: v = jenuh((acc' + 16) >> 5), ReLU
+                when S_ROUND =>
                     if cfg.res_en = '1' then
                         state <= S_RES_READ;
                     else
                         state <= S_WRITE_OUT;
                     end if;
 
-                when S_RES_READ =>                   -- fmap membaca nilai shortcut
+                when S_RES_READ =>
                     state <= S_RES_ADD;
 
-                when S_RES_ADD =>                    -- datapath: v = ReLU(v + shortcut)
+                when S_RES_ADD =>
                     state <= S_WRITE_OUT;
 
-                when S_WRITE_OUT =>                  -- simpan v (8 bit), maju ke piksel berikutnya
+                when S_WRITE_OUT =>
                     out_ptr <= out_ptr_n;
                     state   <= S_INIT_OUT;
                     if ox_last = '0' then
@@ -297,10 +274,10 @@ begin
                         if oy_last = '0' then
                             oy <= oy_n; iy0 <= iy0_n;
                             row_base <= row_base_n; pix_base <= row_base_n;
-                        else                         -- satu channel output selesai
+                        else
                             oy <= (others => '0'); iy0 <= cfg.pad_neg;
                             row_base <= cfg.row_init; pix_base <= cfg.row_init;
-                            w_row <= w_ptr;          -- bobot channel berikutnya tepat setelahnya
+                            w_row <= w_ptr;
                             b_ptr <= b_ptr_n;
                             if o_last = '0' then
                                 o <= o_n;
