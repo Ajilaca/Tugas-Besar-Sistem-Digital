@@ -1,0 +1,1093 @@
+TimeQuest Timing Analyzer report for cordic_uart_top_197
+Sun Dec 20 14:33:33 2026
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow Model Fmax Summary
+  7. Slow Model Setup Summary
+  8. Slow Model Hold Summary
+  9. Slow Model Recovery Summary
+ 10. Slow Model Removal Summary
+ 11. Slow Model Minimum Pulse Width Summary
+ 12. Slow Model Setup: 'clk'
+ 13. Slow Model Hold: 'clk'
+ 14. Slow Model Minimum Pulse Width: 'clk'
+ 15. Setup Times
+ 16. Hold Times
+ 17. Clock to Output Times
+ 18. Minimum Clock to Output Times
+ 19. Fast Model Setup Summary
+ 20. Fast Model Hold Summary
+ 21. Fast Model Recovery Summary
+ 22. Fast Model Removal Summary
+ 23. Fast Model Minimum Pulse Width Summary
+ 24. Fast Model Setup: 'clk'
+ 25. Fast Model Hold: 'clk'
+ 26. Fast Model Minimum Pulse Width: 'clk'
+ 27. Setup Times
+ 28. Hold Times
+ 29. Clock to Output Times
+ 30. Minimum Clock to Output Times
+ 31. Multicorner Timing Analysis Summary
+ 32. Setup Times
+ 33. Hold Times
+ 34. Clock to Output Times
+ 35. Minimum Clock to Output Times
+ 36. Setup Transfers
+ 37. Hold Transfers
+ 38. Report TCCS
+ 39. Report RSKM
+ 40. Unconstrained Paths
+ 41. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; cordic_uart_top_197                                               ;
+; Device Family      ; Cyclone II                                                        ;
+; Device Name        ; EP2C20F484C7                                                      ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Unavailable                                                       ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 20     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++-------------------------------------------------------------+
+; SDC File List                                               ;
++-------------------------+--------+--------------------------+
+; SDC File Path           ; Status ; Read at                  ;
++-------------------------+--------+--------------------------+
+; cordic_uart_top_197.sdc ; OK     ; Sun Dec 20 14:33:33 2026 ;
++-------------------------+--------+--------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                          ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; clk        ; Base ; 5.076  ; 197.01 MHz ; 0.000 ; 2.538 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++--------------------------------------------------+
+; Slow Model Fmax Summary                          ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 196.23 MHz ; 196.23 MHz      ; clk        ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++--------------------------------+
+; Slow Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; clk   ; -0.020 ; -0.034        ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Slow Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 0.445 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++-------+-------+------------------------+
+; Clock ; Slack ; End Point TNS          ;
++-------+-------+------------------------+
+; clk   ; 1.427 ; 0.000                  ;
++-------+-------+------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'clk'                                                                                                                      ;
++--------+-------------------------------+-------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                     ; To Node                       ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-------------------------------+-------------------------------+--------------+-------------+--------------+------------+------------+
+; -0.020 ; cordic_hyp:u_cordic|y[15][14] ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 5.134      ;
+; -0.014 ; cordic_hyp:u_cordic|x[15][14] ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 5.128      ;
+; 0.001  ; cordic_hyp:u_cordic|x[8][8]   ; cordic_hyp:u_cordic|y[9][19]  ; clk          ; clk         ; 5.076        ; 0.007      ; 5.120      ;
+; 0.019  ; cordic_hyp:u_cordic|y[15][17] ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 5.095      ;
+; 0.022  ; cordic_hyp:u_cordic|x[13][13] ; cordic_hyp:u_cordic|y[14][19] ; clk          ; clk         ; 5.076        ; 0.004      ; 5.096      ;
+; 0.074  ; cordic_hyp:u_cordic|y[15][0]  ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.009      ; 5.049      ;
+; 0.079  ; cordic_hyp:u_cordic|y[15][18] ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 5.035      ;
+; 0.081  ; cordic_hyp:u_cordic|x[8][8]   ; cordic_hyp:u_cordic|y[9][18]  ; clk          ; clk         ; 5.076        ; 0.007      ; 5.040      ;
+; 0.082  ; cordic_hyp:u_cordic|x[15][0]  ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; -0.005     ; 5.027      ;
+; 0.084  ; cordic_hyp:u_cordic|x[15][15] ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 5.030      ;
+; 0.091  ; cordic_hyp:u_cordic|y[15][15] ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 5.023      ;
+; 0.100  ; cordic_hyp:u_cordic|z[12][19] ; cordic_hyp:u_cordic|x[13][19] ; clk          ; clk         ; 5.076        ; -0.007     ; 5.007      ;
+; 0.102  ; cordic_hyp:u_cordic|x[13][13] ; cordic_hyp:u_cordic|y[14][18] ; clk          ; clk         ; 5.076        ; 0.004      ; 5.016      ;
+; 0.110  ; cordic_hyp:u_cordic|x[15][1]  ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; -0.005     ; 4.999      ;
+; 0.124  ; cordic_hyp:u_cordic|z[8][19]  ; cordic_hyp:u_cordic|y[9][19]  ; clk          ; clk         ; 5.076        ; 0.000      ; 4.990      ;
+; 0.137  ; cordic_hyp:u_cordic|y[9][9]   ; cordic_hyp:u_cordic|x[10][19] ; clk          ; clk         ; 5.076        ; -0.002     ; 4.975      ;
+; 0.161  ; cordic_hyp:u_cordic|x[8][8]   ; cordic_hyp:u_cordic|y[9][17]  ; clk          ; clk         ; 5.076        ; 0.007      ; 4.960      ;
+; 0.170  ; cordic_hyp:u_cordic|z[7][19]  ; cordic_hyp:u_cordic|y[8][19]  ; clk          ; clk         ; 5.076        ; 0.001      ; 4.945      ;
+; 0.175  ; cordic_hyp:u_cordic|y[15][19] ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.939      ;
+; 0.180  ; cordic_hyp:u_cordic|z[12][19] ; cordic_hyp:u_cordic|x[13][18] ; clk          ; clk         ; 5.076        ; -0.007     ; 4.927      ;
+; 0.182  ; cordic_hyp:u_cordic|x[13][13] ; cordic_hyp:u_cordic|y[14][17] ; clk          ; clk         ; 5.076        ; 0.004      ; 4.936      ;
+; 0.191  ; cordic_hyp:u_cordic|z[11][19] ; cordic_hyp:u_cordic|x[12][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.923      ;
+; 0.203  ; cordic_hyp:u_cordic|z[4][19]  ; cordic_hyp:u_cordic|x[5][19]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.907      ;
+; 0.204  ; cordic_hyp:u_cordic|z[8][19]  ; cordic_hyp:u_cordic|y[9][18]  ; clk          ; clk         ; 5.076        ; 0.000      ; 4.910      ;
+; 0.210  ; cordic_hyp:u_cordic|y[15][14] ; cordic_hyp:u_cordic|x[16][17] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.904      ;
+; 0.217  ; cordic_hyp:u_cordic|y[9][9]   ; cordic_hyp:u_cordic|x[10][18] ; clk          ; clk         ; 5.076        ; -0.002     ; 4.895      ;
+; 0.217  ; cordic_hyp:u_cordic|y[15][16] ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.897      ;
+; 0.219  ; cordic_hyp:u_cordic|x[15][14] ; cordic_hyp:u_cordic|y[16][17] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.895      ;
+; 0.221  ; cordic_hyp:u_cordic|z[4][19]  ; cordic_hyp:u_cordic|y[5][19]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.889      ;
+; 0.228  ; cordic_hyp:u_cordic|x[4][5]   ; cordic_hyp:u_cordic|y[5][19]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.882      ;
+; 0.232  ; cordic_hyp:u_cordic|z[5][19]  ; cordic_hyp:u_cordic|x[6][19]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.878      ;
+; 0.241  ; cordic_hyp:u_cordic|x[15][16] ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.873      ;
+; 0.249  ; cordic_hyp:u_cordic|y[15][17] ; cordic_hyp:u_cordic|x[16][17] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.865      ;
+; 0.250  ; cordic_hyp:u_cordic|z[7][19]  ; cordic_hyp:u_cordic|y[8][18]  ; clk          ; clk         ; 5.076        ; 0.001      ; 4.865      ;
+; 0.256  ; cordic_hyp:u_cordic|x[7][10]  ; cordic_hyp:u_cordic|y[8][19]  ; clk          ; clk         ; 5.076        ; 0.006      ; 4.864      ;
+; 0.257  ; cordic_hyp:u_cordic|x[13][17] ; cordic_hyp:u_cordic|y[14][19] ; clk          ; clk         ; 5.076        ; 0.004      ; 4.861      ;
+; 0.259  ; cordic_hyp:u_cordic|z[14][19] ; cordic_hyp:u_cordic|y[15][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.855      ;
+; 0.260  ; cordic_hyp:u_cordic|z[12][19] ; cordic_hyp:u_cordic|x[13][17] ; clk          ; clk         ; 5.076        ; -0.007     ; 4.847      ;
+; 0.264  ; cordic_hyp:u_cordic|z[8][19]  ; cordic_hyp:u_cordic|x[9][19]  ; clk          ; clk         ; 5.076        ; -0.001     ; 4.849      ;
+; 0.266  ; cordic_hyp:u_cordic|x[15][19] ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.848      ;
+; 0.267  ; cordic_hyp:u_cordic|z[9][19]  ; cordic_hyp:u_cordic|x[10][19] ; clk          ; clk         ; 5.076        ; -0.001     ; 4.846      ;
+; 0.269  ; cordic_hyp:u_cordic|y[6][11]  ; cordic_hyp:u_cordic|x[7][19]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.841      ;
+; 0.271  ; cordic_hyp:u_cordic|z[11][19] ; cordic_hyp:u_cordic|x[12][18] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.843      ;
+; 0.283  ; cordic_hyp:u_cordic|z[4][19]  ; cordic_hyp:u_cordic|x[5][18]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.827      ;
+; 0.283  ; cordic_hyp:u_cordic|x[12][12] ; cordic_hyp:u_cordic|y[13][19] ; clk          ; clk         ; 5.076        ; -0.006     ; 4.825      ;
+; 0.284  ; cordic_hyp:u_cordic|z[8][19]  ; cordic_hyp:u_cordic|y[9][17]  ; clk          ; clk         ; 5.076        ; 0.000      ; 4.830      ;
+; 0.297  ; cordic_hyp:u_cordic|y[9][9]   ; cordic_hyp:u_cordic|x[10][17] ; clk          ; clk         ; 5.076        ; -0.002     ; 4.815      ;
+; 0.301  ; cordic_hyp:u_cordic|z[4][19]  ; cordic_hyp:u_cordic|y[5][18]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.809      ;
+; 0.305  ; cordic_hyp:u_cordic|y[15][2]  ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.009      ; 4.818      ;
+; 0.307  ; cordic_hyp:u_cordic|y[15][0]  ; cordic_hyp:u_cordic|y[16][17] ; clk          ; clk         ; 5.076        ; 0.009      ; 4.816      ;
+; 0.308  ; cordic_hyp:u_cordic|z[2][19]  ; cordic_hyp:u_cordic|x[3][19]  ; clk          ; clk         ; 5.076        ; -0.002     ; 4.804      ;
+; 0.308  ; cordic_hyp:u_cordic|y[15][14] ; cordic_hyp:u_cordic|x[16][16] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.806      ;
+; 0.308  ; cordic_hyp:u_cordic|x[4][5]   ; cordic_hyp:u_cordic|y[5][18]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.802      ;
+; 0.309  ; cordic_hyp:u_cordic|z[11][19] ; cordic_hyp:u_cordic|y[12][19] ; clk          ; clk         ; 5.076        ; -0.002     ; 4.803      ;
+; 0.309  ; cordic_hyp:u_cordic|y[15][18] ; cordic_hyp:u_cordic|x[16][17] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.805      ;
+; 0.311  ; cordic_hyp:u_cordic|x[6][11]  ; cordic_hyp:u_cordic|y[7][19]  ; clk          ; clk         ; 5.076        ; -0.005     ; 4.798      ;
+; 0.312  ; cordic_hyp:u_cordic|z[5][19]  ; cordic_hyp:u_cordic|x[6][18]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.798      ;
+; 0.312  ; cordic_hyp:u_cordic|x[15][0]  ; cordic_hyp:u_cordic|x[16][17] ; clk          ; clk         ; 5.076        ; -0.005     ; 4.797      ;
+; 0.314  ; cordic_hyp:u_cordic|z[13][19] ; cordic_hyp:u_cordic|x[14][19] ; clk          ; clk         ; 5.076        ; -0.007     ; 4.793      ;
+; 0.317  ; cordic_hyp:u_cordic|x[15][15] ; cordic_hyp:u_cordic|y[16][17] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.797      ;
+; 0.319  ; cordic_hyp:u_cordic|x[15][14] ; cordic_hyp:u_cordic|y[16][16] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.795      ;
+; 0.321  ; cordic_hyp:u_cordic|y[15][15] ; cordic_hyp:u_cordic|x[16][17] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.793      ;
+; 0.327  ; cordic_hyp:u_cordic|x[6][12]  ; cordic_hyp:u_cordic|y[7][19]  ; clk          ; clk         ; 5.076        ; -0.005     ; 4.782      ;
+; 0.330  ; cordic_hyp:u_cordic|z[7][19]  ; cordic_hyp:u_cordic|y[8][17]  ; clk          ; clk         ; 5.076        ; 0.001      ; 4.785      ;
+; 0.332  ; cordic_hyp:u_cordic|y[13][13] ; cordic_hyp:u_cordic|x[14][19] ; clk          ; clk         ; 5.076        ; -0.003     ; 4.779      ;
+; 0.335  ; cordic_hyp:u_cordic|x[8][8]   ; cordic_hyp:u_cordic|y[9][16]  ; clk          ; clk         ; 5.076        ; 0.007      ; 4.786      ;
+; 0.336  ; cordic_hyp:u_cordic|y[9][11]  ; cordic_hyp:u_cordic|x[10][19] ; clk          ; clk         ; 5.076        ; -0.002     ; 4.776      ;
+; 0.336  ; cordic_hyp:u_cordic|x[7][10]  ; cordic_hyp:u_cordic|y[8][18]  ; clk          ; clk         ; 5.076        ; 0.006      ; 4.784      ;
+; 0.337  ; cordic_hyp:u_cordic|x[13][17] ; cordic_hyp:u_cordic|y[14][18] ; clk          ; clk         ; 5.076        ; 0.004      ; 4.781      ;
+; 0.338  ; cordic_hyp:u_cordic|y[10][10] ; cordic_hyp:u_cordic|x[11][19] ; clk          ; clk         ; 5.076        ; -0.002     ; 4.774      ;
+; 0.339  ; cordic_hyp:u_cordic|z[14][19] ; cordic_hyp:u_cordic|y[15][18] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.775      ;
+; 0.340  ; cordic_hyp:u_cordic|x[15][2]  ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; -0.005     ; 4.769      ;
+; 0.340  ; cordic_hyp:u_cordic|x[15][1]  ; cordic_hyp:u_cordic|x[16][17] ; clk          ; clk         ; 5.076        ; -0.005     ; 4.769      ;
+; 0.344  ; cordic_hyp:u_cordic|x[5][11]  ; cordic_hyp:u_cordic|y[6][19]  ; clk          ; clk         ; 5.076        ; -0.002     ; 4.768      ;
+; 0.344  ; cordic_hyp:u_cordic|z[8][19]  ; cordic_hyp:u_cordic|x[9][18]  ; clk          ; clk         ; 5.076        ; -0.001     ; 4.769      ;
+; 0.347  ; cordic_hyp:u_cordic|z[9][19]  ; cordic_hyp:u_cordic|x[10][18] ; clk          ; clk         ; 5.076        ; -0.001     ; 4.766      ;
+; 0.347  ; cordic_hyp:u_cordic|y[15][17] ; cordic_hyp:u_cordic|x[16][16] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.767      ;
+; 0.348  ; cordic_hyp:u_cordic|z[6][19]  ; cordic_hyp:u_cordic|y[7][19]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.762      ;
+; 0.349  ; cordic_hyp:u_cordic|y[6][11]  ; cordic_hyp:u_cordic|x[7][18]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.761      ;
+; 0.351  ; cordic_hyp:u_cordic|z[7][19]  ; cordic_hyp:u_cordic|x[8][19]  ; clk          ; clk         ; 5.076        ; 0.000      ; 4.763      ;
+; 0.351  ; cordic_hyp:u_cordic|z[11][19] ; cordic_hyp:u_cordic|x[12][17] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.763      ;
+; 0.356  ; cordic_hyp:u_cordic|x[13][13] ; cordic_hyp:u_cordic|y[14][16] ; clk          ; clk         ; 5.076        ; 0.004      ; 4.762      ;
+; 0.357  ; cordic_hyp:u_cordic|z[3][19]  ; cordic_hyp:u_cordic|y[4][19]  ; clk          ; clk         ; 5.076        ; -0.005     ; 4.752      ;
+; 0.363  ; cordic_hyp:u_cordic|z[4][19]  ; cordic_hyp:u_cordic|x[5][17]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.747      ;
+; 0.363  ; cordic_hyp:u_cordic|x[12][12] ; cordic_hyp:u_cordic|y[13][18] ; clk          ; clk         ; 5.076        ; -0.006     ; 4.745      ;
+; 0.375  ; cordic_hyp:u_cordic|x[15][17] ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.739      ;
+; 0.378  ; cordic_hyp:u_cordic|z[14][19] ; cordic_hyp:u_cordic|x[15][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.736      ;
+; 0.379  ; cordic_hyp:u_cordic|z[5][19]  ; cordic_hyp:u_cordic|y[6][19]  ; clk          ; clk         ; 5.076        ; -0.005     ; 4.730      ;
+; 0.381  ; cordic_hyp:u_cordic|z[4][19]  ; cordic_hyp:u_cordic|y[5][17]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.729      ;
+; 0.382  ; cordic_hyp:u_cordic|y[15][14] ; cordic_hyp:u_cordic|x[16][15] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.732      ;
+; 0.382  ; cordic_hyp:u_cordic|y[12][14] ; cordic_hyp:u_cordic|x[13][19] ; clk          ; clk         ; 5.076        ; -0.007     ; 4.725      ;
+; 0.388  ; cordic_hyp:u_cordic|z[2][19]  ; cordic_hyp:u_cordic|x[3][18]  ; clk          ; clk         ; 5.076        ; -0.002     ; 4.724      ;
+; 0.388  ; cordic_hyp:u_cordic|x[4][5]   ; cordic_hyp:u_cordic|y[5][17]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.722      ;
+; 0.389  ; cordic_hyp:u_cordic|z[11][19] ; cordic_hyp:u_cordic|y[12][18] ; clk          ; clk         ; 5.076        ; -0.002     ; 4.723      ;
+; 0.391  ; cordic_hyp:u_cordic|x[6][11]  ; cordic_hyp:u_cordic|y[7][18]  ; clk          ; clk         ; 5.076        ; -0.005     ; 4.718      ;
+; 0.392  ; cordic_hyp:u_cordic|z[5][19]  ; cordic_hyp:u_cordic|x[6][17]  ; clk          ; clk         ; 5.076        ; -0.004     ; 4.718      ;
+; 0.394  ; cordic_hyp:u_cordic|z[13][19] ; cordic_hyp:u_cordic|x[14][18] ; clk          ; clk         ; 5.076        ; -0.007     ; 4.713      ;
+; 0.397  ; cordic_hyp:u_cordic|x[15][14] ; cordic_hyp:u_cordic|y[16][15] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.717      ;
+; 0.400  ; cordic_hyp:u_cordic|x[15][18] ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 4.714      ;
+; 0.401  ; cordic_hyp:u_cordic|y[4][12]  ; cordic_hyp:u_cordic|x[5][19]  ; clk          ; clk         ; 5.076        ; -0.001     ; 4.712      ;
++--------+-------------------------------+-------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'clk'                                                                                                                     ;
++-------+-------------------------------+------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                     ; To Node                      ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-------------------------------+------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.445 ; uart_rx:u_rx|st.IDLE          ; uart_rx:u_rx|st.IDLE         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_rx:u_rx|st.START         ; uart_rx:u_rx|st.START        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_rx:u_rx|idx[2]           ; uart_rx:u_rx|idx[2]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_rx:u_rx|idx[1]           ; uart_rx:u_rx|idx[1]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_rx:u_rx|idx[0]           ; uart_rx:u_rx|idx[0]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_rx:u_rx|st.STOP          ; uart_rx:u_rx|st.STOP         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; tx_wait                       ; tx_wait                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; nsent[0]                      ; nsent[0]                     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; nsent[1]                      ; nsent[1]                     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; nsent[2]                      ; nsent[2]                     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; st.S_B2                       ; st.S_B2                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; st.S_WAIT                     ; st.S_WAIT                    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; st.S_B1                       ; st.S_B1                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; st.S_SEND                     ; st.S_SEND                    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_tx:u_tx|idx[0]           ; uart_tx:u_tx|idx[0]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_tx:u_tx|idx[1]           ; uart_tx:u_tx|idx[1]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_tx:u_tx|idx[2]           ; uart_tx:u_tx|idx[2]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_tx:u_tx|idx[3]           ; uart_tx:u_tx|idx[3]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_tx:u_tx|active           ; uart_tx:u_tx|active          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; act                           ; act                          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; clamped                       ; clamped                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.611 ; rst_s2                        ; rst                          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.897      ;
+; 0.611 ; cordic_hyp:u_cordic|z[7][4]   ; cordic_hyp:u_cordic|z[8][4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.897      ;
+; 0.612 ; cordic_hyp:u_cordic|z[10][5]  ; cordic_hyp:u_cordic|z[11][5] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.898      ;
+; 0.613 ; cordic_hyp:u_cordic|v[11]     ; cordic_hyp:u_cordic|v[12]    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.899      ;
+; 0.613 ; cordic_hyp:u_cordic|z[6][9]   ; cordic_hyp:u_cordic|z[7][9]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.899      ;
+; 0.613 ; cordic_hyp:u_cordic|x[16][9]  ; res[22]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.899      ;
+; 0.614 ; cordic_hyp:u_cordic|y[16][19] ; res[15]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.900      ;
+; 0.615 ; cordic_hyp:u_cordic|y[16][10] ; res[7]                       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.901      ;
+; 0.616 ; cordic_hyp:u_cordic|z[7][5]   ; cordic_hyp:u_cordic|z[8][5]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.902      ;
+; 0.617 ; cordic_hyp:u_cordic|v[12]     ; cordic_hyp:u_cordic|v[13]    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.903      ;
+; 0.617 ; cordic_hyp:u_cordic|z[9][4]   ; cordic_hyp:u_cordic|z[10][4] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.903      ;
+; 0.618 ; cordic_hyp:u_cordic|v[13]     ; cordic_hyp:u_cordic|v[14]    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.904      ;
+; 0.618 ; cordic_hyp:u_cordic|z[8][4]   ; cordic_hyp:u_cordic|z[9][4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.904      ;
+; 0.619 ; cordic_hyp:u_cordic|v[10]     ; cordic_hyp:u_cordic|v[11]    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.905      ;
+; 0.619 ; cordic_hyp:u_cordic|z[6][5]   ; cordic_hyp:u_cordic|z[7][5]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.905      ;
+; 0.619 ; cordic_hyp:u_cordic|y[16][15] ; res[12]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.905      ;
+; 0.619 ; cordic_hyp:u_cordic|y[16][7]  ; res[4]                       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.905      ;
+; 0.619 ; cordic_hyp:u_cordic|y[16][8]  ; res[5]                       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.905      ;
+; 0.619 ; cordic_hyp:u_cordic|y[16][16] ; res[13]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.905      ;
+; 0.620 ; res[6]                        ; tx_d[6]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.906      ;
+; 0.620 ; cordic_hyp:u_cordic|x[16][10] ; res[23]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.906      ;
+; 0.621 ; cordic_hyp:u_cordic|v[3]      ; cordic_hyp:u_cordic|v[4]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.907      ;
+; 0.621 ; cordic_hyp:u_cordic|v[6]      ; cordic_hyp:u_cordic|v[7]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.907      ;
+; 0.622 ; cordic_hyp:u_cordic|v[2]      ; cordic_hyp:u_cordic|v[3]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.908      ;
+; 0.622 ; cordic_hyp:u_cordic|v[4]      ; cordic_hyp:u_cordic|v[5]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.908      ;
+; 0.622 ; cordic_hyp:u_cordic|v[8]      ; cordic_hyp:u_cordic|v[9]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.908      ;
+; 0.622 ; uart_rx:u_rx|sh[6]            ; uart_rx:u_rx|sh[5]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.908      ;
+; 0.624 ; uart_rx:u_rx|sh[5]            ; uart_rx:u_rx|sh[4]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.910      ;
+; 0.624 ; uart_rx:u_rx|sh[2]            ; uart_rx:u_rx|sh[1]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.910      ;
+; 0.626 ; uart_rx:u_rx|sh[7]            ; uart_rx:u_rx|sh[6]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.912      ;
+; 0.626 ; uart_rx:u_rx|sh[3]            ; uart_rx:u_rx|sh[2]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.912      ;
+; 0.631 ; tx_start                      ; uart_tx:u_tx|active          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.917      ;
+; 0.648 ; uart_rx:u_rx|cnt[8]           ; uart_rx:u_rx|cnt[8]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.934      ;
+; 0.648 ; cordic_hyp:u_cordic|y[2][2]   ; cordic_hyp:u_cordic|y[3][3]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.934      ;
+; 0.670 ; st.S_SEND                     ; tx_start                     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.956      ;
+; 0.672 ; st.S_SEND                     ; tx_wait                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.958      ;
+; 0.722 ; cordic_hyp:u_cordic|y[16][4]  ; res[1]                       ; clk          ; clk         ; 0.000        ; 0.000      ; 1.008      ;
+; 0.723 ; cordic_hyp:u_cordic|z[6][4]   ; cordic_hyp:u_cordic|z[7][4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.009      ;
+; 0.723 ; cordic_hyp:u_cordic|x[16][6]  ; res[19]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 1.009      ;
+; 0.723 ; cordic_hyp:u_cordic|y[16][12] ; res[9]                       ; clk          ; clk         ; 0.000        ; 0.000      ; 1.009      ;
+; 0.760 ; rst_s1                        ; rst_s2                       ; clk          ; clk         ; 0.000        ; 0.000      ; 1.046      ;
+; 0.773 ; uart_rx:u_rx|sh[4]            ; uart_rx:u_rx|sh[3]           ; clk          ; clk         ; 0.000        ; 0.000      ; 1.059      ;
+; 0.773 ; uart_rx:u_rx|sh[1]            ; uart_rx:u_rx|sh[0]           ; clk          ; clk         ; 0.000        ; 0.000      ; 1.059      ;
+; 0.791 ; c_z[12]                       ; cordic_hyp:u_cordic|z[0][12] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.077      ;
+; 0.792 ; uart_rx:u_rx|data[3]          ; hi[3]                        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.078      ;
+; 0.793 ; uart_rx:u_rx|data[7]          ; hi[7]                        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.079      ;
+; 0.793 ; cordic_hyp:u_cordic|z[0][5]   ; cordic_hyp:u_cordic|z[1][5]  ; clk          ; clk         ; 0.000        ; 0.001      ; 1.080      ;
+; 0.796 ; uart_rx:u_rx|data[1]          ; hi[1]                        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.082      ;
+; 0.800 ; uart_rx:u_rx|data[2]          ; hi[2]                        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.086      ;
+; 0.803 ; uart_rx:u_rx|data[5]          ; hi[5]                        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.089      ;
+; 0.803 ; cordic_hyp:u_cordic|z[8][7]   ; cordic_hyp:u_cordic|z[9][7]  ; clk          ; clk         ; 0.000        ; -0.001     ; 1.088      ;
+; 0.807 ; tx_wait                       ; tx_start                     ; clk          ; clk         ; 0.000        ; 0.000      ; 1.093      ;
+; 0.831 ; cordic_hyp:u_cordic|z[0][18]  ; cordic_hyp:u_cordic|z[1][19] ; clk          ; clk         ; 0.000        ; 0.001      ; 1.118      ;
+; 0.840 ; cordic_hyp:u_cordic|v[15]     ; cordic_hyp:u_cordic|v[16]    ; clk          ; clk         ; 0.000        ; 0.001      ; 1.127      ;
+; 0.840 ; c_z[16]                       ; cordic_hyp:u_cordic|z[0][16] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.126      ;
+; 0.844 ; cordic_hyp:u_cordic|z[11][4]  ; cordic_hyp:u_cordic|z[12][4] ; clk          ; clk         ; 0.000        ; -0.001     ; 1.129      ;
+; 0.849 ; c_z[14]                       ; cordic_hyp:u_cordic|z[0][14] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.135      ;
+; 0.849 ; c_z[15]                       ; cordic_hyp:u_cordic|z[0][15] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.135      ;
+; 0.851 ; c_z[11]                       ; cordic_hyp:u_cordic|z[0][11] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.137      ;
+; 0.872 ; tx_d[7]                       ; uart_tx:u_tx|frame[8]        ; clk          ; clk         ; 0.000        ; 0.009      ; 1.167      ;
+; 0.875 ; uart_rx:u_rx|data[6]          ; c_z[9]                       ; clk          ; clk         ; 0.000        ; 0.001      ; 1.162      ;
+; 0.876 ; uart_rx:u_rx|st.STOP          ; uart_rx:u_rx|st.BITS         ; clk          ; clk         ; 0.000        ; -0.001     ; 1.161      ;
+; 0.876 ; cordic_hyp:u_cordic|y[16][5]  ; res[2]                       ; clk          ; clk         ; 0.000        ; -0.006     ; 1.156      ;
+; 0.914 ; res[28]                       ; tx_d[4]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 1.200      ;
+; 0.920 ; cordic_hyp:u_cordic|x[16][3]  ; res[16]                      ; clk          ; clk         ; 0.000        ; -0.006     ; 1.200      ;
+; 0.924 ; cordic_hyp:u_cordic|x[16][7]  ; res[20]                      ; clk          ; clk         ; 0.000        ; -0.006     ; 1.204      ;
+; 0.943 ; cordic_hyp:u_cordic|z[11][5]  ; cordic_hyp:u_cordic|z[12][5] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.229      ;
+; 0.943 ; uart_tx:u_tx|active           ; tx_start                     ; clk          ; clk         ; 0.000        ; 0.000      ; 1.229      ;
+; 0.945 ; cordic_hyp:u_cordic|z[10][6]  ; cordic_hyp:u_cordic|z[11][6] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.231      ;
+; 0.965 ; res[8]                        ; tx_d[0]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 1.251      ;
+; 0.967 ; uart_tx:u_tx|cnt[0]           ; uart_tx:u_tx|cnt[0]          ; clk          ; clk         ; 0.000        ; 0.000      ; 1.253      ;
+; 0.967 ; uart_tx:u_tx|cnt[1]           ; uart_tx:u_tx|cnt[1]          ; clk          ; clk         ; 0.000        ; 0.000      ; 1.253      ;
+; 0.969 ; cordic_hyp:u_cordic|v[0]      ; cordic_hyp:u_cordic|v[1]     ; clk          ; clk         ; 0.000        ; 0.000      ; 1.255      ;
+; 0.969 ; cordic_hyp:u_cordic|v[9]      ; cordic_hyp:u_cordic|v[10]    ; clk          ; clk         ; 0.000        ; 0.000      ; 1.255      ;
+; 0.971 ; cordic_hyp:u_cordic|v[1]      ; cordic_hyp:u_cordic|v[2]     ; clk          ; clk         ; 0.000        ; 0.000      ; 1.257      ;
+; 0.971 ; uart_rx:u_rx|valid            ; clamped                      ; clk          ; clk         ; 0.000        ; 0.000      ; 1.257      ;
+; 0.973 ; cordic_hyp:u_cordic|z[7][6]   ; cordic_hyp:u_cordic|z[8][6]  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.259      ;
+; 0.976 ; uart_rx:u_rx|cnt[1]           ; uart_rx:u_rx|cnt[1]          ; clk          ; clk         ; 0.000        ; 0.000      ; 1.262      ;
+; 0.984 ; uart_tx:u_tx|cnt[2]           ; uart_tx:u_tx|cnt[2]          ; clk          ; clk         ; 0.000        ; 0.000      ; 1.270      ;
++-------+-------------------------------+------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'clk'                                                                         ;
++-------+--------------+----------------+------------------+-------+------------+-------------------------------+
+; Slack ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                        ;
++-------+--------------+----------------+------------------+-------+------------+-------------------------------+
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; act                           ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; act                           ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_in_valid                    ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_in_valid                    ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[10]                       ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[10]                       ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[11]                       ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[11]                       ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[12]                       ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[12]                       ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[13]                       ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[13]                       ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[14]                       ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[14]                       ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[15]                       ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[15]                       ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[16]                       ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[16]                       ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[17]                       ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[17]                       ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[18]                       ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[18]                       ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[3]                        ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[3]                        ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[4]                        ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[4]                        ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[5]                        ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[5]                        ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[6]                        ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[6]                        ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[7]                        ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[7]                        ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[8]                        ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[8]                        ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; c_z[9]                        ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; c_z[9]                        ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; clamped                       ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; clamped                       ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[0]      ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[0]      ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[10]     ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[10]     ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[11]     ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[11]     ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[12]     ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[12]     ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[13]     ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[13]     ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[14]     ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[14]     ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[15]     ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[15]     ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[16]     ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[16]     ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[1]      ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[1]      ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[2]      ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[2]      ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[3]      ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[3]      ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[4]      ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[4]      ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[5]      ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[5]      ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[6]      ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[6]      ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[7]      ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[7]      ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[8]      ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[8]      ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[9]      ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[9]      ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][0]  ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][0]  ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][10] ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][10] ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][11] ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][11] ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][12] ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][12] ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][13] ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][13] ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][14] ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][14] ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][15] ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][15] ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][16] ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][16] ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][17] ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][17] ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][18] ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][18] ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][19] ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][19] ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][1]  ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][1]  ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][2]  ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][2]  ;
+; 1.427 ; 2.538        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][3]  ;
+; 1.427 ; 2.538        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][3]  ;
++-------+--------------+----------------+------------------+-------+------------+-------------------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; rst_n     ; clk        ; 3.891 ; 3.891 ; Rise       ; clk             ;
+; uart_rx   ; clk        ; 5.003 ; 5.003 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; rst_n     ; clk        ; -3.643 ; -3.643 ; Rise       ; clk             ;
+; uart_rx   ; clk        ; -4.755 ; -4.755 ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; led[*]    ; clk        ; 7.682 ; 7.682 ; Rise       ; clk             ;
+;  led[0]   ; clk        ; 7.618 ; 7.618 ; Rise       ; clk             ;
+;  led[1]   ; clk        ; 7.682 ; 7.682 ; Rise       ; clk             ;
+; uart_tx   ; clk        ; 7.599 ; 7.599 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; led[*]    ; clk        ; 7.618 ; 7.618 ; Rise       ; clk             ;
+;  led[0]   ; clk        ; 7.618 ; 7.618 ; Rise       ; clk             ;
+;  led[1]   ; clk        ; 7.682 ; 7.682 ; Rise       ; clk             ;
+; uart_tx   ; clk        ; 7.599 ; 7.599 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------+
+; Fast Model Setup Summary      ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 2.993 ; 0.000         ;
++-------+-------+---------------+
+
+
++-------------------------------+
+; Fast Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 0.215 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++-------+-------+------------------------+
+; Clock ; Slack ; End Point TNS          ;
++-------+-------+------------------------+
+; clk   ; 1.538 ; 0.000                  ;
++-------+-------+------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'clk'                                                                                                                     ;
++-------+-------------------------------+-------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                     ; To Node                       ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-------------------------------+-------------------------------+--------------+-------------+--------------+------------+------------+
+; 2.993 ; cordic_hyp:u_cordic|y[15][14] ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 2.115      ;
+; 3.004 ; cordic_hyp:u_cordic|x[15][14] ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 2.104      ;
+; 3.030 ; cordic_hyp:u_cordic|x[8][8]   ; cordic_hyp:u_cordic|y[9][19]  ; clk          ; clk         ; 5.076        ; 0.008      ; 2.086      ;
+; 3.035 ; cordic_hyp:u_cordic|x[15][0]  ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; -0.005     ; 2.068      ;
+; 3.039 ; cordic_hyp:u_cordic|y[15][0]  ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.006      ; 2.075      ;
+; 3.041 ; cordic_hyp:u_cordic|x[15][15] ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 2.067      ;
+; 3.043 ; cordic_hyp:u_cordic|y[15][15] ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 2.065      ;
+; 3.044 ; cordic_hyp:u_cordic|z[8][19]  ; cordic_hyp:u_cordic|y[9][19]  ; clk          ; clk         ; 5.076        ; 0.000      ; 2.064      ;
+; 3.048 ; cordic_hyp:u_cordic|y[15][17] ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 2.060      ;
+; 3.059 ; cordic_hyp:u_cordic|x[13][13] ; cordic_hyp:u_cordic|y[14][19] ; clk          ; clk         ; 5.076        ; 0.005      ; 2.054      ;
+; 3.061 ; cordic_hyp:u_cordic|x[15][1]  ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; -0.005     ; 2.042      ;
+; 3.065 ; cordic_hyp:u_cordic|x[8][8]   ; cordic_hyp:u_cordic|y[9][18]  ; clk          ; clk         ; 5.076        ; 0.008      ; 2.051      ;
+; 3.068 ; cordic_hyp:u_cordic|z[12][19] ; cordic_hyp:u_cordic|x[13][19] ; clk          ; clk         ; 5.076        ; -0.007     ; 2.033      ;
+; 3.070 ; cordic_hyp:u_cordic|y[15][18] ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 2.038      ;
+; 3.079 ; cordic_hyp:u_cordic|z[8][19]  ; cordic_hyp:u_cordic|y[9][18]  ; clk          ; clk         ; 5.076        ; 0.000      ; 2.029      ;
+; 3.081 ; cordic_hyp:u_cordic|z[7][19]  ; cordic_hyp:u_cordic|y[8][19]  ; clk          ; clk         ; 5.076        ; 0.003      ; 2.030      ;
+; 3.081 ; cordic_hyp:u_cordic|y[9][9]   ; cordic_hyp:u_cordic|x[10][19] ; clk          ; clk         ; 5.076        ; -0.002     ; 2.025      ;
+; 3.094 ; cordic_hyp:u_cordic|x[13][13] ; cordic_hyp:u_cordic|y[14][18] ; clk          ; clk         ; 5.076        ; 0.005      ; 2.019      ;
+; 3.100 ; cordic_hyp:u_cordic|x[8][8]   ; cordic_hyp:u_cordic|y[9][17]  ; clk          ; clk         ; 5.076        ; 0.008      ; 2.016      ;
+; 3.103 ; cordic_hyp:u_cordic|z[11][19] ; cordic_hyp:u_cordic|x[12][19] ; clk          ; clk         ; 5.076        ; -0.001     ; 2.004      ;
+; 3.103 ; cordic_hyp:u_cordic|z[12][19] ; cordic_hyp:u_cordic|x[13][18] ; clk          ; clk         ; 5.076        ; -0.007     ; 1.998      ;
+; 3.105 ; cordic_hyp:u_cordic|y[15][19] ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 2.003      ;
+; 3.106 ; cordic_hyp:u_cordic|z[4][19]  ; cordic_hyp:u_cordic|x[5][19]  ; clk          ; clk         ; 5.076        ; -0.004     ; 1.998      ;
+; 3.108 ; cordic_hyp:u_cordic|y[15][14] ; cordic_hyp:u_cordic|x[16][17] ; clk          ; clk         ; 5.076        ; 0.000      ; 2.000      ;
+; 3.111 ; cordic_hyp:u_cordic|z[5][19]  ; cordic_hyp:u_cordic|x[6][19]  ; clk          ; clk         ; 5.076        ; -0.004     ; 1.993      ;
+; 3.113 ; cordic_hyp:u_cordic|y[15][16] ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.995      ;
+; 3.114 ; cordic_hyp:u_cordic|z[8][19]  ; cordic_hyp:u_cordic|y[9][17]  ; clk          ; clk         ; 5.076        ; 0.000      ; 1.994      ;
+; 3.116 ; cordic_hyp:u_cordic|z[7][19]  ; cordic_hyp:u_cordic|y[8][18]  ; clk          ; clk         ; 5.076        ; 0.003      ; 1.995      ;
+; 3.116 ; cordic_hyp:u_cordic|y[9][9]   ; cordic_hyp:u_cordic|x[10][18] ; clk          ; clk         ; 5.076        ; -0.002     ; 1.990      ;
+; 3.116 ; cordic_hyp:u_cordic|z[9][19]  ; cordic_hyp:u_cordic|x[10][19] ; clk          ; clk         ; 5.076        ; -0.001     ; 1.991      ;
+; 3.118 ; cordic_hyp:u_cordic|x[15][14] ; cordic_hyp:u_cordic|y[16][17] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.990      ;
+; 3.123 ; cordic_hyp:u_cordic|z[8][19]  ; cordic_hyp:u_cordic|x[9][19]  ; clk          ; clk         ; 5.076        ; -0.001     ; 1.984      ;
+; 3.129 ; cordic_hyp:u_cordic|x[13][13] ; cordic_hyp:u_cordic|y[14][17] ; clk          ; clk         ; 5.076        ; 0.005      ; 1.984      ;
+; 3.129 ; cordic_hyp:u_cordic|x[15][16] ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.979      ;
+; 3.132 ; cordic_hyp:u_cordic|z[4][19]  ; cordic_hyp:u_cordic|y[5][19]  ; clk          ; clk         ; 5.076        ; -0.003     ; 1.973      ;
+; 3.136 ; cordic_hyp:u_cordic|z[14][19] ; cordic_hyp:u_cordic|y[15][19] ; clk          ; clk         ; 5.076        ; 0.001      ; 1.973      ;
+; 3.138 ; cordic_hyp:u_cordic|z[11][19] ; cordic_hyp:u_cordic|x[12][18] ; clk          ; clk         ; 5.076        ; -0.001     ; 1.969      ;
+; 3.138 ; cordic_hyp:u_cordic|z[12][19] ; cordic_hyp:u_cordic|x[13][17] ; clk          ; clk         ; 5.076        ; -0.007     ; 1.963      ;
+; 3.141 ; cordic_hyp:u_cordic|z[4][19]  ; cordic_hyp:u_cordic|x[5][18]  ; clk          ; clk         ; 5.076        ; -0.004     ; 1.963      ;
+; 3.146 ; cordic_hyp:u_cordic|z[5][19]  ; cordic_hyp:u_cordic|x[6][18]  ; clk          ; clk         ; 5.076        ; -0.004     ; 1.958      ;
+; 3.147 ; cordic_hyp:u_cordic|z[13][19] ; cordic_hyp:u_cordic|x[14][19] ; clk          ; clk         ; 5.076        ; -0.007     ; 1.954      ;
+; 3.148 ; cordic_hyp:u_cordic|z[7][19]  ; cordic_hyp:u_cordic|x[8][19]  ; clk          ; clk         ; 5.076        ; 0.000      ; 1.960      ;
+; 3.149 ; cordic_hyp:u_cordic|x[12][12] ; cordic_hyp:u_cordic|y[13][19] ; clk          ; clk         ; 5.076        ; -0.005     ; 1.954      ;
+; 3.150 ; cordic_hyp:u_cordic|x[15][0]  ; cordic_hyp:u_cordic|x[16][17] ; clk          ; clk         ; 5.076        ; -0.005     ; 1.953      ;
+; 3.151 ; cordic_hyp:u_cordic|z[7][19]  ; cordic_hyp:u_cordic|y[8][17]  ; clk          ; clk         ; 5.076        ; 0.003      ; 1.960      ;
+; 3.151 ; cordic_hyp:u_cordic|y[9][9]   ; cordic_hyp:u_cordic|x[10][17] ; clk          ; clk         ; 5.076        ; -0.002     ; 1.955      ;
+; 3.151 ; cordic_hyp:u_cordic|y[15][14] ; cordic_hyp:u_cordic|x[16][16] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.957      ;
+; 3.151 ; cordic_hyp:u_cordic|z[9][19]  ; cordic_hyp:u_cordic|x[10][18] ; clk          ; clk         ; 5.076        ; -0.001     ; 1.956      ;
+; 3.152 ; cordic_hyp:u_cordic|x[4][5]   ; cordic_hyp:u_cordic|y[5][19]  ; clk          ; clk         ; 5.076        ; -0.003     ; 1.953      ;
+; 3.153 ; cordic_hyp:u_cordic|z[5][19]  ; cordic_hyp:u_cordic|y[6][19]  ; clk          ; clk         ; 5.076        ; -0.005     ; 1.950      ;
+; 3.153 ; cordic_hyp:u_cordic|y[15][0]  ; cordic_hyp:u_cordic|y[16][17] ; clk          ; clk         ; 5.076        ; 0.006      ; 1.961      ;
+; 3.155 ; cordic_hyp:u_cordic|x[15][15] ; cordic_hyp:u_cordic|y[16][17] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.953      ;
+; 3.158 ; cordic_hyp:u_cordic|z[8][19]  ; cordic_hyp:u_cordic|x[9][18]  ; clk          ; clk         ; 5.076        ; -0.001     ; 1.949      ;
+; 3.158 ; cordic_hyp:u_cordic|y[15][15] ; cordic_hyp:u_cordic|x[16][17] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.950      ;
+; 3.161 ; cordic_hyp:u_cordic|y[10][10] ; cordic_hyp:u_cordic|x[11][19] ; clk          ; clk         ; 5.076        ; -0.002     ; 1.945      ;
+; 3.163 ; cordic_hyp:u_cordic|x[15][14] ; cordic_hyp:u_cordic|y[16][16] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.945      ;
+; 3.163 ; cordic_hyp:u_cordic|x[15][19] ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.945      ;
+; 3.163 ; cordic_hyp:u_cordic|y[15][2]  ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.006      ; 1.951      ;
+; 3.163 ; cordic_hyp:u_cordic|y[15][17] ; cordic_hyp:u_cordic|x[16][17] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.945      ;
+; 3.165 ; cordic_hyp:u_cordic|y[8][8]   ; cordic_hyp:u_cordic|x[9][19]  ; clk          ; clk         ; 5.076        ; 0.001      ; 1.944      ;
+; 3.167 ; cordic_hyp:u_cordic|z[2][19]  ; cordic_hyp:u_cordic|x[3][19]  ; clk          ; clk         ; 5.076        ; -0.002     ; 1.939      ;
+; 3.167 ; cordic_hyp:u_cordic|z[4][19]  ; cordic_hyp:u_cordic|y[5][18]  ; clk          ; clk         ; 5.076        ; -0.003     ; 1.938      ;
+; 3.170 ; cordic_hyp:u_cordic|z[14][19] ; cordic_hyp:u_cordic|x[15][19] ; clk          ; clk         ; 5.076        ; 0.001      ; 1.939      ;
+; 3.171 ; cordic_hyp:u_cordic|y[6][11]  ; cordic_hyp:u_cordic|x[7][19]  ; clk          ; clk         ; 5.076        ; -0.003     ; 1.934      ;
+; 3.171 ; cordic_hyp:u_cordic|z[14][19] ; cordic_hyp:u_cordic|y[15][18] ; clk          ; clk         ; 5.076        ; 0.001      ; 1.938      ;
+; 3.171 ; cordic_hyp:u_cordic|x[15][2]  ; cordic_hyp:u_cordic|x[16][19] ; clk          ; clk         ; 5.076        ; -0.005     ; 1.932      ;
+; 3.171 ; cordic_hyp:u_cordic|x[7][10]  ; cordic_hyp:u_cordic|y[8][19]  ; clk          ; clk         ; 5.076        ; 0.007      ; 1.944      ;
+; 3.173 ; cordic_hyp:u_cordic|z[11][19] ; cordic_hyp:u_cordic|x[12][17] ; clk          ; clk         ; 5.076        ; -0.001     ; 1.934      ;
+; 3.176 ; cordic_hyp:u_cordic|z[4][19]  ; cordic_hyp:u_cordic|x[5][17]  ; clk          ; clk         ; 5.076        ; -0.004     ; 1.928      ;
+; 3.176 ; cordic_hyp:u_cordic|x[15][1]  ; cordic_hyp:u_cordic|x[16][17] ; clk          ; clk         ; 5.076        ; -0.005     ; 1.927      ;
+; 3.180 ; cordic_hyp:u_cordic|y[15][14] ; cordic_hyp:u_cordic|x[16][15] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.928      ;
+; 3.180 ; cordic_hyp:u_cordic|x[13][17] ; cordic_hyp:u_cordic|y[14][19] ; clk          ; clk         ; 5.076        ; 0.005      ; 1.933      ;
+; 3.181 ; cordic_hyp:u_cordic|z[5][19]  ; cordic_hyp:u_cordic|x[6][17]  ; clk          ; clk         ; 5.076        ; -0.004     ; 1.923      ;
+; 3.182 ; cordic_hyp:u_cordic|z[13][19] ; cordic_hyp:u_cordic|x[14][18] ; clk          ; clk         ; 5.076        ; -0.007     ; 1.919      ;
+; 3.183 ; cordic_hyp:u_cordic|z[6][19]  ; cordic_hyp:u_cordic|y[7][19]  ; clk          ; clk         ; 5.076        ; -0.004     ; 1.921      ;
+; 3.183 ; cordic_hyp:u_cordic|z[7][19]  ; cordic_hyp:u_cordic|x[8][18]  ; clk          ; clk         ; 5.076        ; 0.000      ; 1.925      ;
+; 3.184 ; cordic_hyp:u_cordic|x[12][12] ; cordic_hyp:u_cordic|y[13][18] ; clk          ; clk         ; 5.076        ; -0.005     ; 1.919      ;
+; 3.184 ; cordic_hyp:u_cordic|y[13][13] ; cordic_hyp:u_cordic|x[14][19] ; clk          ; clk         ; 5.076        ; -0.003     ; 1.921      ;
+; 3.185 ; cordic_hyp:u_cordic|y[15][18] ; cordic_hyp:u_cordic|x[16][17] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.923      ;
+; 3.186 ; cordic_hyp:u_cordic|z[9][19]  ; cordic_hyp:u_cordic|x[10][17] ; clk          ; clk         ; 5.076        ; -0.001     ; 1.921      ;
+; 3.187 ; cordic_hyp:u_cordic|x[4][5]   ; cordic_hyp:u_cordic|y[5][18]  ; clk          ; clk         ; 5.076        ; -0.003     ; 1.918      ;
+; 3.188 ; cordic_hyp:u_cordic|z[5][19]  ; cordic_hyp:u_cordic|y[6][18]  ; clk          ; clk         ; 5.076        ; -0.005     ; 1.915      ;
+; 3.192 ; cordic_hyp:u_cordic|y[15][1]  ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.006      ; 1.922      ;
+; 3.192 ; cordic_hyp:u_cordic|y[9][11]  ; cordic_hyp:u_cordic|x[10][19] ; clk          ; clk         ; 5.076        ; -0.002     ; 1.914      ;
+; 3.193 ; cordic_hyp:u_cordic|z[8][19]  ; cordic_hyp:u_cordic|x[9][17]  ; clk          ; clk         ; 5.076        ; -0.001     ; 1.914      ;
+; 3.193 ; cordic_hyp:u_cordic|z[12][19] ; cordic_hyp:u_cordic|y[13][19] ; clk          ; clk         ; 5.076        ; -0.004     ; 1.911      ;
+; 3.193 ; cordic_hyp:u_cordic|x[15][0]  ; cordic_hyp:u_cordic|x[16][16] ; clk          ; clk         ; 5.076        ; -0.005     ; 1.910      ;
+; 3.193 ; cordic_hyp:u_cordic|x[6][11]  ; cordic_hyp:u_cordic|y[7][19]  ; clk          ; clk         ; 5.076        ; -0.004     ; 1.911      ;
+; 3.194 ; cordic_hyp:u_cordic|x[8][8]   ; cordic_hyp:u_cordic|y[9][16]  ; clk          ; clk         ; 5.076        ; 0.008      ; 1.922      ;
+; 3.194 ; cordic_hyp:u_cordic|x[15][17] ; cordic_hyp:u_cordic|y[16][19] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.914      ;
+; 3.195 ; cordic_hyp:u_cordic|x[15][14] ; cordic_hyp:u_cordic|y[16][15] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.913      ;
+; 3.196 ; cordic_hyp:u_cordic|y[10][10] ; cordic_hyp:u_cordic|x[11][18] ; clk          ; clk         ; 5.076        ; -0.002     ; 1.910      ;
+; 3.198 ; cordic_hyp:u_cordic|y[15][0]  ; cordic_hyp:u_cordic|y[16][16] ; clk          ; clk         ; 5.076        ; 0.006      ; 1.916      ;
+; 3.199 ; cordic_hyp:u_cordic|z[3][19]  ; cordic_hyp:u_cordic|y[4][19]  ; clk          ; clk         ; 5.076        ; -0.004     ; 1.905      ;
+; 3.200 ; cordic_hyp:u_cordic|y[8][8]   ; cordic_hyp:u_cordic|x[9][18]  ; clk          ; clk         ; 5.076        ; 0.001      ; 1.909      ;
+; 3.200 ; cordic_hyp:u_cordic|x[15][15] ; cordic_hyp:u_cordic|y[16][16] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.908      ;
+; 3.200 ; cordic_hyp:u_cordic|x[6][12]  ; cordic_hyp:u_cordic|y[7][19]  ; clk          ; clk         ; 5.076        ; -0.004     ; 1.904      ;
+; 3.201 ; cordic_hyp:u_cordic|y[15][15] ; cordic_hyp:u_cordic|x[16][16] ; clk          ; clk         ; 5.076        ; 0.000      ; 1.907      ;
+; 3.201 ; cordic_hyp:u_cordic|x[5][5]   ; cordic_hyp:u_cordic|y[6][19]  ; clk          ; clk         ; 5.076        ; -0.004     ; 1.903      ;
+; 3.202 ; cordic_hyp:u_cordic|z[2][19]  ; cordic_hyp:u_cordic|x[3][18]  ; clk          ; clk         ; 5.076        ; -0.002     ; 1.904      ;
++-------+-------------------------------+-------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'clk'                                                                                                                     ;
++-------+-------------------------------+------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                     ; To Node                      ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-------------------------------+------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.215 ; uart_rx:u_rx|st.IDLE          ; uart_rx:u_rx|st.IDLE         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_rx:u_rx|st.START         ; uart_rx:u_rx|st.START        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_rx:u_rx|idx[2]           ; uart_rx:u_rx|idx[2]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_rx:u_rx|idx[1]           ; uart_rx:u_rx|idx[1]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_rx:u_rx|idx[0]           ; uart_rx:u_rx|idx[0]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_rx:u_rx|st.STOP          ; uart_rx:u_rx|st.STOP         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; tx_wait                       ; tx_wait                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; nsent[0]                      ; nsent[0]                     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; nsent[1]                      ; nsent[1]                     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; nsent[2]                      ; nsent[2]                     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; st.S_B2                       ; st.S_B2                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; st.S_WAIT                     ; st.S_WAIT                    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; st.S_B1                       ; st.S_B1                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; st.S_SEND                     ; st.S_SEND                    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_tx:u_tx|idx[0]           ; uart_tx:u_tx|idx[0]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_tx:u_tx|idx[1]           ; uart_tx:u_tx|idx[1]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_tx:u_tx|idx[2]           ; uart_tx:u_tx|idx[2]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_tx:u_tx|idx[3]           ; uart_tx:u_tx|idx[3]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_tx:u_tx|active           ; uart_tx:u_tx|active          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; act                           ; act                          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; clamped                       ; clamped                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.235 ; rst_s2                        ; rst                          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.387      ;
+; 0.235 ; cordic_hyp:u_cordic|z[7][4]   ; cordic_hyp:u_cordic|z[8][4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.387      ;
+; 0.237 ; cordic_hyp:u_cordic|v[11]     ; cordic_hyp:u_cordic|v[12]    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.389      ;
+; 0.237 ; cordic_hyp:u_cordic|z[10][5]  ; cordic_hyp:u_cordic|z[11][5] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.389      ;
+; 0.237 ; cordic_hyp:u_cordic|z[6][9]   ; cordic_hyp:u_cordic|z[7][9]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.389      ;
+; 0.237 ; cordic_hyp:u_cordic|x[16][9]  ; res[22]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.389      ;
+; 0.237 ; cordic_hyp:u_cordic|y[16][19] ; res[15]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.389      ;
+; 0.238 ; cordic_hyp:u_cordic|z[7][5]   ; cordic_hyp:u_cordic|z[8][5]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.390      ;
+; 0.238 ; cordic_hyp:u_cordic|y[16][10] ; res[7]                       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.390      ;
+; 0.239 ; cordic_hyp:u_cordic|v[10]     ; cordic_hyp:u_cordic|v[11]    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.391      ;
+; 0.239 ; cordic_hyp:u_cordic|v[12]     ; cordic_hyp:u_cordic|v[13]    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.391      ;
+; 0.239 ; cordic_hyp:u_cordic|v[13]     ; cordic_hyp:u_cordic|v[14]    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.391      ;
+; 0.239 ; uart_rx:u_rx|sh[6]            ; uart_rx:u_rx|sh[5]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.391      ;
+; 0.239 ; cordic_hyp:u_cordic|z[8][4]   ; cordic_hyp:u_cordic|z[9][4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.391      ;
+; 0.239 ; cordic_hyp:u_cordic|z[9][4]   ; cordic_hyp:u_cordic|z[10][4] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.391      ;
+; 0.240 ; uart_rx:u_rx|sh[5]            ; uart_rx:u_rx|sh[4]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.392      ;
+; 0.240 ; uart_rx:u_rx|sh[2]            ; uart_rx:u_rx|sh[1]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.392      ;
+; 0.240 ; cordic_hyp:u_cordic|y[16][15] ; res[12]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.392      ;
+; 0.240 ; cordic_hyp:u_cordic|y[16][7]  ; res[4]                       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.392      ;
+; 0.240 ; cordic_hyp:u_cordic|y[16][8]  ; res[5]                       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.392      ;
+; 0.240 ; cordic_hyp:u_cordic|y[16][16] ; res[13]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.392      ;
+; 0.241 ; cordic_hyp:u_cordic|v[3]      ; cordic_hyp:u_cordic|v[4]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.393      ;
+; 0.241 ; cordic_hyp:u_cordic|v[4]      ; cordic_hyp:u_cordic|v[5]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.393      ;
+; 0.241 ; cordic_hyp:u_cordic|v[6]      ; cordic_hyp:u_cordic|v[7]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.393      ;
+; 0.241 ; cordic_hyp:u_cordic|z[6][5]   ; cordic_hyp:u_cordic|z[7][5]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.393      ;
+; 0.242 ; cordic_hyp:u_cordic|v[2]      ; cordic_hyp:u_cordic|v[3]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.394      ;
+; 0.242 ; cordic_hyp:u_cordic|v[8]      ; cordic_hyp:u_cordic|v[9]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.394      ;
+; 0.242 ; uart_rx:u_rx|sh[7]            ; uart_rx:u_rx|sh[6]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.394      ;
+; 0.242 ; uart_rx:u_rx|sh[3]            ; uart_rx:u_rx|sh[2]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.394      ;
+; 0.242 ; res[6]                        ; tx_d[6]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.394      ;
+; 0.242 ; cordic_hyp:u_cordic|x[16][10] ; res[23]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.394      ;
+; 0.243 ; tx_start                      ; uart_tx:u_tx|active          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.395      ;
+; 0.253 ; uart_rx:u_rx|cnt[8]           ; uart_rx:u_rx|cnt[8]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.405      ;
+; 0.254 ; cordic_hyp:u_cordic|y[2][2]   ; cordic_hyp:u_cordic|y[3][3]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.406      ;
+; 0.265 ; st.S_SEND                     ; tx_start                     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.417      ;
+; 0.266 ; st.S_SEND                     ; tx_wait                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.418      ;
+; 0.310 ; c_z[12]                       ; cordic_hyp:u_cordic|z[0][12] ; clk          ; clk         ; 0.000        ; 0.001      ; 0.463      ;
+; 0.310 ; cordic_hyp:u_cordic|z[0][5]   ; cordic_hyp:u_cordic|z[1][5]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.462      ;
+; 0.310 ; tx_wait                       ; tx_start                     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.462      ;
+; 0.314 ; cordic_hyp:u_cordic|y[16][4]  ; res[1]                       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.466      ;
+; 0.315 ; c_z[16]                       ; cordic_hyp:u_cordic|z[0][16] ; clk          ; clk         ; 0.000        ; 0.001      ; 0.468      ;
+; 0.315 ; cordic_hyp:u_cordic|z[6][4]   ; cordic_hyp:u_cordic|z[7][4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.467      ;
+; 0.315 ; cordic_hyp:u_cordic|x[16][6]  ; res[19]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.467      ;
+; 0.315 ; cordic_hyp:u_cordic|y[16][12] ; res[9]                       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.467      ;
+; 0.316 ; cordic_hyp:u_cordic|v[15]     ; cordic_hyp:u_cordic|v[16]    ; clk          ; clk         ; 0.000        ; 0.001      ; 0.469      ;
+; 0.316 ; cordic_hyp:u_cordic|z[8][7]   ; cordic_hyp:u_cordic|z[9][7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.468      ;
+; 0.319 ; cordic_hyp:u_cordic|z[11][4]  ; cordic_hyp:u_cordic|z[12][4] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.471      ;
+; 0.321 ; c_z[14]                       ; cordic_hyp:u_cordic|z[0][14] ; clk          ; clk         ; 0.000        ; 0.001      ; 0.474      ;
+; 0.321 ; c_z[15]                       ; cordic_hyp:u_cordic|z[0][15] ; clk          ; clk         ; 0.000        ; 0.001      ; 0.474      ;
+; 0.322 ; rst_s1                        ; rst_s2                       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.474      ;
+; 0.322 ; c_z[11]                       ; cordic_hyp:u_cordic|z[0][11] ; clk          ; clk         ; 0.000        ; 0.001      ; 0.475      ;
+; 0.328 ; uart_rx:u_rx|sh[4]            ; uart_rx:u_rx|sh[3]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.480      ;
+; 0.328 ; uart_rx:u_rx|sh[1]            ; uart_rx:u_rx|sh[0]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.480      ;
+; 0.331 ; cordic_hyp:u_cordic|z[0][18]  ; cordic_hyp:u_cordic|z[1][19] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.483      ;
+; 0.333 ; uart_rx:u_rx|st.STOP          ; uart_rx:u_rx|st.BITS         ; clk          ; clk         ; 0.000        ; -0.001     ; 0.484      ;
+; 0.333 ; uart_rx:u_rx|data[6]          ; c_z[9]                       ; clk          ; clk         ; 0.000        ; 0.001      ; 0.486      ;
+; 0.338 ; uart_rx:u_rx|data[3]          ; hi[3]                        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.490      ;
+; 0.339 ; uart_rx:u_rx|data[7]          ; hi[7]                        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.491      ;
+; 0.340 ; cordic_hyp:u_cordic|y[16][5]  ; res[2]                       ; clk          ; clk         ; 0.000        ; -0.007     ; 0.485      ;
+; 0.341 ; uart_rx:u_rx|data[1]          ; hi[1]                        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.493      ;
+; 0.345 ; uart_rx:u_rx|data[2]          ; hi[2]                        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.497      ;
+; 0.347 ; uart_rx:u_rx|data[5]          ; hi[5]                        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.499      ;
+; 0.355 ; tx_d[7]                       ; uart_tx:u_tx|frame[8]        ; clk          ; clk         ; 0.000        ; 0.006      ; 0.513      ;
+; 0.357 ; uart_tx:u_tx|cnt[0]           ; uart_tx:u_tx|cnt[0]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.509      ;
+; 0.357 ; uart_tx:u_tx|cnt[1]           ; uart_tx:u_tx|cnt[1]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.509      ;
+; 0.359 ; uart_rx:u_rx|valid            ; clamped                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.511      ;
+; 0.360 ; res[8]                        ; tx_d[0]                      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.512      ;
+; 0.362 ; cordic_hyp:u_cordic|x[16][3]  ; res[16]                      ; clk          ; clk         ; 0.000        ; -0.006     ; 0.508      ;
+; 0.363 ; uart_rx:u_rx|cnt[1]           ; uart_rx:u_rx|cnt[1]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.515      ;
+; 0.363 ; cordic_hyp:u_cordic|v[9]      ; cordic_hyp:u_cordic|v[10]    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.515      ;
+; 0.364 ; cordic_hyp:u_cordic|v[0]      ; cordic_hyp:u_cordic|v[1]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.516      ;
+; 0.365 ; cordic_hyp:u_cordic|x[16][7]  ; res[20]                      ; clk          ; clk         ; 0.000        ; -0.006     ; 0.511      ;
+; 0.366 ; cordic_hyp:u_cordic|v[1]      ; cordic_hyp:u_cordic|v[2]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.518      ;
+; 0.367 ; uart_tx:u_tx|cnt[2]           ; uart_tx:u_tx|cnt[2]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.519      ;
+; 0.368 ; uart_rx:u_rx|cnt[6]           ; uart_rx:u_rx|cnt[6]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.520      ;
+; 0.368 ; uart_tx:u_tx|cnt[4]           ; uart_tx:u_tx|cnt[4]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.520      ;
+; 0.368 ; uart_tx:u_tx|cnt[7]           ; uart_tx:u_tx|cnt[7]          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.520      ;
+; 0.368 ; cordic_hyp:u_cordic|z[0][4]   ; cordic_hyp:u_cordic|z[1][4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.520      ;
+; 0.369 ; cordic_hyp:u_cordic|z[2][2]   ; cordic_hyp:u_cordic|z[3][2]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.521      ;
++-------+-------------------------------+------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'clk'                                                                         ;
++-------+--------------+----------------+------------------+-------+------------+-------------------------------+
+; Slack ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                        ;
++-------+--------------+----------------+------------------+-------+------------+-------------------------------+
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; act                           ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; act                           ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_in_valid                    ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_in_valid                    ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[10]                       ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[10]                       ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[11]                       ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[11]                       ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[12]                       ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[12]                       ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[13]                       ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[13]                       ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[14]                       ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[14]                       ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[15]                       ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[15]                       ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[16]                       ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[16]                       ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[17]                       ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[17]                       ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[18]                       ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[18]                       ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[3]                        ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[3]                        ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[4]                        ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[4]                        ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[5]                        ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[5]                        ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[6]                        ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[6]                        ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[7]                        ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[7]                        ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[8]                        ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[8]                        ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; c_z[9]                        ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; c_z[9]                        ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; clamped                       ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; clamped                       ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[0]      ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[0]      ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[10]     ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[10]     ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[11]     ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[11]     ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[12]     ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[12]     ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[13]     ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[13]     ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[14]     ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[14]     ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[15]     ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[15]     ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[16]     ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[16]     ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[1]      ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[1]      ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[2]      ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[2]      ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[3]      ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[3]      ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[4]      ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[4]      ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[5]      ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[5]      ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[6]      ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[6]      ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[7]      ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[7]      ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[8]      ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[8]      ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|v[9]      ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|v[9]      ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][0]  ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][0]  ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][10] ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][10] ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][11] ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][11] ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][12] ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][12] ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][13] ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][13] ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][14] ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][14] ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][15] ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][15] ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][16] ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][16] ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][17] ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][17] ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][18] ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][18] ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][19] ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][19] ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][1]  ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][1]  ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][2]  ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][2]  ;
+; 1.538 ; 2.538        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][3]  ;
+; 1.538 ; 2.538        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; cordic_hyp:u_cordic|x[10][3]  ;
++-------+--------------+----------------+------------------+-------+------------+-------------------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; rst_n     ; clk        ; 1.791 ; 1.791 ; Rise       ; clk             ;
+; uart_rx   ; clk        ; 2.199 ; 2.199 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; rst_n     ; clk        ; -1.671 ; -1.671 ; Rise       ; clk             ;
+; uart_rx   ; clk        ; -2.079 ; -2.079 ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; led[*]    ; clk        ; 4.120 ; 4.120 ; Rise       ; clk             ;
+;  led[0]   ; clk        ; 4.077 ; 4.077 ; Rise       ; clk             ;
+;  led[1]   ; clk        ; 4.120 ; 4.120 ; Rise       ; clk             ;
+; uart_tx   ; clk        ; 4.066 ; 4.066 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; led[*]    ; clk        ; 4.077 ; 4.077 ; Rise       ; clk             ;
+;  led[0]   ; clk        ; 4.077 ; 4.077 ; Rise       ; clk             ;
+;  led[1]   ; clk        ; 4.120 ; 4.120 ; Rise       ; clk             ;
+; uart_tx   ; clk        ; 4.066 ; 4.066 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                          ;
++------------------+--------+-------+----------+---------+---------------------+
+; Clock            ; Setup  ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+--------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -0.020 ; 0.215 ; N/A      ; N/A     ; 1.427               ;
+;  clk             ; -0.020 ; 0.215 ; N/A      ; N/A     ; 1.427               ;
+; Design-wide TNS  ; -0.034 ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  clk             ; -0.034 ; 0.000 ; N/A      ; N/A     ; 0.000               ;
++------------------+--------+-------+----------+---------+---------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; rst_n     ; clk        ; 3.891 ; 3.891 ; Rise       ; clk             ;
+; uart_rx   ; clk        ; 5.003 ; 5.003 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; rst_n     ; clk        ; -1.671 ; -1.671 ; Rise       ; clk             ;
+; uart_rx   ; clk        ; -2.079 ; -2.079 ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; led[*]    ; clk        ; 7.682 ; 7.682 ; Rise       ; clk             ;
+;  led[0]   ; clk        ; 7.618 ; 7.618 ; Rise       ; clk             ;
+;  led[1]   ; clk        ; 7.682 ; 7.682 ; Rise       ; clk             ;
+; uart_tx   ; clk        ; 7.599 ; 7.599 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; led[*]    ; clk        ; 4.077 ; 4.077 ; Rise       ; clk             ;
+;  led[0]   ; clk        ; 4.077 ; 4.077 ; Rise       ; clk             ;
+;  led[1]   ; clk        ; 4.120 ; 4.120 ; Rise       ; clk             ;
+; uart_tx   ; clk        ; 4.066 ; 4.066 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 23050    ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 23050    ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 2     ; 2    ;
+; Unconstrained Input Port Paths  ; 2     ; 2    ;
+; Unconstrained Output Ports      ; 3     ; 3    ;
+; Unconstrained Output Port Paths ; 3     ; 3    ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Sun Dec 20 14:33:33 2026
+Info: Command: quartus_sta cordic_uart_top_197 -c cordic_uart_top_197
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (332104): Reading SDC File: 'cordic_uart_top_197.sdc'
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -0.020
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -0.020        -0.034 clk 
+Info (332146): Worst-case hold slack is 0.445
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.445         0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 1.427
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     1.427         0.000 clk 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Info (332146): Worst-case setup slack is 2.993
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     2.993         0.000 clk 
+Info (332146): Worst-case hold slack is 0.215
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.215         0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 1.538
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     1.538         0.000 clk 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 2 warnings
+    Info: Peak virtual memory: 499 megabytes
+    Info: Processing ended: Sun Dec 20 14:33:33 2026
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:00
+
+
