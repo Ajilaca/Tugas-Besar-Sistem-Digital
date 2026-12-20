@@ -71,7 +71,7 @@ Uji tanpa board (ModelSim menjalankan sistem yang sama dengan board):
 ```bash
 export PATH=/data/altera_lite/modelsim_13.0sp1/modelsim_ase/bin:$PATH
 cd quartus/residual/tb
-vsim -c -do vektor_uji.do
+python3 uji_sampel.py        # tempel gambar 10x10; hasil + waveform PNG di folder hasil/
 ```
 
 Compile ulang dan buat ulang konstanta dari bobot:

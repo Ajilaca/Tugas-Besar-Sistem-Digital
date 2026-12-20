@@ -34,7 +34,7 @@ architecture sim of tb_vektor_uji is
     constant T_TEKAN    : time := 20 us;       -- lama tombol ditekan
     constant T_JEDA     : time := 80 us;       -- jeda setelah tombol dilepas
     constant T_DETAIL   : time := 12 us;       -- lama jendela rekam detail MAC
-    constant T_TAHAN    : time := 300 us;      -- hasil ditahan sebelum sampel berikutnya
+    constant T_TAHAN    : time := 1 ms;        -- hasil ditahan sebelum sampel berikutnya
 
     signal CLOCK_50 : std_logic := '0';
     signal KEY      : std_logic_vector(3 downto 0) := "1110";   -- KEY0 = reset (aktif rendah)

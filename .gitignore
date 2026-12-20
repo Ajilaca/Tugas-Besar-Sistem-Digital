@@ -11,6 +11,7 @@ quartus/output_uart/*
 # ModelSim: library kerja dan log (bisa dibuat ulang)
 sim13/work/
 sim13/transcript
+quartus/residual/tb/hasil/
 *.wlf
 vsim.wlf
 

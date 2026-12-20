@@ -10,12 +10,14 @@ Testbench untuk desain `input_board` di folder atas. Setiap testbench membanding
 | `tb_head.vhd` | Bagian 9-11 (`head_top`) untuk 30 sampel dari `GAP_ROM`. Membandingkan logit, prediksi, dan persen | `head_ref.txt` |
 | `tb_exp.vhd` | `exp_cordic` untuk semua k = 0..255 | `exp_ref.txt` |
 | `tb_input.vhd` | `input_loader_10x10` + `sample_match`: input baris demi baris, load ke-11 diabaikan, clear, gambar acak | `IMG_ROM` di `head_const_pkg.vhd` |
-| `tb_vektor_uji.vhd`, `vektor_uji.do` | Test vector: seluruh `input_board_top` seperti di board. Testbench mengatur switch, menekan KEY1, lalu membaca HEX dan LED | - |
-| `cek_vektor_uji.py` | Mengecek `hasil_vektor_uji.txt` terhadap model Python bit-exact | model di `training/tiny_resnet8` |
+| `uji_sampel.py` | **Test vector dinamis**: menerima sampel 10×10 dari file atau tempelan, menjalankan ModelSim, menampilkan hasil seperti di board, membandingkan dengan model Python, dan menyimpan waveform PNG | model di `training/tiny_resnet8` |
+| `tb_vektor_uji.vhd`, `vektor_uji.do` | Dipakai `uji_sampel.py`: seluruh `input_board_top` seperti di board. Testbench mengatur switch, menekan KEY1, lalu membaca HEX dan LED | - |
+| `gelombang_png.py` | Dipakai `uji_sampel.py`: membaca VCD dan menggambar PNG bergaya jendela Wave ModelSim (hanya pustaka standar Python) | - |
+| `vektor/contoh_11.txt` | 11 test vector contoh, sekaligus contoh format file sampel | - |
 | `backbone_ref.txt`, `head_ref.txt` | **Dibuat generator** (`gen_backbone_vhdl.py`, `gen_head_vhdl.py`). 30 sampel asli + 16 gambar tambahan (sampel diubah 3 piksel, kosong, penuh, papan catur, acak) | |
 | `exp_ref.txt` | Dibuat dari model Python `exp_cordic` | |
 
-`hasil_vektor_uji.txt`, `transcript`, `work/`, dan `fmap_writes.txt` adalah hasil simulasi. Jangan di-commit; boleh dihapus setelah simulasi selesai.
+`hasil/`, `transcript`, `work/`, dan `fmap_writes.txt` adalah hasil simulasi. Jangan di-commit; boleh dihapus setelah simulasi selesai.
 
 ## Menjalankan
 
@@ -28,19 +30,49 @@ cd quartus/residual/tb
 
 **Jalankan satu simulasi dalam satu waktu.** Lisensi ModelSim ASE gagal ("Unable to read lock file") bila beberapa `vsim` berjalan bersamaan.
 
-### Test vector (seluruh sistem board)
+### Test vector dinamis (seluruh sistem board)
 
 ```bash
-vsim -c -do vektor_uji.do              # semua vektor
-vsim -c -do "do vektor_uji.do 3"       # hanya vektor nomor 3
-python3 cek_vektor_uji.py              # cek bit-exact dengan model Python
+python3 uji_sampel.py                                                        # tempel sampel di terminal
+python3 uji_sampel.py ../../../training/samples/values/digit_0_sample_1.txt  # dari file
+python3 uji_sampel.py vektor/contoh_11.txt                                   # 11 vektor contoh
 ```
 
-`vektor_uji.do` sekaligus meng-compile semua file desain ke library `work`. Untuk mengganti atau menambah gambar, edit tabel `VEKTOR` di `tb_vektor_uji.vhd`; caranya dijelaskan di komentar bagian atas file itu.
+Satu sampel butuh sekitar 1 menit. Formatnya 10 baris berisi 10 angka 0/1, spasi boleh ada atau tidak. Baris pertama adalah baris paling atas, angka pertama adalah SW9 (piksel paling kiri):
+
+```
+nama: nol_saya
+harapan: 0
+0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0
+0 0 0 0 1 1 1 1 0 0
+0 0 0 1 1 0 0 1 1 0
+0 0 0 1 0 0 0 0 1 0
+0 0 0 1 0 0 0 0 1 0
+0 0 0 1 0 0 0 0 1 0
+0 0 0 1 0 0 0 1 0 0
+0 0 0 1 1 1 1 0 0 0
+0 0 0 0 0 0 0 0 0 0
+```
+
+`nama` dan `harapan` opsional. Satu file boleh berisi beberapa sampel. Untuk file bernama `digit_<d>_...`, harapan otomatis diisi `<d>`.
+
+Yang ditampilkan: gambar sampel, isi HEX3..HEX1 (persen dan digit), BENAR/SALAH, dan COCOK/BEDA terhadap model Python (butuh `numpy`; tanpa `numpy` langkah ini dilewati). Hasil disimpan di `hasil/<nama>/`:
+
+| File | Isi |
+|---|---|
+| `<sampel>_waveform.png` | Satu sampel penuh: KEY, SW, nomor baris, stage dan pass yang aktif, HEX, digit, persen |
+| `<sampel>_mac_zoom.png` | Zoom 2 µs (100 clock) di layer1.conv2: clock, state FSM, bobot, pengali, akumulator, ReLU, residual, tulis feature map |
+| `gelombang.vcd`, `gelombang.waveql` | Sinyal yang sama untuk zoom interaktif di VS Code. WaveTrace membuka `.vcd` langsung; VCDrom butuh VS Code yang dijalankan dengan `code --enable-coi` |
+| `gelombang.wlf` | Waveform asli ModelSim: `vsim -view gelombang.wlf` (butuh GUI ModelSim) |
+
+PNG digambar oleh Python dari data VCD ModelSim, dengan warna bawaan ModelSim 10.1d. ModelSim sendiri tidak bisa menyimpan gambar waveform dalam mode terminal. Sinyal per clock hanya direkam 12 µs per sampel (awal pass 2) supaya file tetap kecil; di luar jendela itu nilainya `X` pada `gelombang.vcd`.
+
+Bila `vsim` tidak ada di PATH, pakai `--vsim <path>`. Di ModelSim GUI, `do vektor_uji.do` menjalankan `hasil/manual/input.txt` dan mengisi jendela Wave; format file itu ada di komentar `tb_vektor_uji.vhd`.
 
 ### Testbench lain
 
-Compile desain dulu (bisa juga dengan menjalankan `vektor_uji.do` sekali), lalu compile dan jalankan testbench yang diinginkan:
+Compile desain dulu, lalu compile dan jalankan testbench yang diinginkan:
 
 ```bash
 vlib work
@@ -73,7 +105,7 @@ Generic `tb_resnet`:
 | Testbench | Hasil |
 |---|---|
 | `tb_resnet`, 46 gambar | LULUS 46/46 bit-exact; bagian 1-8 butuh 379.693 sampai 443.309 clock (7,6 sampai 8,9 ms) |
-| `tb_vektor_uji`, 11 vektor | 10/11 benar (vektor 10, angka 7 gambar tangan, terbaca 1); 11/11 sama persis dengan model Python (`cek_vektor_uji.py`) |
+| `tb_vektor_uji`, 11 vektor | 10/11 benar (vektor 10, angka 7 gambar tangan, terbaca 1); 11/11 sama persis dengan model Python (`uji_sampel.py vektor/contoh_11.txt`) |
 | `tb_head`, 30 sampel | LULUS 30/30 bit-exact; 23/30 prediksi benar |
 | `tb_exp`, k = 0..255 | LULUS 256/256 bit-exact |
 | `tb_input` | LULUS |
