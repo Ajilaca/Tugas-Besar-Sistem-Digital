@@ -31,16 +31,16 @@ begin
     we8 <= '1' when (we = '1' and wr_row = "1000") else '0';
     we9 <= '1' when (we = '1' and wr_row = "1001") else '0';
 
-    row_0 : entity work.reg_row_10 port map (clk => clk, we => we0, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r0);
-    row_1 : entity work.reg_row_10 port map (clk => clk, we => we1, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r1);
-    row_2 : entity work.reg_row_10 port map (clk => clk, we => we2, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r2);
-    row_3 : entity work.reg_row_10 port map (clk => clk, we => we3, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r3);
-    row_4 : entity work.reg_row_10 port map (clk => clk, we => we4, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r4);
-    row_5 : entity work.reg_row_10 port map (clk => clk, we => we5, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r5);
-    row_6 : entity work.reg_row_10 port map (clk => clk, we => we6, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r6);
-    row_7 : entity work.reg_row_10 port map (clk => clk, we => we7, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r7);
-    row_8 : entity work.reg_row_10 port map (clk => clk, we => we8, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r8);
-    row_9 : entity work.reg_row_10 port map (clk => clk, we => we9, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r9);
+    row_0 : entity work.reg_10_row port map (clk => clk, we => we0, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r0);
+    row_1 : entity work.reg_10_row port map (clk => clk, we => we1, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r1);
+    row_2 : entity work.reg_10_row port map (clk => clk, we => we2, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r2);
+    row_3 : entity work.reg_10_row port map (clk => clk, we => we3, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r3);
+    row_4 : entity work.reg_10_row port map (clk => clk, we => we4, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r4);
+    row_5 : entity work.reg_10_row port map (clk => clk, we => we5, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r5);
+    row_6 : entity work.reg_10_row port map (clk => clk, we => we6, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r6);
+    row_7 : entity work.reg_10_row port map (clk => clk, we => we7, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r7);
+    row_8 : entity work.reg_10_row port map (clk => clk, we => we8, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r8);
+    row_9 : entity work.reg_10_row port map (clk => clk, we => we9, wr_col => wr_col, d_in => d_in, rd_col => rd_col, q_out => r9);
 
     with rd_row select q_out <=
         r0 when "0000",
