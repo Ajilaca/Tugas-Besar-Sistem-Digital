@@ -2,6 +2,7 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
+-- still wrong, later fixed
 entity residual_datapath is
     port (
         clk   : in  std_logic;
