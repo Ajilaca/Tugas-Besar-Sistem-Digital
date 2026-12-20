@@ -17,7 +17,7 @@ end entity multiplier_12bit;
 architecture rtl of multiplier_12bit is
     -- 18 bit accumulator (dari Q9.14, kita tau bahwa product = A * B / 2^7 karena kuantisasi (ada rumusnya sendiri), maka berlaku juga prod = A >> 5 * B / 2^12 sehingga 
 	 -- A dapat dialign, yakni ke A >> 5.
-	 intermediate overflow and aligns Q4.7
+	 -- intermediate overflow and aligns Q4.7
     signal acc       : signed(17 downto 0);
     signal b_reg     : std_logic_vector(11 downto 0);
     signal count     : unsigned(3 downto 0);

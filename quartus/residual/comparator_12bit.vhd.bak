@@ -1,0 +1,44 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+-- 12-bit signed two's-complement less-than comparator.
+-- lt_flag = '1' when signed(a) < signed(b), else '0'.
+entity comparator_12bit is
+    port (
+        a       : in  std_logic_vector(11 downto 0);
+        b       : in  std_logic_vector(11 downto 0);
+        lt_flag : out std_logic
+    );
+end entity comparator_12bit;
+
+architecture behavioral of comparator_12bit is
+begin
+
+    flag_process : process(a, b)
+        variable res : std_logic;
+    begin
+        res := '0';
+
+        -- Check sign bits (MSB) first for two's-complement comparison
+        if a(11) = '1' and b(11) = '0' then
+            res := '1';
+        elsif a(11) = '0' and b(11) = '1' then
+            res := '0';
+        else
+            -- Same sign bit: first differing bit from MSB (10 downto 0) decides a < b
+            for i in 10 downto 0 loop
+                if a(i) = '0' and b(i) = '1' then
+                    res := '1';
+                    exit;
+                elsif a(i) = '1' and b(i) = '0' then
+                    res := '0';
+                    exit;
+                end if;
+            end loop;
+        end if;
+
+        lt_flag <= res;
+    end process flag_process;
+
+end architecture behavioral;

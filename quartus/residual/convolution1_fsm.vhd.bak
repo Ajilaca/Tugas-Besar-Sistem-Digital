@@ -1,0 +1,211 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+-- FSM controller for Layer 1 Convolution (conv1):
+--   Input : 1 x 10 x 10 (Q5.7, 12-bit signed)
+--   Kernel: 3 x 3, padding = 1, stride = 1, 4 output filters
+--   Output: 4 x 10 x 10 (Q5.7, 12-bit signed, after ReLU)
+--
+-- Controls the input register selection (with zero padding), weight/bias
+-- DFF loading, multiplier_12bit start/wait handshake, accumulator DFF
+-- (bias init + rca_12bit accumulation), and target output DFF write enable.
+entity convolution1_fsm is
+    port (
+        clk           : in  std_logic;
+        rst_n         : in  std_logic;
+        start         : in  std_logic;
+        mul_done      : in  std_logic;
+
+        -- Parameter (weight & bias DFF) load enable
+        en_param      : out std_logic;
+
+        -- Output feature map index (selects filter 0..3 and target output DFF)
+        out_ch        : out unsigned(1 downto 0); -- 0..3
+        out_row       : out unsigned(3 downto 0); -- 0..9
+        out_col       : out unsigned(3 downto 0); -- 0..9
+
+        -- Kernel tap index (selects weight DFF within the active filter)
+        k_row         : out unsigned(1 downto 0); -- 0..2
+        k_col         : out unsigned(1 downto 0); -- 0..2
+
+        -- Input DFF read index & zero-padding flag (padding = 1)
+        in_row        : out unsigned(3 downto 0); -- 0..9
+        in_col        : out unsigned(3 downto 0); -- 0..9
+        in_pad_zero   : out std_logic;
+
+        -- Datapath control signals
+        mul_start     : out std_logic;
+        acc_load_bias : out std_logic; -- '1' = load bias DFF into acc, '0' = load rca_12bit sum
+        en_acc        : out std_logic; -- enable accumulator DFF
+        en_out_reg    : out std_logic; -- enable target output DFF (with ReLU)
+
+        -- Status
+        done          : out std_logic
+    );
+end entity convolution1_fsm;
+
+architecture behavioral of convolution1_fsm is
+
+    type state_t is (
+        S_IDLE,
+        S_INIT_OUT,
+        S_MUL_START,
+        S_MUL_WAIT,
+        S_WRITE_OUT,
+        S_DONE
+    );
+
+    signal state : state_t;
+
+    signal r_out_ch  : unsigned(1 downto 0);
+    signal r_out_row : unsigned(3 downto 0);
+    signal r_out_col : unsigned(3 downto 0);
+    signal r_k_row   : unsigned(1 downto 0);
+    signal r_k_col   : unsigned(1 downto 0);
+
+begin
+
+    -- Export index registers
+    out_ch  <= r_out_ch;
+    out_row <= r_out_row;
+    out_col <= r_out_col;
+    k_row   <= r_k_row;
+    k_col   <= r_k_col;
+
+    -- Compute padded input coordinates: src = out + k - 1
+    pad_proc : process(r_out_row, r_out_col, r_k_row, r_k_col)
+        variable src_r : integer range -1 to 10;
+        variable src_c : integer range -1 to 10;
+    begin
+        src_r := to_integer(r_out_row) + to_integer(r_k_row) - 1;
+        src_c := to_integer(r_out_col) + to_integer(r_k_col) - 1;
+
+        if src_r < 0 or src_r > 9 or src_c < 0 or src_c > 9 then
+            in_pad_zero <= '1';
+            in_row      <= (others => '0');
+            in_col      <= (others => '0');
+        else
+            in_pad_zero <= '0';
+            in_row      <= to_unsigned(src_r, 4);
+            in_col      <= to_unsigned(src_c, 4);
+        end if;
+    end process pad_proc;
+
+    -- Sequential state & loop-counter updates
+    seq_proc : process(clk, rst_n)
+    begin
+        if rst_n = '0' then
+            state     <= S_IDLE;
+            r_out_ch  <= (others => '0');
+            r_out_row <= (others => '0');
+            r_out_col <= (others => '0');
+            r_k_row   <= (others => '0');
+            r_k_col   <= (others => '0');
+        elsif rising_edge(clk) then
+            case state is
+                when S_IDLE =>
+                    r_out_ch  <= (others => '0');
+                    r_out_row <= (others => '0');
+                    r_out_col <= (others => '0');
+                    r_k_row   <= (others => '0');
+                    r_k_col   <= (others => '0');
+                    if start = '1' then
+                        state <= S_INIT_OUT;
+                    end if;
+
+                when S_INIT_OUT =>
+                    -- Bias is loaded into accumulator DFF on this clock edge
+                    r_k_row <= (others => '0');
+                    r_k_col <= (others => '0');
+                    state   <= S_MUL_START;
+
+                when S_MUL_START =>
+                    -- Pulse mul_start for 1 clock cycle
+                    state <= S_MUL_WAIT;
+
+                when S_MUL_WAIT =>
+                    if mul_done = '1' then
+                        -- Accumulator DFF latches (acc + prod) on this clock edge
+                        if r_k_row = 2 and r_k_col = 2 then
+                            state <= S_WRITE_OUT;
+                        else
+                            if r_k_col = 2 then
+                                r_k_col <= (others => '0');
+                                r_k_row <= r_k_row + 1;
+                            else
+                                r_k_col <= r_k_col + 1;
+                            end if;
+                            state <= S_MUL_START;
+                        end if;
+                    end if;
+
+                when S_WRITE_OUT =>
+                    -- Target output DFF latches ReLU(acc) on this clock edge
+                    if r_out_ch = 3 and r_out_row = 9 and r_out_col = 9 then
+                        state <= S_DONE;
+                    else
+                        if r_out_col = 9 then
+                            r_out_col <= (others => '0');
+                            if r_out_row = 9 then
+                                r_out_row <= (others => '0');
+                                r_out_ch  <= r_out_ch + 1;
+                            else
+                                r_out_row <= r_out_row + 1;
+                            end if;
+                        else
+                            r_out_col <= r_out_col + 1;
+                        end if;
+                        state <= S_INIT_OUT;
+                    end if;
+
+                when S_DONE =>
+                    if start = '0' then
+                        state <= S_IDLE;
+                    end if;
+
+                when others =>
+                    state <= S_IDLE;
+            end case;
+        end if;
+    end process seq_proc;
+
+    -- Combinational control outputs
+    comb_proc : process(state, mul_done)
+    begin
+        en_param      <= '0';
+        mul_start     <= '0';
+        acc_load_bias <= '0';
+        en_acc        <= '0';
+        en_out_reg    <= '0';
+        done          <= '0';
+
+        case state is
+            when S_IDLE =>
+                -- Keep all 36 weight DFFs and 4 bias DFFs loaded while idle
+                en_param <= '1';
+
+            when S_INIT_OUT =>
+                acc_load_bias <= '1';
+                en_acc        <= '1';
+
+            when S_MUL_START =>
+                mul_start <= '1';
+
+            when S_MUL_WAIT =>
+                if mul_done = '1' then
+                    en_acc <= '1';
+                end if;
+
+            when S_WRITE_OUT =>
+                en_out_reg <= '1';
+
+            when S_DONE =>
+                done <= '1';
+
+            when others =>
+                null;
+        end case;
+    end process comb_proc;
+
+end architecture behavioral;
