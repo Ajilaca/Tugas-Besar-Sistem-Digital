@@ -54,3 +54,13 @@ set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_symbol
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_signal_integrity
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_boundary_scan
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name VHDL_FILE dff_12bit.vhd
+set_global_assignment -name VHDL_FILE convolution_block.vhd
+set_global_assignment -name VHDL_FILE full_adder.vhd
+set_global_assignment -name VHDL_FILE rca_12bit.vhd
+set_global_assignment -name VHDL_FILE top_module.vhd
+set_global_assignment -name VHDL_FILE mutliplier_12bit.vhd
+set_global_assignment -name VHDL_FILE residual_block.vhd
+set_global_assignment -name VHDL_FILE mux_12bit.vhd
