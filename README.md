@@ -52,8 +52,10 @@ Akurasi dibatasi oleh model, bukan hardware: model dilatih dengan gambar abu-abu
 | [training/tiny_resnet8/](training/tiny_resnet8/) | Model integer bit-exact, generator VHDL, pengukur akurasi MNIST | [README](training/tiny_resnet8/README.md) |
 | [training/samples/](training/samples/) | 30 gambar contoh 10×10 untuk dimasukkan lewat switch | [README](training/samples/README.md) |
 | [timing/](timing/) | Sapuan frekuensi clock: CORDIC vs ResNet utuh | [README](timing/README.md) |
-| [src/](src/), [tb/](tb/), [sim13/](sim13/) | Core CORDIC hiperbolik + UART, testbench, dan hasil simulasinya | lihat [bagian CORDIC](#cordic-hiperbolik-modul-ex-untuk-softmax) |
+| [src/](src/), [tb/](tb/) | Core CORDIC hiperbolik + UART dan testbench-nya | lihat [bagian CORDIC](#cordic-hiperbolik-modul-ex-untuk-softmax) |
 | [quartus/](quartus/) | Project Quartus revisi CORDIC | [README](quartus/README.md) |
+
+Setiap file VHDL di `quartus/` dan `src/` hanya berisi satu baris komentar di paling atas yang menyebut fungsinya. Penjelasan rinci ada di README folder masing-masing.
 
 ## Mulai cepat
 
@@ -93,7 +95,6 @@ Bagian ini mendokumentasikan core CORDIC yang dikerjakan lebih dulu sebagai modu
 |---|---|---|
 | [src/](src/) | Sumber VHDL: core CORDIC, UART, dan top-level | [src/README.md](src/README.md) |
 | [tb/](tb/) | Testbench VHDL untuk simulasi | [tb/README.md](tb/README.md) |
-| [sim13/](sim13/) | Hasil simulasi ModelSim-Altera 13.0sp1 (yang dipakai) | [sim13/README.md](sim13/README.md) |
 | [quartus/](quartus/) | Project Quartus II 13.0sp1 untuk sintesis, fitting, dan timing | [quartus/README.md](quartus/README.md) |
 | [host_cordic.py](host_cordic.py) | Skrip Python di sisi PC untuk mengirim sudut dan membaca hasil | (lihat bagian "Cara pakai") |
 
@@ -152,7 +153,7 @@ Quartus Prime Lite 25.1 di `~/altera_lite` tidak mendukung Cyclone II, jadi tida
 
 **Simulasi (ModelSim 13):**
 ```bash
-cd sim13
+mkdir -p sim13 && cd sim13      # folder kerja simulasi, tidak di-commit
 M=/data/altera_lite/launch_modelsim13.sh
 $M vlib work
 $M vcom -2002 -work work ../src/cordic_hyp_pkg.vhd ../src/cordic_hyp.vhd ../src/uart_rx.vhd ../src/uart_tx.vhd ../src/cordic_uart_top.vhd ../tb/tb_cordic_hyp.vhd ../tb/tb_cordic_uart.vhd
@@ -199,6 +200,8 @@ Semua angka diambil dari report Quartus II 13.0sp1 (Cyclone II EP2C20F484C7, slo
 Timing terpenuhi di 50 MHz dengan margin besar. File program siap pakai: `quartus/output_uart/cordic_uart_top.sof`.
 
 #### Sapuan target frekuensi (`cordic_uart_top`, revisi `cu_<MHz>`)
+
+File revisi `cu_*` sudah dihapus; tabel ini hasil compile waktu itu. Sapuan ulang (CORDIC dan ResNet) ada di [timing/](timing/README.md).
 
 | Target | Periode (ns) | Setup slack slow (ns) | Setup slack fast (ns) | Hold slack slow (ns) | LE | Status |
 |---|---|---|---|---|---|---|

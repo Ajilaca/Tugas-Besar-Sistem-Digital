@@ -68,7 +68,14 @@ Yang ditampilkan: gambar sampel, isi HEX3..HEX1 (persen dan digit), BENAR/SALAH,
 
 PNG digambar oleh Python dari data VCD ModelSim, dengan warna bawaan ModelSim 10.1d. ModelSim sendiri tidak bisa menyimpan gambar waveform dalam mode terminal. Sinyal per clock hanya direkam 12 µs per sampel (awal pass 2) supaya file tetap kecil; di luar jendela itu nilainya `X` pada `gelombang.vcd`.
 
-Bila `vsim` tidak ada di PATH, pakai `--vsim <path>`. Di ModelSim GUI, `do vektor_uji.do` menjalankan `hasil/manual/input.txt` dan mengisi jendela Wave; format file itu ada di komentar `tb_vektor_uji.vhd`.
+Bila `vsim` tidak ada di PATH, pakai `--vsim <path>`. Di ModelSim GUI, `do vektor_uji.do` menjalankan `hasil/manual/input.txt` dan mengisi jendela Wave. Format file input dan hasilnya:
+
+| File | Isi, satu baris per sampel |
+|---|---|
+| `input.txt` | `<harapan> <100 karakter 0/1>`. `harapan` = angka yang dimaksud (0..9), atau -1 bila tidak dinilai. 100 karakter = baris 0 (atas) sampai baris 9, tiap baris dari SW9 (kiri) sampai SW0 |
+| `hasil.txt` | `<no> <harapan> <prediksi> <persen> <t_mulai_ns> <t_penuh_ns> <t_hasil_ns> <100 bit>` |
+
+`uji_sampel.py` membuat `input.txt` ini sendiri dari file sampel biasa, jadi format ini hanya perlu untuk menjalankan `vektor_uji.do` secara manual.
 
 ### Testbench lain
 

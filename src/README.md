@@ -2,6 +2,8 @@
 
 Semua file ditulis kompatibel dengan VHDL-93/2002 supaya bisa dipakai di Quartus II 13.0sp1 dan ModelSim 10.1d (compile dengan `vcom -2002`).
 
+Setiap file hanya berisi satu baris komentar di paling atas; penjelasan rinci ada di tabel ini.
+
 | File | Fungsi |
 |---|---|
 | `cordic_hyp_pkg.vhd` | Package pembantu: `shift_of(k)` (jadwal shift per stage: 1,2,3,4,4,5,..., dengan pengulangan di 4, 13, 40) dan `gain_of(n)` (gain hiperbolik `Kh`, sekitar 0,82816) |
@@ -10,7 +12,7 @@ Semua file ditulis kompatibel dengan VHDL-93/2002 supaya bisa dipakai di Quartus
 | `uart_tx.vhd` | Pengirim UART 8N1. Mengabaikan `start` saat `busy` |
 | `cordic_uart_top.vhd` | Top-level: menyambungkan UART ke core, clamp input ke ±1,1 rad, LED status |
 
-`cordic_hyp_pkg.vhd` dan `cordic_hyp.vhd` juga disalin ke [../quartus/residual](../quartus/residual) untuk menghitung e^x di softmax ResNet (`exp_cordic.vhd`). Isinya sama persis, hanya ditambah satu baris komentar asal file. Kalau core di sini diubah, salin ulang ke sana.
+`cordic_hyp_pkg.vhd` dan `cordic_hyp.vhd` juga disalin ke [../quartus/residual](../quartus/residual) untuk menghitung e^x di softmax ResNet (`exp_cordic.vhd`). Isinya sama, hanya baris pertama (komentar fungsi file) yang berbeda. Kalau core di sini diubah, salin ulang ke sana.
 
 ## Urutan compile
 

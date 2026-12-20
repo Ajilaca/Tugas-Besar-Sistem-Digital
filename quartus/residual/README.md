@@ -107,6 +107,8 @@ Feature map disimpan 8 bit karena versi 12 bit tidak muat: 21.492 LE (115 %) den
 
 ## File
 
+Setiap file VHDL hanya berisi satu baris komentar di paling atas yang menyebut fungsinya; penjelasan rinci ada di README ini. File dari generator juga ditulis dengan format yang sama.
+
 ### Dipakai oleh `input_board` (urutan compile sama dengan `input_board.qsf`)
 
 | File | Pembuat | Fungsi |
@@ -121,7 +123,7 @@ Feature map disimpan 8 bit karena versi 12 bit tidak muat: 21.492 LE (115 %) den
 | `mul_seq.vhd` | Ajilaca | Pengali sekuensial signed 12 × 14 bit untuk `fc_layer` |
 | `fc_layer.vhd` | Ajilaca | Bagian 9: 160 MAC dengan satu `mul_seq` |
 | `argmax_unit.vhd` | Ajilaca | Bagian 11: logit terbesar dan indeksnya (seri → indeks terkecil) |
-| `cordic_hyp_pkg.vhd`, `cordic_hyp.vhd` | Ajilaca | Core CORDIC hiperbolik 16 stage, disalin tanpa perubahan dari [../../src](../../src) |
+| `cordic_hyp_pkg.vhd`, `cordic_hyp.vhd` | Ajilaca | Core CORDIC hiperbolik 16 stage, salinan dari [../../src](../../src) (isi sama, hanya baris pertama berbeda) |
 | `exp_cordic.vhd` | Ajilaca | E = 32768·e^(−k/32) dengan reduksi range (k/32 = q·ln2 + r) lalu cosh + sinh dari CORDIC |
 | `softmax_pct.vhd` | Ajilaca | Bagian 10: S = Σ E(k_j), persen = (100·32768 + S/2) / S dengan pembagian restoring, dibatasi 99 |
 | `head_top.vhd` | Ajilaca | Menggabungkan FC → argmax → softmax |
@@ -144,7 +146,7 @@ Feature map disimpan 8 bit karena versi 12 bit tidak muat: 21.492 LE (115 %) den
 
 | File | Keterangan |
 |---|---|
-| `convolution_block.vhd`, `mux_12bit.vhd`, `residual_block.vhd`, `residual_fsm.vhd`, `top_module.vhd`, `*.vhd.bak` | Template awal dari Brian. Tidak dipakai `input_board`; dibiarkan apa adanya |
+| `convolution_block.vhd`, `mux_12bit.vhd`, `residual_block.vhd`, `residual_fsm.vhd`, `top_module.vhd`, `*.vhd.bak` | Template awal dari Brian. Tidak dipakai `input_board`. `mux_12bit.vhd` dan `top_module.vhd` tidak lolos compile (nama architecture salah dan titik koma berlebih) |
 | `residual.qpf`, `residual.qsf`, `db/residual.*` | Project template Brian (target Cyclone V, Quartus 20.1) |
 | [tb/](tb/) | Testbench ModelSim dan file referensi, lihat [tb/README.md](tb/README.md) |
 

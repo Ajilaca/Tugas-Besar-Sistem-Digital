@@ -3,7 +3,7 @@
 #   vsim -c -do vektor_uji.do                              (terminal)
 #   do vektor_uji.do                                       (ModelSim GUI, jendela Wave ikut terisi)
 # Folder hasil lain:  vsim -c -do "set OUT hasil/nama; do vektor_uji.do"
-# Format input.txt dijelaskan di tb_vektor_uji.vhd.
+# Format input.txt dijelaskan di README.md.
 onerror {if {[batch_mode]} {quit -f -code 1} else {abort all}}
 if {![info exists OUT]} {set OUT hasil/manual}
 file mkdir $OUT
