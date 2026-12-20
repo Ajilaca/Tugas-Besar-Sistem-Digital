@@ -1,8 +1,93 @@
-# CORDIC Hiperbolik (VHDL) untuk Terasic DE1 (Cyclone II EP2C20F484C7)
+# Tugas Besar Sistem Digital EL2002: Tiny ResNet-8 MNIST di FPGA DE1
 
-Core CORDIC hiperbolik mode rotasi berbentuk pipeline. Input berupa sudut `z`, keluarannya `cosh(z)` dan `sinh(z)`. Nilai `exp(z)` didapat dari `cosh + sinh`. Core dibungkus UART (115200, 8N1) supaya bisa dipakai dari PC lewat adapter USB-TTL.
+Pengenal angka tulisan tangan (MNIST) berbasis jaringan saraf **Tiny ResNet-8**, ditulis seluruhnya dalam **VHDL** dan berjalan di board **Terasic DE1 (Cyclone II EP2C20F484C7)**. Gambar 10×10 piksel hitam-putih dimasukkan lewat 10 switch fisik, satu baris per tekan tombol. Board menampilkan digit hasil prediksi dan persen keyakinannya (2 digit) di 7-segment.
 
-## Struktur direktori
+## Ringkasan sistem
+
+```
+10 switch + KEY1 ─► input_loader ─► resnet_backbone (bagian 1-8) ─► head_top (bagian 9-11) ─► 7-segment
+                    gambar 100 bit   3 stage, masing-masing          FC 16→10, argmax,         digit + persen
+                                     FSM + datapath, GAP             softmax dengan CORDIC
+```
+
+| Bagian | Isi |
+|---|---|
+| 1 | conv1 1→4 channel, 3×3, ReLU |
+| 2-7 | 3 residual block (4→4, 4→8, 8→16 channel; block 2 dan 3 dengan stride 2 dan shortcut 1×1) |
+| 8 | Global Average Pooling |
+| 9 | Fully connected 16→10 |
+| 10 | Softmax, e^x dihitung dengan CORDIC hiperbolik |
+| 11 | Prediksi akhir (argmax) |
+
+Batasan desain:
+
+- Semua hardware ditulis dalam VHDL.
+- Penjumlahan memakai full adder dan ripple carry adder buatan sendiri.
+- Tidak memakai blok memori M4K dan tidak memakai embedded multiplier. Bobot berupa konstanta logika dan feature map berupa register.
+- Input dari switch fisik board DE1.
+- Persen keyakinan ditampilkan 2 digit.
+- e^x pada softmax wajib dihitung dengan CORDIC.
+
+## Hasil utama
+
+| | Nilai |
+|---|---|
+| Logic element | 18.094 / 18.752 (96 %) |
+| Memory bits (M4K) | 0 |
+| Embedded multiplier | 0 |
+| Setup / hold slack di 50 MHz | +2,195 ns / +0,445 ns |
+| Waktu satu inferensi | sekitar 8 ms (terburuk 8,9 ms) |
+| Akurasi MNIST, 10.000 gambar uji, model bit-exact | 76,73 % |
+| Simulasi ModelSim | Keluaran VHDL bit-exact dengan model Python |
+
+Akurasi dibatasi oleh model, bukan hardware: model dilatih dengan gambar abu-abu, sedangkan board memakai gambar biner. Model float dengan input biner juga hanya 77,25 %. Rinciannya ada di [training/tiny_resnet8/README.md](training/tiny_resnet8/README.md).
+
+## Peta folder
+
+| Folder | Isi | README |
+|---|---|---|
+| [quartus/residual/](quartus/residual/) | **Sistem utama**: VHDL Tiny ResNet-8 (bagian 1-11), project Quartus `input_board`, file `.sof` untuk board | [README](quartus/residual/README.md) |
+| [quartus/residual/tb/](quartus/residual/tb/) | Testbench ModelSim dan test vector | [README](quartus/residual/tb/README.md) |
+| [training/](training/) | Model PyTorch, training, ekspor bobot, sampel gambar | [README](training/README.md) |
+| [training/tiny_resnet8/](training/tiny_resnet8/) | Model integer bit-exact, generator VHDL, pengukur akurasi MNIST | [README](training/tiny_resnet8/README.md) |
+| [training/samples/](training/samples/) | 30 gambar contoh 10×10 untuk dimasukkan lewat switch | [README](training/samples/README.md) |
+| [timing/](timing/) | Sapuan frekuensi clock: CORDIC vs ResNet utuh | [README](timing/README.md) |
+| [src/](src/), [tb/](tb/), [sim13/](sim13/) | Core CORDIC hiperbolik + UART, testbench, dan hasil simulasinya | lihat [bagian CORDIC](#cordic-hiperbolik-modul-ex-untuk-softmax) |
+| [quartus/](quartus/) | Project Quartus revisi CORDIC | [README](quartus/README.md) |
+
+## Mulai cepat
+
+Program board dengan file yang sudah jadi (switch RUN/PROG di posisi RUN):
+
+```bash
+cd quartus/residual
+/data/altera_lite/launch_quartus13.sh quartus_pgm -c USB-Blaster -m jtag -o "p;output_input/input_board.sof"
+```
+
+Masukkan gambar dengan SW9..SW0 lalu tekan KEY1, ulangi untuk 10 baris. Hasilnya: HEX1 = digit, HEX3..HEX2 = persen. Detail kontrol ada di [quartus/residual/README.md](quartus/residual/README.md#cara-pakai-di-board).
+
+Uji tanpa board (ModelSim menjalankan sistem yang sama dengan board):
+
+```bash
+export PATH=/data/altera_lite/modelsim_13.0sp1/modelsim_ase/bin:$PATH
+cd quartus/residual/tb
+vsim -c -do vektor_uji.do
+```
+
+Compile ulang dan buat ulang konstanta dari bobot:
+
+```bash
+cd training/tiny_resnet8 && python3 gen_head_vhdl.py && python3 gen_backbone_vhdl.py
+cd ../../quartus/residual && /data/altera_lite/launch_quartus13.sh quartus_sh --flow compile input_board
+```
+
+---
+
+## CORDIC hiperbolik (modul e^x untuk softmax)
+
+Bagian ini mendokumentasikan core CORDIC yang dikerjakan lebih dulu sebagai modul tersendiri, lalu dipakai `exp_cordic` di softmax ResNet. Core CORDIC hiperbolik mode rotasi berbentuk pipeline. Input berupa sudut `z`, keluarannya `cosh(z)` dan `sinh(z)`. Nilai `exp(z)` didapat dari `cosh + sinh`. Core dibungkus UART (115200, 8N1) supaya bisa dipakai dari PC lewat adapter USB-TTL.
+
+### Folder CORDIC
 
 | Path | Isi | README |
 |---|---|---|
@@ -12,14 +97,14 @@ Core CORDIC hiperbolik mode rotasi berbentuk pipeline. Input berupa sudut `z`, k
 | [quartus/](quartus/) | Project Quartus II 13.0sp1 untuk sintesis, fitting, dan timing | [quartus/README.md](quartus/README.md) |
 | [host_cordic.py](host_cordic.py) | Skrip Python di sisi PC untuk mengirim sudut dan membaca hasil | (lihat bagian "Cara pakai") |
 
-## Spesifikasi desain
+### Spesifikasi desain
 
 - **Algoritma:** CORDIC hiperbolik, mode rotasi, 16 stage pipeline (latency 16 clock). Iterasi ke-4 diulang agar konvergen (iterasi ke-13 dan ke-40 juga diulang kalau stage-nya sampai situ).
 - **Format angka core:** 20 bit signed, 17 bit pecahan (Q3.17). Diubah lewat generic `W` dan `FRAC`.
 - **Gain:** `x0 = 1/Kh` (sekitar 1,2075) dihitung otomatis dari jumlah stage, begitu juga konstanta atanh.
 - **Batas input:** |z| < 1,118 rad (batas konvergensi). Top-level UART membatasi (clamp) input ke ±1,1 rad.
 
-### Protokol UART
+#### Protokol UART
 
 | Arah | Isi |
 |---|---|
@@ -28,7 +113,7 @@ Core CORDIC hiperbolik mode rotasi berbentuk pipeline. Input berupa sudut `z`, k
 
 Byte yang masuk saat FPGA masih menghitung atau mengirim diabaikan, jadi host harus menunggu 4 byte balasan sebelum mengirim lagi. LEDR[0] berganti status tiap permintaan selesai, LEDR[1] menyala kalau input di-clamp.
 
-### Pin DE1
+#### Pin DE1
 
 Sumber: DE1 User Manual (tabel pin dan Figure 4.10).
 
@@ -52,7 +137,7 @@ Sambungan adapter USB-TTL ke header JP1 (GPIO_0):
 
 Pin 11 adalah 5 V dan pin 29 adalah 3,3 V di header yang sama. Hati-hati saat menancapkan kabel, dan atur jumper level logika adapter ke 3,3 V.
 
-## Kebutuhan tool
+### Kebutuhan tool
 
 | Tool | Versi | Lokasi |
 |---|---|---|
@@ -63,7 +148,7 @@ Pin 11 adalah 5 V dan pin 29 adalah 3,3 V di header yang sama. Hati-hati saat me
 
 Quartus Prime Lite 25.1 di `~/altera_lite` tidak mendukung Cyclone II, jadi tidak dipakai untuk sintesis.
 
-## Cara pakai
+### Cara pakai
 
 **Simulasi (ModelSim 13):**
 ```bash
@@ -93,18 +178,18 @@ python3 host_cordic.py /dev/ttyUSB0            # mode interaktif, ketik sendiri
 python3 host_cordic.py /dev/ttyUSB0 0.5 -0.9   # sekali kirim
 ```
 
-## Hasil compile
+### Hasil compile
 
 Semua angka diambil dari report Quartus II 13.0sp1 (Cyclone II EP2C20F484C7, slow model untuk setup dan hold, fast model dicatat terpisah).
 
-### Resource
+#### Resource
 
 | Revisi | Top-level | LE | Register | Pin | Memory bit | Multiplier |
 |---|---|---|---|---|---|---|
 | `cordic_hyp` | core saja | 1.180 / 18.752 (6%) | 844 | 64 | 0 | 0 |
 | `cordic_uart_top` | core + UART | 1.439 / 18.752 (8%) | 962 | 6 | 0 | 0 |
 
-### Timing pada 50 MHz (clock board DE1)
+#### Timing pada 50 MHz (clock board DE1)
 
 | Revisi | Setup slack (slow) | Setup slack (fast) | Hold slack (slow) | Fmax dilaporkan |
 |---|---|---|---|---|
@@ -113,7 +198,7 @@ Semua angka diambil dari report Quartus II 13.0sp1 (Cyclone II EP2C20F484C7, slo
 
 Timing terpenuhi di 50 MHz dengan margin besar. File program siap pakai: `quartus/output_uart/cordic_uart_top.sof`.
 
-### Sapuan target frekuensi (`cordic_uart_top`, revisi `cu_<MHz>`)
+#### Sapuan target frekuensi (`cordic_uart_top`, revisi `cu_<MHz>`)
 
 | Target | Periode (ns) | Setup slack slow (ns) | Setup slack fast (ns) | Hold slack slow (ns) | LE | Status |
 |---|---|---|---|---|---|---|
@@ -138,7 +223,7 @@ Catatan:
 - Clock board DE1 hanya 50 MHz. Untuk 100 MHz ke atas dibutuhkan PLL (ALTPLL), yang belum ada di desain.
 - Satu compile di Quartus GUI (pukul 09:11, 19 Nov 2026) melaporkan 1.808 LE dan 151,35 MHz untuk revisi `cordic_uart_top`. Compile ulang lewat CLI dengan file yang sama menghasilkan 1.439 LE. Penyebab selisih itu belum diselidiki.
 
-### Simulasi
+#### Simulasi
 
 | Testbench | Hasil |
 |---|---|
@@ -147,7 +232,7 @@ Catatan:
 
 Batas akurasi core sekitar 8e-5 (sisa sudut setelah iterasi ke-14). Penambahan bit di atas W=20, FRAC=17 tidak menurunkan error lebih jauh.
 
-### Tes di hardware (DE1, USB-TTL di `/dev/ttyUSB0`)
+#### Tes di hardware (DE1, USB-TTL di `/dev/ttyUSB0`)
 
 | z | cosh FPGA | cosh ref | sinh FPGA | sinh ref |
 |---|---|---|---|---|

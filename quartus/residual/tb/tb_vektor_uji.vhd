@@ -1,179 +1,40 @@
 -- ============================================================================
--- TEST VECTOR dari laptop (tanpa board): ModelSim menjalankan input_board_top, sistem
--- yang sama persis dengan yang diprogram ke board DE1.
--- Testbench ini berperan sebagai "tangan": mengatur SW9..SW0, menekan KEY1 per baris,
--- lalu membaca HEX3..HEX0 dan LEDG seperti yang terlihat di board.
+-- TEST VECTOR DINAMIS dari laptop (tanpa board): ModelSim menjalankan input_board_top,
+-- sistem yang sama persis dengan yang diprogram ke board DE1.
+-- Testbench ini berperan sebagai "tangan": menekan KEY2 (gambar baru), mengatur SW9..SW0
+-- dan menekan KEY1 untuk tiap baris, lalu membaca HEX3..HEX0 dan LEDG seperti di board.
 --
--- CARA MENGGANTI / MENAMBAH TEST VECTOR: edit tabel VEKTOR di bawah.
---   * Satu vektor = 10 baris teks, tiap baris 10 karakter '0'/'1'.
---     Baris pertama = baris paling atas, karakter pertama = SW9 (piksel paling kiri).
---     Persis urutan yang Anda masukkan lewat switch di board.
---   * harapan = angka yang Anda maksud (0..9), atau -1 bila tidak tahu / tidak dinilai.
---   * Nomor vektor harus urut mulai 0 dan JUMLAH_VEKTOR disesuaikan.
---   * Untuk satu vektor saja tetap pakai bentuk "0 => (harapan => ..., gambar => (...))".
+-- Sampel TIDAK ditulis di file ini. Cara biasa (dari folder tb):
+--   python3 uji_sampel.py <file sampel>     atau tanpa argumen untuk menempel sampel
+-- Skrip itu mengubah sampel menjadi FILE_IN lalu menjalankan vektor_uji.do.
 --
--- CARA MENJALANKAN (dari folder tb):
---   vsim -c -do vektor_uji.do                  semua vektor
---   vsim -c -do "do vektor_uji.do 3"           hanya vektor nomor 3
---   (di ModelSim GUI: cd ke folder tb, lalu ketik  do vektor_uji.do)
--- Hasil: tabel di transcript + file hasil_vektor_uji.txt.
--- Cek bit-exact dengan model Python: python3 cek_vektor_uji.py
+-- Format FILE_IN (satu baris per sampel):   <harapan> <100 karakter 0/1>
+--   harapan = angka yang dimaksud (0..9) atau -1 bila tidak dinilai.
+--   100 karakter = baris 0 (atas) sampai baris 9, tiap baris SW9 (kiri) .. SW0.
+-- FILE_OUT (satu baris per sampel):
+--   <no> <harapan> <prediksi> <persen> <t_mulai_ns> <t_penuh_ns> <t_hasil_ns> <100 bit>
+--
+-- Sinyal detail_on = '1' selama 12 us sejak pass 2 dimulai; dipakai vektor_uji.do untuk
+-- merekam detail MAC (clock, FSM, pengali, akumulator) hanya pada jendela itu.
 -- ============================================================================
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use std.textio.all;
+library modelsim_lib;
+use modelsim_lib.util.all;
 
 entity tb_vektor_uji is
-    generic (PILIH : integer := -1);    -- -1 = semua vektor, n = hanya vektor nomor n
+    generic (FILE_IN  : string := "vektor_input.txt";
+             FILE_OUT : string := "hasil_vektor_uji.txt";
+             MAKS     : integer := 200);       -- jumlah sampel maksimum per file
 end entity tb_vektor_uji;
 
 architecture sim of tb_vektor_uji is
-    type gambar_t is array (0 to 9) of string(1 to 10);
-    type vektor_t is record
-        harapan : integer;
-        gambar : gambar_t;
-    end record;
-
-    -- >>>>>>>>>>>>>>>>>>>>>>>>>>>> EDIT DI SINI <<<<<<<<<<<<<<<<<<<<<<<<<<<<
-    constant JUMLAH_VEKTOR : integer := 11;
-    type vektor_arr_t is array (0 to JUMLAH_VEKTOR - 1) of vektor_t;
-    constant VEKTOR : vektor_arr_t := (
-        -- 0: sampel00_digit0
-        0 => (harapan => 0, gambar => (
-            "0000000000",
-            "0000000000",
-            "0000011000",
-            "0000111100",
-            "0001110110",
-            "0001000110",
-            "0001001110",
-            "0001111100",
-            "0001111000",
-            "0000000000")),
-        -- 1: sampel04_digit1
-        1 => (harapan => 1, gambar => (
-            "0000000000",
-            "0000000000",
-            "0000001100",
-            "0000011000",
-            "0000011000",
-            "0000011000",
-            "0000010000",
-            "0000110000",
-            "0000100000",
-            "0000000000")),
-        -- 2: sampel07_digit2
-        2 => (harapan => 2, gambar => (
-            "0000000000",
-            "0000000000",
-            "0000111100",
-            "0001100010",
-            "0001000100",
-            "0000001100",
-            "0000011000",
-            "0001111010",
-            "0011101100",
-            "0000000000")),
-        -- 3: sampel11_digit3
-        3 => (harapan => 3, gambar => (
-            "0000000000",
-            "0000000000",
-            "0001110000",
-            "0001011000",
-            "0000110000",
-            "0001111000",
-            "0000001100",
-            "0000000100",
-            "0000111100",
-            "0000000000")),
-        -- 4: sampel12_digit4
-        4 => (harapan => 4, gambar => (
-            "0000000000",
-            "0000000000",
-            "0000100100",
-            "0000100100",
-            "0001000100",
-            "0001000100",
-            "0001111100",
-            "0000001100",
-            "0000001000",
-            "0000000000")),
-        -- 5: sampel16_digit5
-        5 => (harapan => 5, gambar => (
-            "0000000000",
-            "0000000000",
-            "0001111000",
-            "0001100000",
-            "0001111000",
-            "0000000100",
-            "0000000010",
-            "0000000010",
-            "0001111100",
-            "0000000000")),
-        -- 6: sampel18_digit6
-        6 => (harapan => 6, gambar => (
-            "0000000000",
-            "0000000000",
-            "0000100000",
-            "0001000000",
-            "0001011110",
-            "0001110010",
-            "0001100010",
-            "0001011100",
-            "0000111000",
-            "0000000000")),
-        -- 7: sampel22_digit7
-        7 => (harapan => 7, gambar => (
-            "0000000000",
-            "0000000000",
-            "0000000000",
-            "0011111100",
-            "0000001100",
-            "0000000100",
-            "0000001100",
-            "0000011000",
-            "0000111000",
-            "0000110000")),
-        -- 8: sampel25_digit8
-        8 => (harapan => 8, gambar => (
-            "0000000000",
-            "0000000000",
-            "0000001110",
-            "0001110110",
-            "0001011000",
-            "0001110000",
-            "0000111100",
-            "0000100100",
-            "0000111100",
-            "0000000000")),
-        -- 9: sampel27_digit9
-        9 => (harapan => 9, gambar => (
-            "0000000000",
-            "0000000000",
-            "0000000000",
-            "0000110000",
-            "0001011000",
-            "0001111000",
-            "0000111100",
-            "0000000100",
-            "0000000110",
-            "0000000010")),
-        -- 10: gambar bebas (angka 7 tulisan sendiri, bukan dari 30 sampel).
-        --     Model memprediksi 1: contoh keterbatasan model, bukan kesalahan hardware.
-        10 => (harapan => 7, gambar => (
-            "0000000000",
-            "0111111100",
-            "0000001100",
-            "0000011000",
-            "0000110000",
-            "0001100000",
-            "0001100000",
-            "0011000000",
-            "0011000000",
-            "0000000000"))
-    );
-    -- >>>>>>>>>>>>>>>>>>>>>>>>>>>> SAMPAI SINI <<<<<<<<<<<<<<<<<<<<<<<<<<<<
+    constant T_TEKAN    : time := 20 us;       -- lama tombol ditekan
+    constant T_JEDA     : time := 80 us;       -- jeda setelah tombol dilepas
+    constant T_DETAIL   : time := 12 us;       -- lama jendela rekam detail MAC
+    constant T_TAHAN    : time := 300 us;      -- hasil ditahan sebelum sampel berikutnya
 
     signal CLOCK_50 : std_logic := '0';
     signal KEY      : std_logic_vector(3 downto 0) := "1110";   -- KEY0 = reset (aktif rendah)
@@ -182,6 +43,13 @@ architecture sim of tb_vektor_uji is
     signal LEDR     : std_logic_vector(9 downto 0);
     signal LEDG     : std_logic_vector(7 downto 0);
     signal selesai  : boolean := false;
+
+    -- angka yang terbaca di 7-segment (15 / 127 = kosong atau bukan angka)
+    signal tampil_digit  : std_logic_vector(3 downto 0);
+    signal tampil_persen : std_logic_vector(6 downto 0);
+
+    signal spy_pass  : std_logic_vector(3 downto 0) := (others => '0');
+    signal detail_on : std_logic := '0';
 
     -- baca kembali angka dari pola 7-segment (aktif rendah, seperti di board)
     function seg_ke_char(s : std_logic_vector(6 downto 0)) return character is
@@ -226,23 +94,51 @@ begin
                   HEX0 => HEX0, HEX1 => HEX1, HEX2 => HEX2, HEX3 => HEX3,
                   LEDR => LEDR, LEDG => LEDG);
 
+    tampil_digit <= std_logic_vector(to_unsigned(ke_int(seg_ke_char(HEX1)), 4))
+                    when ke_int(seg_ke_char(HEX1)) >= 0 else "1111";
+    tampil_persen <= std_logic_vector(to_unsigned(10 * ke_int(seg_ke_char(HEX3)) + ke_int(seg_ke_char(HEX2)), 7))
+                     when ke_int(seg_ke_char(HEX3)) >= 0 and ke_int(seg_ke_char(HEX2)) >= 0 else "1111111";
+
+    -- jendela rekam detail MAC: 12 us pertama dari pass 2 (layer1.conv2 + residual) tiap sampel
+    spy_u : process
+    begin
+        init_signal_spy("/tb_vektor_uji/dut/pass_no", "/tb_vektor_uji/spy_pass");
+        wait;
+    end process;
+
+    detail_u : process
+    begin
+        loop
+            wait until spy_pass = "0010";
+            detail_on <= '1';
+            wait for T_DETAIL;
+            detail_on <= '0';
+            wait until spy_pass /= "0010";
+        end loop;
+    end process;
+
     process
-        file fo        : text open write_mode is "hasil_vektor_uji.txt";
-        variable l     : line;
+        file fi        : text;
+        file fo        : text;
+        variable st    : file_open_status;
+        variable li, l : line;
+        variable harap : integer;
+        variable ch    : character;
         variable bits  : string(1 to 100);
+        variable ok    : boolean;
         variable c1, c2, c3 : character;
         variable pred, pct  : integer;
         variable n_uji, n_benar, n_label, n_err : integer := 0;
-        type ringkas_t is array (0 to JUMLAH_VEKTOR - 1) of integer;
-        variable r_pred, r_pct : ringkas_t := (others => -1);
-        variable t0    : time;
+        type ringkas_t is array (0 to MAKS - 1) of integer;
+        variable r_harap, r_pred, r_pct : ringkas_t := (others => -1);
+        variable t_mulai, t_penuh, t_hasil : time;
 
         procedure tekan(k : integer) is      -- tombol DE1 aktif rendah
         begin
             KEY(k) <= '0';
-            for i in 1 to 4 loop wait until rising_edge(CLOCK_50); end loop;
+            wait for T_TEKAN;
             KEY(k) <= '1';
-            for i in 1 to 4 loop wait until rising_edge(CLOCK_50); end loop;
+            wait for T_JEDA;
         end procedure;
 
         procedure cetak(s : string) is
@@ -250,93 +146,109 @@ begin
             write(l, s); writeline(output, l);
         end procedure;
     begin
-        -- periksa isi tabel: hanya '0' dan '1'
-        for v in 0 to JUMLAH_VEKTOR - 1 loop
-            for r in 0 to 9 loop
-                for c in 1 to 10 loop
-                    assert VEKTOR(v).gambar(r)(c) = '0' or VEKTOR(v).gambar(r)(c) = '1'
-                        report "Vektor " & integer'image(v) & " baris " & integer'image(r) &
-                               ": karakter harus '0' atau '1'" severity failure;
-                end loop;
-            end loop;
-        end loop;
+        file_open(st, fi, FILE_IN, read_mode);
+        assert st = open_ok report "Tidak bisa membuka " & FILE_IN severity failure;
+        file_open(st, fo, FILE_OUT, write_mode);
+        assert st = open_ok report "Tidak bisa menulis " & FILE_OUT severity failure;
 
         for i in 1 to 3 loop wait until rising_edge(CLOCK_50); end loop;
         KEY(0) <= '1';                                   -- lepas reset
-        for i in 1 to 3 loop wait until rising_edge(CLOCK_50); end loop;
+        wait for T_JEDA;
 
-        for v in 0 to JUMLAH_VEKTOR - 1 loop
-            next when PILIH >= 0 and v /= PILIH;
+        while not endfile(fi) and n_uji < MAKS loop
+            readline(fi, li);
+            next when li'length = 0;
+            read(li, harap, ok);
+            assert ok report "Baris " & integer'image(n_uji + 1) & " FILE_IN: harapan tidak terbaca" severity failure;
+            ch := ' ';
+            while ch = ' ' loop read(li, ch); end loop;  -- lewati spasi
+            bits(1) := ch;
+            read(li, bits(2 to 100), ok);
+            assert ok report "Sampel " & integer'image(n_uji) & ": harus 100 karakter 0/1" severity failure;
+            for i in 1 to 100 loop
+                assert bits(i) = '0' or bits(i) = '1'
+                    report "Sampel " & integer'image(n_uji) & ": karakter harus '0' atau '1'" severity failure;
+            end loop;
+
             cetak("");
-            cetak("=== Vektor " & integer'image(v) & " (harapan " & integer'image(VEKTOR(v).harapan) & ") ===");
+            if harap >= 0 then
+                cetak("=== Sampel " & integer'image(n_uji) & " (harapan " & integer'image(harap) & ") ===");
+            else
+                cetak("=== Sampel " & integer'image(n_uji) & " ===");
+            end if;
 
-            tekan(2);                                    -- KEY2: input baru
+            t_mulai := now;
+            tekan(2);                                    -- KEY2: gambar baru
             for r in 0 to 9 loop
                 for c in 1 to 10 loop
-                    if VEKTOR(v).gambar(r)(c) = '1' then SW(10 - c) <= '1'; else SW(10 - c) <= '0'; end if;
+                    if bits(10 * r + c) = '1' then SW(10 - c) <= '1'; else SW(10 - c) <= '0'; end if;
                 end loop;
                 wait until rising_edge(CLOCK_50);
-                -- sama seperti di board: LEDR mengikuti SW dan HEX0 = nomor baris yang akan diisi
+                -- sama seperti di board: HEX0 = nomor baris yang akan diisi
                 assert seg_ke_char(HEX0) = character'val(character'pos('0') + r)
                     report "HEX0 seharusnya " & integer'image(r) severity error;
                 tekan(1);                                -- KEY1: simpan baris
-                -- gambar ASCII (# = 1, . = 0)
-                write(l, string'("   "));
+                write(l, string'("   "));                -- gambar ASCII (# = 1, . = 0)
                 for c in 1 to 10 loop
-                    if VEKTOR(v).gambar(r)(c) = '1' then write(l, string'(" #")); else write(l, string'(" .")); end if;
-                    bits(10 * r + c) := VEKTOR(v).gambar(r)(c);
+                    if bits(10 * r + c) = '1' then write(l, string'(" #")); else write(l, string'(" .")); end if;
                 end loop;
                 writeline(output, l);
             end loop;
+            SW <= (others => '0');
+            t_penuh := now;
 
             assert LEDG(0) = '1' report "LEDG0 (gambar penuh) tidak menyala" severity error;
-            cetak("   10 baris tersimpan. Sedang menghitung ResNet... (di laptop sekitar 1 menit, tunggu saja)");
-            t0 := now;
+            cetak("   10 baris tersimpan. ResNet sedang menghitung (sekitar 8 ms waktu simulasi)...");
             wait until LEDG(2) = '1' for 50 ms;          -- LEDG2 = hasil prediksi valid
+            r_harap(n_uji) := harap;
             if LEDG(2) /= '1' then
                 cetak("   GAGAL: hasil tidak muncul dalam 50 ms");
                 n_err := n_err + 1;
             else
+                t_hasil := now;
                 wait until rising_edge(CLOCK_50);
                 c1 := seg_ke_char(HEX1); c2 := seg_ke_char(HEX2); c3 := seg_ke_char(HEX3);
                 pred := ke_int(c1);
                 pct  := 10 * ke_int(c3) + ke_int(c2);
-                r_pred(v) := pred; r_pct(v) := pct;
+                r_pred(n_uji) := pred; r_pct(n_uji) := pct;
                 cetak("   Tampilan board:  HEX3 HEX2 = " & c3 & c2 & "%   HEX1 = " & c1 &
-                      "   HEX0 = " & seg_ke_char(HEX0) & "   (waktu hitung " &
-                      integer'image((now - t0) / 1 us) & " us)");
+                      "   (waktu hitung " & integer'image((t_hasil - t_penuh) / 1 us) & " us)");
                 write(l, string'("   Prediksi = ") & integer'image(pred) & ", keyakinan = " &
                          integer'image(pct) & "%");
-                if VEKTOR(v).harapan >= 0 then
+                if harap >= 0 then
                     n_label := n_label + 1;
-                    if pred = VEKTOR(v).harapan then
+                    if pred = harap then
                         write(l, string'("  -> BENAR")); n_benar := n_benar + 1;
                     else
-                        write(l, string'("  -> SALAH (harusnya ") & integer'image(VEKTOR(v).harapan) & ")");
+                        write(l, string'("  -> SALAH (harusnya ") & integer'image(harap) & ")");
                     end if;
                 end if;
                 writeline(output, l);
-                write(l, integer'image(v) & " " & integer'image(VEKTOR(v).harapan) & " " &
-                         integer'image(pred) & " " & integer'image(pct) & " " & bits);
+                write(l, integer'image(n_uji) & " " & integer'image(harap) & " " &
+                         integer'image(pred) & " " & integer'image(pct) & " " &
+                         integer'image(t_mulai / 1 ns) & " " & integer'image(t_penuh / 1 ns) & " " &
+                         integer'image(t_hasil / 1 ns) & " " & bits);
                 writeline(fo, l);
+                wait for T_TAHAN;                        -- biar hasil terlihat di waveform
             end if;
             n_uji := n_uji + 1;
         end loop;
+        file_close(fi);
+        file_close(fo);
 
         cetak("");
         cetak("+--------+-------+----------+-----------+--------+");
-        cetak("| vektor | harap | prediksi | keyakinan | status |");
+        cetak("| sampel | harap | prediksi | keyakinan | status |");
         cetak("+--------+-------+----------+-----------+--------+");
-        for v in 0 to JUMLAH_VEKTOR - 1 loop
-            next when PILIH >= 0 and v /= PILIH;
+        for v in 0 to n_uji - 1 loop
             write(l, "| " & pad(v, 6) & " | ");
-            if VEKTOR(v).harapan >= 0 then write(l, pad(VEKTOR(v).harapan, 5)); else write(l, string'("    -")); end if;
+            if r_harap(v) >= 0 then write(l, pad(r_harap(v), 5)); else write(l, string'("    -")); end if;
             write(l, " | " & pad(r_pred(v), 8) & " | " & pad(r_pct(v), 8) & "% | ");
             if r_pred(v) < 0 then
                 write(l, string'("GAGAL "));
-            elsif VEKTOR(v).harapan < 0 then
+            elsif r_harap(v) < 0 then
                 write(l, string'("  -   "));
-            elsif r_pred(v) = VEKTOR(v).harapan then
+            elsif r_pred(v) = r_harap(v) then
                 write(l, string'("BENAR "));
             else
                 write(l, string'("SALAH "));
@@ -345,10 +257,9 @@ begin
             writeline(output, l);
         end loop;
         cetak("+--------+-------+----------+-----------+--------+");
-        cetak("Diuji " & integer'image(n_uji) & " vektor, benar " & integer'image(n_benar) &
+        cetak("Diuji " & integer'image(n_uji) & " sampel, benar " & integer'image(n_benar) &
               " dari " & integer'image(n_label) & " yang punya harapan" &
               ", gagal " & integer'image(n_err));
-        cetak("Hasil juga ditulis ke hasil_vektor_uji.txt (cek dengan: python3 cek_vektor_uji.py)");
         selesai <= true;
         wait;
     end process;

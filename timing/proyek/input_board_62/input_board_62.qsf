@@ -1,0 +1,34 @@
+# Uji input gambar 10x10 lewat 10 switch (DE1). Top: input_board_top
+set_global_assignment -name TOP_LEVEL_ENTITY input_board_top
+# tanpa blok memori M4K: ROM bobot jadi logika, feature map jadi register
+set_global_assignment -name AUTO_ROM_RECOGNITION OFF
+set_global_assignment -name AUTO_RAM_RECOGNITION OFF
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/full_adder.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/rca_n.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/head_types_pkg.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/head_const_pkg.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/mul_seq.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/fc_layer.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/argmax_unit.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/cordic_hyp_pkg.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/cordic_hyp.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/exp_cordic.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/softmax_pct.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/head_top.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/backbone_const_pkg.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/weight_const.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/fmap_reg.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/resnet_backbone.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/input_loader_10x10.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/sample_match.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/bin2bcd_2d.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/seg7_dec.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/residual/input_board_top.vhd
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name DEVICE EP2C20F484C7
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_global_assignment -name LAST_QUARTUS_VERSION "13.0 SP1"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+set_global_assignment -name SDC_FILE input_board_62.sdc
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY out

@@ -1,0 +1,1549 @@
+TimeQuest Timing Analyzer report for input_board_64
+Sun Dec 20 15:14:10 2026
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow Model Fmax Summary
+  7. Slow Model Setup Summary
+  8. Slow Model Hold Summary
+  9. Slow Model Recovery Summary
+ 10. Slow Model Removal Summary
+ 11. Slow Model Minimum Pulse Width Summary
+ 12. Slow Model Setup: 'clk'
+ 13. Slow Model Hold: 'clk'
+ 14. Slow Model Minimum Pulse Width: 'clk'
+ 15. Setup Times
+ 16. Hold Times
+ 17. Clock to Output Times
+ 18. Minimum Clock to Output Times
+ 19. Propagation Delay
+ 20. Minimum Propagation Delay
+ 21. Fast Model Setup Summary
+ 22. Fast Model Hold Summary
+ 23. Fast Model Recovery Summary
+ 24. Fast Model Removal Summary
+ 25. Fast Model Minimum Pulse Width Summary
+ 26. Fast Model Setup: 'clk'
+ 27. Fast Model Hold: 'clk'
+ 28. Fast Model Minimum Pulse Width: 'clk'
+ 29. Setup Times
+ 30. Hold Times
+ 31. Clock to Output Times
+ 32. Minimum Clock to Output Times
+ 33. Propagation Delay
+ 34. Minimum Propagation Delay
+ 35. Multicorner Timing Analysis Summary
+ 36. Setup Times
+ 37. Hold Times
+ 38. Clock to Output Times
+ 39. Minimum Clock to Output Times
+ 40. Progagation Delay
+ 41. Minimum Progagation Delay
+ 42. Setup Transfers
+ 43. Hold Transfers
+ 44. Report TCCS
+ 45. Report RSKM
+ 46. Unconstrained Paths
+ 47. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; input_board_64                                                    ;
+; Device Family      ; Cyclone II                                                        ;
+; Device Name        ; EP2C20F484C7                                                      ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Unavailable                                                       ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 20     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++--------------------------------------------------------+
+; SDC File List                                          ;
++--------------------+--------+--------------------------+
+; SDC File Path      ; Status ; Read at                  ;
++--------------------+--------+--------------------------+
+; input_board_64.sdc ; OK     ; Sun Dec 20 15:14:09 2026 ;
++--------------------+--------+--------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                              ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+; Clock Name ; Type ; Period ; Frequency ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets      ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+; clk        ; Base ; 15.625 ; 64.0 MHz  ; 0.000 ; 7.812 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { CLOCK_50 } ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+
+
++------------------------------------------------+
+; Slow Model Fmax Summary                        ;
++----------+-----------------+------------+------+
+; Fmax     ; Restricted Fmax ; Clock Name ; Note ;
++----------+-----------------+------------+------+
+; 62.5 MHz ; 62.5 MHz        ; clk        ;      ;
++----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++--------------------------------+
+; Slow Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; clk   ; -0.374 ; -1.768        ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Slow Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 0.445 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++-------+-------+------------------------+
+; Clock ; Slack ; End Point TNS          ;
++-------+-------+------------------------+
+; clk   ; 6.701 ; 0.000                  ;
++-------+-------+------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'clk'                                                                                                                                                           ;
++--------+-------------------------------------------------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                                       ; To Node                                          ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-------------------------------------------------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; -0.374 ; resnet_backbone:backbone_u|pix_base[0]          ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[6]    ; clk          ; clk         ; 15.625       ; 0.004      ; 16.041     ;
+; -0.317 ; resnet_backbone:backbone_u|ch_base[1]           ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[6]    ; clk          ; clk         ; 15.625       ; 0.003      ; 15.983     ;
+; -0.308 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[19]        ; clk          ; clk         ; 15.625       ; 0.003      ; 15.974     ;
+; -0.308 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[18]        ; clk          ; clk         ; 15.625       ; 0.003      ; 15.974     ;
+; -0.308 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[17]        ; clk          ; clk         ; 15.625       ; 0.003      ; 15.974     ;
+; -0.308 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[16]        ; clk          ; clk         ; 15.625       ; 0.003      ; 15.974     ;
+; -0.302 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[19]        ; clk          ; clk         ; 15.625       ; 0.009      ; 15.974     ;
+; -0.302 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[18]        ; clk          ; clk         ; 15.625       ; 0.009      ; 15.974     ;
+; -0.302 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[17]        ; clk          ; clk         ; 15.625       ; 0.009      ; 15.974     ;
+; -0.302 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[16]        ; clk          ; clk         ; 15.625       ; 0.009      ; 15.974     ;
+; -0.199 ; resnet_backbone:backbone_u|ch_base[0]           ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[6]    ; clk          ; clk         ; 15.625       ; 0.003      ; 15.865     ;
+; -0.162 ; resnet_backbone:backbone_u|pix_base[0]          ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[4]    ; clk          ; clk         ; 15.625       ; -0.001     ; 15.824     ;
+; -0.107 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|maxv[19]        ; clk          ; clk         ; 15.625       ; 0.009      ; 15.779     ;
+; -0.107 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|maxv[18]        ; clk          ; clk         ; 15.625       ; 0.009      ; 15.779     ;
+; -0.107 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|maxv[17]        ; clk          ; clk         ; 15.625       ; 0.009      ; 15.779     ;
+; -0.107 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|maxv[16]        ; clk          ; clk         ; 15.625       ; 0.009      ; 15.779     ;
+; -0.105 ; resnet_backbone:backbone_u|ch_base[1]           ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[4]    ; clk          ; clk         ; 15.625       ; -0.002     ; 15.766     ;
+; -0.021 ; head_top:head_u|fc_layer:fc_u|logit_r[2][1]     ; head_top:head_u|argmax_unit:am_u|maxv[19]        ; clk          ; clk         ; 15.625       ; 0.016      ; 15.700     ;
+; -0.021 ; head_top:head_u|fc_layer:fc_u|logit_r[2][1]     ; head_top:head_u|argmax_unit:am_u|maxv[18]        ; clk          ; clk         ; 15.625       ; 0.016      ; 15.700     ;
+; -0.021 ; head_top:head_u|fc_layer:fc_u|logit_r[2][1]     ; head_top:head_u|argmax_unit:am_u|maxv[17]        ; clk          ; clk         ; 15.625       ; 0.016      ; 15.700     ;
+; -0.021 ; head_top:head_u|fc_layer:fc_u|logit_r[2][1]     ; head_top:head_u|argmax_unit:am_u|maxv[16]        ; clk          ; clk         ; 15.625       ; 0.016      ; 15.700     ;
+; -0.003 ; head_top:head_u|argmax_unit:am_u|j_cnt[3]       ; head_top:head_u|argmax_unit:am_u|maxv[19]        ; clk          ; clk         ; 15.625       ; 0.009      ; 15.675     ;
+; -0.003 ; head_top:head_u|argmax_unit:am_u|j_cnt[3]       ; head_top:head_u|argmax_unit:am_u|maxv[18]        ; clk          ; clk         ; 15.625       ; 0.009      ; 15.675     ;
+; -0.003 ; head_top:head_u|argmax_unit:am_u|j_cnt[3]       ; head_top:head_u|argmax_unit:am_u|maxv[17]        ; clk          ; clk         ; 15.625       ; 0.009      ; 15.675     ;
+; -0.003 ; head_top:head_u|argmax_unit:am_u|j_cnt[3]       ; head_top:head_u|argmax_unit:am_u|maxv[16]        ; clk          ; clk         ; 15.625       ; 0.009      ; 15.675     ;
+; 0.013  ; resnet_backbone:backbone_u|ch_base[0]           ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[4]    ; clk          ; clk         ; 15.625       ; -0.002     ; 15.648     ;
+; 0.016  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[7]         ; clk          ; clk         ; 15.625       ; -0.020     ; 15.627     ;
+; 0.016  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[15]        ; clk          ; clk         ; 15.625       ; -0.020     ; 15.627     ;
+; 0.016  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[21]        ; clk          ; clk         ; 15.625       ; -0.020     ; 15.627     ;
+; 0.016  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|idx[0]          ; clk          ; clk         ; 15.625       ; -0.020     ; 15.627     ;
+; 0.016  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|idx[1]          ; clk          ; clk         ; 15.625       ; -0.020     ; 15.627     ;
+; 0.016  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|idx[2]          ; clk          ; clk         ; 15.625       ; -0.020     ; 15.627     ;
+; 0.016  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|idx[3]          ; clk          ; clk         ; 15.625       ; -0.020     ; 15.627     ;
+; 0.017  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[0]         ; clk          ; clk         ; 15.625       ; -0.020     ; 15.626     ;
+; 0.017  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[1]         ; clk          ; clk         ; 15.625       ; -0.020     ; 15.626     ;
+; 0.017  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[2]         ; clk          ; clk         ; 15.625       ; -0.020     ; 15.626     ;
+; 0.017  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[3]         ; clk          ; clk         ; 15.625       ; -0.020     ; 15.626     ;
+; 0.017  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[4]         ; clk          ; clk         ; 15.625       ; -0.020     ; 15.626     ;
+; 0.022  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[7]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.627     ;
+; 0.022  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[15]        ; clk          ; clk         ; 15.625       ; -0.014     ; 15.627     ;
+; 0.022  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[21]        ; clk          ; clk         ; 15.625       ; -0.014     ; 15.627     ;
+; 0.022  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|idx[0]          ; clk          ; clk         ; 15.625       ; -0.014     ; 15.627     ;
+; 0.022  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|idx[1]          ; clk          ; clk         ; 15.625       ; -0.014     ; 15.627     ;
+; 0.022  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|idx[2]          ; clk          ; clk         ; 15.625       ; -0.014     ; 15.627     ;
+; 0.022  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|idx[3]          ; clk          ; clk         ; 15.625       ; -0.014     ; 15.627     ;
+; 0.023  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[0]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.626     ;
+; 0.023  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[1]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.626     ;
+; 0.023  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[2]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.626     ;
+; 0.023  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[3]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.626     ;
+; 0.023  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[4]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.626     ;
+; 0.037  ; resnet_backbone:backbone_u|mul_seq:mul_u|cnt[0] ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[25] ; clk          ; clk         ; 15.625       ; -0.010     ; 15.616     ;
+; 0.042  ; head_top:head_u|fc_layer:fc_u|logit_r[5][1]     ; head_top:head_u|argmax_unit:am_u|maxv[19]        ; clk          ; clk         ; 15.625       ; 0.002      ; 15.623     ;
+; 0.042  ; head_top:head_u|fc_layer:fc_u|logit_r[5][1]     ; head_top:head_u|argmax_unit:am_u|maxv[18]        ; clk          ; clk         ; 15.625       ; 0.002      ; 15.623     ;
+; 0.042  ; head_top:head_u|fc_layer:fc_u|logit_r[5][1]     ; head_top:head_u|argmax_unit:am_u|maxv[17]        ; clk          ; clk         ; 15.625       ; 0.002      ; 15.623     ;
+; 0.042  ; head_top:head_u|fc_layer:fc_u|logit_r[5][1]     ; head_top:head_u|argmax_unit:am_u|maxv[16]        ; clk          ; clk         ; 15.625       ; 0.002      ; 15.623     ;
+; 0.060  ; resnet_backbone:backbone_u|pix_base[1]          ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[6]    ; clk          ; clk         ; 15.625       ; 0.004      ; 15.607     ;
+; 0.068  ; resnet_backbone:backbone_u|pix_base[0]          ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[5]    ; clk          ; clk         ; 15.625       ; 0.013      ; 15.608     ;
+; 0.120  ; resnet_backbone:backbone_u|mul_seq:mul_u|cnt[3] ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[25] ; clk          ; clk         ; 15.625       ; -0.010     ; 15.533     ;
+; 0.125  ; resnet_backbone:backbone_u|ch_base[1]           ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[5]    ; clk          ; clk         ; 15.625       ; 0.012      ; 15.550     ;
+; 0.130  ; resnet_backbone:backbone_u|pix_base[0]          ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[3]    ; clk          ; clk         ; 15.625       ; 0.004      ; 15.537     ;
+; 0.184  ; resnet_backbone:backbone_u|pix_base[0]          ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[0]    ; clk          ; clk         ; 15.625       ; 0.011      ; 15.490     ;
+; 0.187  ; resnet_backbone:backbone_u|ch_base[1]           ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[3]    ; clk          ; clk         ; 15.625       ; 0.003      ; 15.479     ;
+; 0.191  ; head_top:head_u|fc_layer:fc_u|logit_r[2][0]     ; head_top:head_u|argmax_unit:am_u|maxv[19]        ; clk          ; clk         ; 15.625       ; 0.016      ; 15.488     ;
+; 0.191  ; head_top:head_u|fc_layer:fc_u|logit_r[2][0]     ; head_top:head_u|argmax_unit:am_u|maxv[18]        ; clk          ; clk         ; 15.625       ; 0.016      ; 15.488     ;
+; 0.191  ; head_top:head_u|fc_layer:fc_u|logit_r[2][0]     ; head_top:head_u|argmax_unit:am_u|maxv[17]        ; clk          ; clk         ; 15.625       ; 0.016      ; 15.488     ;
+; 0.191  ; head_top:head_u|fc_layer:fc_u|logit_r[2][0]     ; head_top:head_u|argmax_unit:am_u|maxv[16]        ; clk          ; clk         ; 15.625       ; 0.016      ; 15.488     ;
+; 0.198  ; head_top:head_u|fc_layer:fc_u|logit_r[6][1]     ; head_top:head_u|argmax_unit:am_u|maxv[19]        ; clk          ; clk         ; 15.625       ; 0.002      ; 15.467     ;
+; 0.198  ; head_top:head_u|fc_layer:fc_u|logit_r[6][1]     ; head_top:head_u|argmax_unit:am_u|maxv[18]        ; clk          ; clk         ; 15.625       ; 0.002      ; 15.467     ;
+; 0.198  ; head_top:head_u|fc_layer:fc_u|logit_r[6][1]     ; head_top:head_u|argmax_unit:am_u|maxv[17]        ; clk          ; clk         ; 15.625       ; 0.002      ; 15.467     ;
+; 0.198  ; head_top:head_u|fc_layer:fc_u|logit_r[6][1]     ; head_top:head_u|argmax_unit:am_u|maxv[16]        ; clk          ; clk         ; 15.625       ; 0.002      ; 15.467     ;
+; 0.217  ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|maxv[7]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.432     ;
+; 0.217  ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|maxv[15]        ; clk          ; clk         ; 15.625       ; -0.014     ; 15.432     ;
+; 0.217  ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|maxv[21]        ; clk          ; clk         ; 15.625       ; -0.014     ; 15.432     ;
+; 0.217  ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|idx[0]          ; clk          ; clk         ; 15.625       ; -0.014     ; 15.432     ;
+; 0.217  ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|idx[1]          ; clk          ; clk         ; 15.625       ; -0.014     ; 15.432     ;
+; 0.217  ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|idx[2]          ; clk          ; clk         ; 15.625       ; -0.014     ; 15.432     ;
+; 0.217  ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|idx[3]          ; clk          ; clk         ; 15.625       ; -0.014     ; 15.432     ;
+; 0.218  ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|maxv[0]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.431     ;
+; 0.218  ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|maxv[1]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.431     ;
+; 0.218  ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|maxv[2]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.431     ;
+; 0.218  ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|maxv[3]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.431     ;
+; 0.218  ; head_top:head_u|argmax_unit:am_u|j_cnt[0]       ; head_top:head_u|argmax_unit:am_u|maxv[4]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.431     ;
+; 0.227  ; resnet_backbone:backbone_u|mul_seq:mul_u|cnt[1] ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[25] ; clk          ; clk         ; 15.625       ; -0.001     ; 15.435     ;
+; 0.241  ; resnet_backbone:backbone_u|ch_base[1]           ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[0]    ; clk          ; clk         ; 15.625       ; 0.010      ; 15.432     ;
+; 0.243  ; resnet_backbone:backbone_u|ch_base[0]           ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[5]    ; clk          ; clk         ; 15.625       ; 0.012      ; 15.432     ;
+; 0.249  ; resnet_backbone:backbone_u|pix_base[0]          ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[1]    ; clk          ; clk         ; 15.625       ; -0.009     ; 15.405     ;
+; 0.251  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[5]         ; clk          ; clk         ; 15.625       ; -0.020     ; 15.392     ;
+; 0.251  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[6]         ; clk          ; clk         ; 15.625       ; -0.020     ; 15.392     ;
+; 0.251  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[8]         ; clk          ; clk         ; 15.625       ; -0.020     ; 15.392     ;
+; 0.251  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[9]         ; clk          ; clk         ; 15.625       ; -0.020     ; 15.392     ;
+; 0.251  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[10]        ; clk          ; clk         ; 15.625       ; -0.020     ; 15.392     ;
+; 0.251  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[11]        ; clk          ; clk         ; 15.625       ; -0.020     ; 15.392     ;
+; 0.251  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[12]        ; clk          ; clk         ; 15.625       ; -0.020     ; 15.392     ;
+; 0.251  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[13]        ; clk          ; clk         ; 15.625       ; -0.020     ; 15.392     ;
+; 0.251  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[14]        ; clk          ; clk         ; 15.625       ; -0.020     ; 15.392     ;
+; 0.251  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[20]        ; clk          ; clk         ; 15.625       ; -0.020     ; 15.392     ;
+; 0.251  ; head_top:head_u|argmax_unit:am_u|j_cnt[1]       ; head_top:head_u|argmax_unit:am_u|maxv[22]        ; clk          ; clk         ; 15.625       ; -0.020     ; 15.392     ;
+; 0.257  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[5]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.392     ;
+; 0.257  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[6]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.392     ;
+; 0.257  ; head_top:head_u|argmax_unit:am_u|j_cnt[2]       ; head_top:head_u|argmax_unit:am_u|maxv[8]         ; clk          ; clk         ; 15.625       ; -0.014     ; 15.392     ;
++--------+-------------------------------------------------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'clk'                                                                                                                                                            ;
++-------+--------------------------------------------------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                        ; To Node                                          ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+--------------------------------------------------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.445 ; resnet_backbone:backbone_u|pass_r[0]             ; resnet_backbone:backbone_u|pass_r[0]             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|pass_r[3]             ; resnet_backbone:backbone_u|pass_r[3]             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ox[0]                 ; resnet_backbone:backbone_u|ox[0]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ox[2]                 ; resnet_backbone:backbone_u|ox[2]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ox[3]                 ; resnet_backbone:backbone_u|ox[3]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ox[1]                 ; resnet_backbone:backbone_u|ox[1]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|oy[2]                 ; resnet_backbone:backbone_u|oy[2]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|oy[3]                 ; resnet_backbone:backbone_u|oy[3]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|oy[0]                 ; resnet_backbone:backbone_u|oy[0]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|oy[1]                 ; resnet_backbone:backbone_u|oy[1]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|row_base[0]           ; resnet_backbone:backbone_u|row_base[0]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|c[0]                  ; resnet_backbone:backbone_u|c[0]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|c[1]                  ; resnet_backbone:backbone_u|c[1]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|c[2]                  ; resnet_backbone:backbone_u|c[2]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|c[3]                  ; resnet_backbone:backbone_u|c[3]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|iy0[0]                ; resnet_backbone:backbone_u|iy0[0]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ky[0]                 ; resnet_backbone:backbone_u|ky[0]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|iy[0]                 ; resnet_backbone:backbone_u|iy[0]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|iy[1]                 ; resnet_backbone:backbone_u|iy[1]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|iy0[2]                ; resnet_backbone:backbone_u|iy0[2]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|kx[1]                 ; resnet_backbone:backbone_u|kx[1]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|kx[0]                 ; resnet_backbone:backbone_u|kx[0]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ix0[0]                ; resnet_backbone:backbone_u|ix0[0]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ix[0]                 ; resnet_backbone:backbone_u|ix[0]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ix[1]                 ; resnet_backbone:backbone_u|ix[1]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ix0[2]                ; resnet_backbone:backbone_u|ix0[2]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|iy[4]                 ; resnet_backbone:backbone_u|iy[4]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|st.S_MULW             ; resnet_backbone:backbone_u|st.S_MULW             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ix[4]                 ; resnet_backbone:backbone_u|ix[4]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ky[1]                 ; resnet_backbone:backbone_u|ky[1]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ch_base[0]            ; resnet_backbone:backbone_u|ch_base[0]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ch_base[1]            ; resnet_backbone:backbone_u|ch_base[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ch_base[2]            ; resnet_backbone:backbone_u|ch_base[2]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|koff[4]               ; resnet_backbone:backbone_u|koff[4]               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|out_ptr[0]            ; resnet_backbone:backbone_u|out_ptr[0]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|out_ptr[1]            ; resnet_backbone:backbone_u|out_ptr[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|out_ptr[2]            ; resnet_backbone:backbone_u|out_ptr[2]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|out_ptr[3]            ; resnet_backbone:backbone_u|out_ptr[3]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|out_ptr[4]            ; resnet_backbone:backbone_u|out_ptr[4]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|out_ptr[5]            ; resnet_backbone:backbone_u|out_ptr[5]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|out_ptr[6]            ; resnet_backbone:backbone_u|out_ptr[6]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|out_ptr[7]            ; resnet_backbone:backbone_u|out_ptr[7]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|out_ptr[8]            ; resnet_backbone:backbone_u|out_ptr[8]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|out_ptr[9]            ; resnet_backbone:backbone_u|out_ptr[9]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|out_ptr[10]           ; resnet_backbone:backbone_u|out_ptr[10]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ch_base[5]            ; resnet_backbone:backbone_u|ch_base[5]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|koff[5]               ; resnet_backbone:backbone_u|koff[5]               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|b_ptr[0]              ; resnet_backbone:backbone_u|b_ptr[0]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|b_ptr[1]              ; resnet_backbone:backbone_u|b_ptr[1]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|b_ptr[4]              ; resnet_backbone:backbone_u|b_ptr[4]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|b_ptr[5]              ; resnet_backbone:backbone_u|b_ptr[5]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|b_ptr[6]              ; resnet_backbone:backbone_u|b_ptr[6]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|w_ptr[1]              ; resnet_backbone:backbone_u|w_ptr[1]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|w_ptr[2]              ; resnet_backbone:backbone_u|w_ptr[2]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|w_ptr[3]              ; resnet_backbone:backbone_u|w_ptr[3]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|w_ptr[4]              ; resnet_backbone:backbone_u|w_ptr[4]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|w_ptr[5]              ; resnet_backbone:backbone_u|w_ptr[5]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|w_ptr[6]              ; resnet_backbone:backbone_u|w_ptr[6]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|b_ptr[7]              ; resnet_backbone:backbone_u|b_ptr[7]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|b_ptr[8]              ; resnet_backbone:backbone_u|b_ptr[8]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|w_ptr[7]              ; resnet_backbone:backbone_u|w_ptr[7]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|w_ptr[8]              ; resnet_backbone:backbone_u|w_ptr[8]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|w_ptr[9]              ; resnet_backbone:backbone_u|w_ptr[9]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|b_ptr[10]             ; resnet_backbone:backbone_u|b_ptr[10]             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|w_ptr[10]             ; resnet_backbone:backbone_u|w_ptr[10]             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|b_ptr[11]             ; resnet_backbone:backbone_u|b_ptr[11]             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|w_ptr[11]             ; resnet_backbone:backbone_u|w_ptr[11]             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|w_ptr[12]             ; resnet_backbone:backbone_u|w_ptr[12]             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|koff[6]               ; resnet_backbone:backbone_u|koff[6]               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|row_base[6]           ; resnet_backbone:backbone_u|row_base[6]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|ch_base[7]            ; resnet_backbone:backbone_u|ch_base[7]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|koff[7]               ; resnet_backbone:backbone_u|koff[7]               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[0]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[0]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[1]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[1]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|acc[0]                ; resnet_backbone:backbone_u|acc[0]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|acc[1]                ; resnet_backbone:backbone_u|acc[1]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[2]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[2]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|acc[2]                ; resnet_backbone:backbone_u|acc[2]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[3]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[3]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|acc[3]                ; resnet_backbone:backbone_u|acc[3]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[4]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|acc[4]                ; resnet_backbone:backbone_u|acc[4]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[5]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[5]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|acc[5]                ; resnet_backbone:backbone_u|acc[5]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[6]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[6]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|acc[6]                ; resnet_backbone:backbone_u|acc[6]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[7]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[8]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[8]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|acc[7]                ; resnet_backbone:backbone_u|acc[7]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|acc[8]                ; resnet_backbone:backbone_u|acc[8]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[9]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[9]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|acc[9]                ; resnet_backbone:backbone_u|acc[9]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[10] ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[10] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[11] ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[11] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|acc[11]               ; resnet_backbone:backbone_u|acc[11]               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[12] ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[12] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[13] ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[13] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[14] ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[14] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|acc[12]               ; resnet_backbone:backbone_u|acc[12]               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; resnet_backbone:backbone_u|acc[14]               ; resnet_backbone:backbone_u|acc[14]               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
++-------+--------------------------------------------------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'clk'                                                                                        ;
++-------+--------------+----------------+------------------+-------+------------+----------------------------------------------+
+; Slack ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                                       ;
++-------+--------------+----------------+------------------+-------+------------+----------------------------------------------+
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; full_d                                       ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|busy        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|done        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|idx[0]      ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|idx[1]      ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|idx[2]      ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|idx[3]      ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|j_cnt[0]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|j_cnt[1]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|j_cnt[2]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|j_cnt[3]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[0]     ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[10]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[11]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[12]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[13]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[14]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[15]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[16]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[17]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[18]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[19]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[1]     ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[20]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[21]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[22]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[23]    ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[2]     ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[3]     ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[4]     ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[5]     ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[6]     ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[7]     ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[8]     ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[9]     ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|busy_r                       ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[0]         ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[10]        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[11]        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[12]        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[13]        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[14]        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[15]        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[16]        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[17]        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[18]        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[19]        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[1]         ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[20]        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[21]        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[22]        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[23]        ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[2]         ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[3]         ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[4]         ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[5]         ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[6]         ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[7]         ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[8]         ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[9]         ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|done           ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|i_cnt[0]       ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|i_cnt[1]       ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|i_cnt[2]       ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|i_cnt[3]       ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|j_cnt[0]       ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|j_cnt[1]       ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|j_cnt[2]       ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|j_cnt[3]       ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][0]  ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][10] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][11] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][12] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][13] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][14] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][15] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][16] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][17] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][18] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][19] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][1]  ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][20] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][21] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][22] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][23] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][2]  ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][3]  ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][4]  ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][5]  ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][6]  ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][7]  ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][8]  ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][9]  ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[1][0]  ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[1][10] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[1][11] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[1][12] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[1][13] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[1][14] ;
+; 6.701 ; 7.812        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[1][15] ;
++-------+--------------+----------------+------------------+-------+------------+----------------------------------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; KEY[*]    ; clk        ; 5.024 ; 5.024 ; Rise       ; clk             ;
+;  KEY[0]   ; clk        ; 2.015 ; 2.015 ; Rise       ; clk             ;
+;  KEY[1]   ; clk        ; 5.024 ; 5.024 ; Rise       ; clk             ;
+;  KEY[2]   ; clk        ; 4.665 ; 4.665 ; Rise       ; clk             ;
+; SW[*]     ; clk        ; 4.238 ; 4.238 ; Rise       ; clk             ;
+;  SW[0]    ; clk        ; 4.212 ; 4.212 ; Rise       ; clk             ;
+;  SW[1]    ; clk        ; 4.238 ; 4.238 ; Rise       ; clk             ;
+;  SW[2]    ; clk        ; 3.853 ; 3.853 ; Rise       ; clk             ;
+;  SW[3]    ; clk        ; 4.005 ; 4.005 ; Rise       ; clk             ;
+;  SW[4]    ; clk        ; 4.174 ; 4.174 ; Rise       ; clk             ;
+;  SW[5]    ; clk        ; 3.493 ; 3.493 ; Rise       ; clk             ;
+;  SW[6]    ; clk        ; 3.947 ; 3.947 ; Rise       ; clk             ;
+;  SW[7]    ; clk        ; 3.879 ; 3.879 ; Rise       ; clk             ;
+;  SW[8]    ; clk        ; 3.906 ; 3.906 ; Rise       ; clk             ;
+;  SW[9]    ; clk        ; 4.004 ; 4.004 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY[*]    ; clk        ; -0.816 ; -0.816 ; Rise       ; clk             ;
+;  KEY[0]   ; clk        ; -0.816 ; -0.816 ; Rise       ; clk             ;
+;  KEY[1]   ; clk        ; -4.776 ; -4.776 ; Rise       ; clk             ;
+;  KEY[2]   ; clk        ; -4.417 ; -4.417 ; Rise       ; clk             ;
+; SW[*]     ; clk        ; -3.245 ; -3.245 ; Rise       ; clk             ;
+;  SW[0]    ; clk        ; -3.964 ; -3.964 ; Rise       ; clk             ;
+;  SW[1]    ; clk        ; -3.990 ; -3.990 ; Rise       ; clk             ;
+;  SW[2]    ; clk        ; -3.605 ; -3.605 ; Rise       ; clk             ;
+;  SW[3]    ; clk        ; -3.757 ; -3.757 ; Rise       ; clk             ;
+;  SW[4]    ; clk        ; -3.926 ; -3.926 ; Rise       ; clk             ;
+;  SW[5]    ; clk        ; -3.245 ; -3.245 ; Rise       ; clk             ;
+;  SW[6]    ; clk        ; -3.699 ; -3.699 ; Rise       ; clk             ;
+;  SW[7]    ; clk        ; -3.631 ; -3.631 ; Rise       ; clk             ;
+;  SW[8]    ; clk        ; -3.658 ; -3.658 ; Rise       ; clk             ;
+;  SW[9]    ; clk        ; -3.756 ; -3.756 ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; HEX0[*]   ; clk        ; 13.424 ; 13.424 ; Rise       ; clk             ;
+;  HEX0[0]  ; clk        ; 13.424 ; 13.424 ; Rise       ; clk             ;
+;  HEX0[1]  ; clk        ; 13.036 ; 13.036 ; Rise       ; clk             ;
+;  HEX0[2]  ; clk        ; 13.034 ; 13.034 ; Rise       ; clk             ;
+;  HEX0[3]  ; clk        ; 13.023 ; 13.023 ; Rise       ; clk             ;
+;  HEX0[4]  ; clk        ; 13.357 ; 13.357 ; Rise       ; clk             ;
+;  HEX0[5]  ; clk        ; 12.995 ; 12.995 ; Rise       ; clk             ;
+;  HEX0[6]  ; clk        ; 13.026 ; 13.026 ; Rise       ; clk             ;
+; HEX1[*]   ; clk        ; 13.376 ; 13.376 ; Rise       ; clk             ;
+;  HEX1[0]  ; clk        ; 12.593 ; 12.593 ; Rise       ; clk             ;
+;  HEX1[1]  ; clk        ; 12.752 ; 12.752 ; Rise       ; clk             ;
+;  HEX1[2]  ; clk        ; 13.039 ; 13.039 ; Rise       ; clk             ;
+;  HEX1[3]  ; clk        ; 12.802 ; 12.802 ; Rise       ; clk             ;
+;  HEX1[4]  ; clk        ; 13.376 ; 13.376 ; Rise       ; clk             ;
+;  HEX1[5]  ; clk        ; 12.926 ; 12.926 ; Rise       ; clk             ;
+;  HEX1[6]  ; clk        ; 13.332 ; 13.332 ; Rise       ; clk             ;
+; HEX2[*]   ; clk        ; 14.456 ; 14.456 ; Rise       ; clk             ;
+;  HEX2[0]  ; clk        ; 14.456 ; 14.456 ; Rise       ; clk             ;
+;  HEX2[1]  ; clk        ; 13.738 ; 13.738 ; Rise       ; clk             ;
+;  HEX2[2]  ; clk        ; 14.082 ; 14.082 ; Rise       ; clk             ;
+;  HEX2[3]  ; clk        ; 14.394 ; 14.394 ; Rise       ; clk             ;
+;  HEX2[4]  ; clk        ; 14.405 ; 14.405 ; Rise       ; clk             ;
+;  HEX2[5]  ; clk        ; 14.070 ; 14.070 ; Rise       ; clk             ;
+;  HEX2[6]  ; clk        ; 14.071 ; 14.071 ; Rise       ; clk             ;
+; HEX3[*]   ; clk        ; 15.952 ; 15.952 ; Rise       ; clk             ;
+;  HEX3[0]  ; clk        ; 15.064 ; 15.064 ; Rise       ; clk             ;
+;  HEX3[1]  ; clk        ; 13.364 ; 13.364 ; Rise       ; clk             ;
+;  HEX3[2]  ; clk        ; 13.366 ; 13.366 ; Rise       ; clk             ;
+;  HEX3[3]  ; clk        ; 13.367 ; 13.367 ; Rise       ; clk             ;
+;  HEX3[4]  ; clk        ; 13.616 ; 13.616 ; Rise       ; clk             ;
+;  HEX3[5]  ; clk        ; 13.371 ; 13.371 ; Rise       ; clk             ;
+;  HEX3[6]  ; clk        ; 15.952 ; 15.952 ; Rise       ; clk             ;
+; LEDG[*]   ; clk        ; 17.044 ; 17.044 ; Rise       ; clk             ;
+;  LEDG[0]  ; clk        ; 12.049 ; 12.049 ; Rise       ; clk             ;
+;  LEDG[1]  ; clk        ; 17.044 ; 17.044 ; Rise       ; clk             ;
+;  LEDG[2]  ; clk        ; 8.917  ; 8.917  ; Rise       ; clk             ;
+;  LEDG[3]  ; clk        ; 8.781  ; 8.781  ; Rise       ; clk             ;
+; LEDR[*]   ; clk        ; 14.710 ; 14.710 ; Rise       ; clk             ;
+;  LEDR[0]  ; clk        ; 12.811 ; 12.811 ; Rise       ; clk             ;
+;  LEDR[1]  ; clk        ; 13.169 ; 13.169 ; Rise       ; clk             ;
+;  LEDR[2]  ; clk        ; 13.317 ; 13.317 ; Rise       ; clk             ;
+;  LEDR[3]  ; clk        ; 14.467 ; 14.467 ; Rise       ; clk             ;
+;  LEDR[4]  ; clk        ; 12.459 ; 12.459 ; Rise       ; clk             ;
+;  LEDR[5]  ; clk        ; 13.001 ; 13.001 ; Rise       ; clk             ;
+;  LEDR[6]  ; clk        ; 12.105 ; 12.105 ; Rise       ; clk             ;
+;  LEDR[7]  ; clk        ; 12.958 ; 12.958 ; Rise       ; clk             ;
+;  LEDR[8]  ; clk        ; 12.935 ; 12.935 ; Rise       ; clk             ;
+;  LEDR[9]  ; clk        ; 14.710 ; 14.710 ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                           ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; HEX0[*]   ; clk        ; 10.764 ; 10.764 ; Rise       ; clk             ;
+;  HEX0[0]  ; clk        ; 11.193 ; 11.193 ; Rise       ; clk             ;
+;  HEX0[1]  ; clk        ; 10.801 ; 10.801 ; Rise       ; clk             ;
+;  HEX0[2]  ; clk        ; 10.811 ; 10.811 ; Rise       ; clk             ;
+;  HEX0[3]  ; clk        ; 10.799 ; 10.799 ; Rise       ; clk             ;
+;  HEX0[4]  ; clk        ; 11.131 ; 11.131 ; Rise       ; clk             ;
+;  HEX0[5]  ; clk        ; 10.764 ; 10.764 ; Rise       ; clk             ;
+;  HEX0[6]  ; clk        ; 10.803 ; 10.803 ; Rise       ; clk             ;
+; HEX1[*]   ; clk        ; 8.087  ; 8.087  ; Rise       ; clk             ;
+;  HEX1[0]  ; clk        ; 9.462  ; 9.462  ; Rise       ; clk             ;
+;  HEX1[1]  ; clk        ; 8.891  ; 8.891  ; Rise       ; clk             ;
+;  HEX1[2]  ; clk        ; 9.034  ; 9.034  ; Rise       ; clk             ;
+;  HEX1[3]  ; clk        ; 9.006  ; 9.006  ; Rise       ; clk             ;
+;  HEX1[4]  ; clk        ; 8.087  ; 8.087  ; Rise       ; clk             ;
+;  HEX1[5]  ; clk        ; 8.805  ; 8.805  ; Rise       ; clk             ;
+;  HEX1[6]  ; clk        ; 8.273  ; 8.273  ; Rise       ; clk             ;
+; HEX2[*]   ; clk        ; 8.716  ; 8.716  ; Rise       ; clk             ;
+;  HEX2[0]  ; clk        ; 9.431  ; 9.431  ; Rise       ; clk             ;
+;  HEX2[1]  ; clk        ; 8.716  ; 8.716  ; Rise       ; clk             ;
+;  HEX2[2]  ; clk        ; 9.056  ; 9.056  ; Rise       ; clk             ;
+;  HEX2[3]  ; clk        ; 9.368  ; 9.368  ; Rise       ; clk             ;
+;  HEX2[4]  ; clk        ; 9.382  ; 9.382  ; Rise       ; clk             ;
+;  HEX2[5]  ; clk        ; 9.048  ; 9.048  ; Rise       ; clk             ;
+;  HEX2[6]  ; clk        ; 9.046  ; 9.046  ; Rise       ; clk             ;
+; HEX3[*]   ; clk        ; 9.359  ; 9.359  ; Rise       ; clk             ;
+;  HEX3[0]  ; clk        ; 11.081 ; 11.081 ; Rise       ; clk             ;
+;  HEX3[1]  ; clk        ; 9.359  ; 9.359  ; Rise       ; clk             ;
+;  HEX3[2]  ; clk        ; 9.369  ; 9.369  ; Rise       ; clk             ;
+;  HEX3[3]  ; clk        ; 9.378  ; 9.378  ; Rise       ; clk             ;
+;  HEX3[4]  ; clk        ; 9.616  ; 9.616  ; Rise       ; clk             ;
+;  HEX3[5]  ; clk        ; 9.370  ; 9.370  ; Rise       ; clk             ;
+;  HEX3[6]  ; clk        ; 11.967 ; 11.967 ; Rise       ; clk             ;
+; LEDG[*]   ; clk        ; 8.374  ; 8.374  ; Rise       ; clk             ;
+;  LEDG[0]  ; clk        ; 11.731 ; 11.731 ; Rise       ; clk             ;
+;  LEDG[1]  ; clk        ; 8.374  ; 8.374  ; Rise       ; clk             ;
+;  LEDG[2]  ; clk        ; 8.917  ; 8.917  ; Rise       ; clk             ;
+;  LEDG[3]  ; clk        ; 8.436  ; 8.436  ; Rise       ; clk             ;
+; LEDR[*]   ; clk        ; 7.925  ; 7.925  ; Rise       ; clk             ;
+;  LEDR[0]  ; clk        ; 8.932  ; 8.932  ; Rise       ; clk             ;
+;  LEDR[1]  ; clk        ; 8.700  ; 8.700  ; Rise       ; clk             ;
+;  LEDR[2]  ; clk        ; 9.006  ; 9.006  ; Rise       ; clk             ;
+;  LEDR[3]  ; clk        ; 9.288  ; 9.288  ; Rise       ; clk             ;
+;  LEDR[4]  ; clk        ; 8.866  ; 8.866  ; Rise       ; clk             ;
+;  LEDR[5]  ; clk        ; 8.818  ; 8.818  ; Rise       ; clk             ;
+;  LEDR[6]  ; clk        ; 7.925  ; 7.925  ; Rise       ; clk             ;
+;  LEDR[7]  ; clk        ; 8.734  ; 8.734  ; Rise       ; clk             ;
+;  LEDR[8]  ; clk        ; 9.268  ; 9.268  ; Rise       ; clk             ;
+;  LEDR[9]  ; clk        ; 8.637  ; 8.637  ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++------------------------------------------------------+
+; Propagation Delay                                    ;
++------------+-------------+--------+----+----+--------+
+; Input Port ; Output Port ; RR     ; RF ; FR ; FF     ;
++------------+-------------+--------+----+----+--------+
+; SW[0]      ; LEDR[0]     ; 11.057 ;    ;    ; 11.057 ;
+; SW[1]      ; LEDR[1]     ; 10.834 ;    ;    ; 10.834 ;
+; SW[2]      ; LEDR[2]     ; 11.048 ;    ;    ; 11.048 ;
+; SW[3]      ; LEDR[3]     ; 11.352 ;    ;    ; 11.352 ;
+; SW[4]      ; LEDR[4]     ; 11.000 ;    ;    ; 11.000 ;
+; SW[5]      ; LEDR[5]     ; 10.833 ;    ;    ; 10.833 ;
+; SW[6]      ; LEDR[6]     ; 10.523 ;    ;    ; 10.523 ;
+; SW[7]      ; LEDR[7]     ; 10.419 ;    ;    ; 10.419 ;
+; SW[8]      ; LEDR[8]     ; 11.317 ;    ;    ; 11.317 ;
+; SW[9]      ; LEDR[9]     ; 11.383 ;    ;    ; 11.383 ;
++------------+-------------+--------+----+----+--------+
+
+
++------------------------------------------------------+
+; Minimum Propagation Delay                            ;
++------------+-------------+--------+----+----+--------+
+; Input Port ; Output Port ; RR     ; RF ; FR ; FF     ;
++------------+-------------+--------+----+----+--------+
+; SW[0]      ; LEDR[0]     ; 11.057 ;    ;    ; 11.057 ;
+; SW[1]      ; LEDR[1]     ; 10.834 ;    ;    ; 10.834 ;
+; SW[2]      ; LEDR[2]     ; 11.048 ;    ;    ; 11.048 ;
+; SW[3]      ; LEDR[3]     ; 11.352 ;    ;    ; 11.352 ;
+; SW[4]      ; LEDR[4]     ; 11.000 ;    ;    ; 11.000 ;
+; SW[5]      ; LEDR[5]     ; 10.833 ;    ;    ; 10.833 ;
+; SW[6]      ; LEDR[6]     ; 10.523 ;    ;    ; 10.523 ;
+; SW[7]      ; LEDR[7]     ; 10.419 ;    ;    ; 10.419 ;
+; SW[8]      ; LEDR[8]     ; 11.317 ;    ;    ; 11.317 ;
+; SW[9]      ; LEDR[9]     ; 11.383 ;    ;    ; 11.383 ;
++------------+-------------+--------+----+----+--------+
+
+
++-------------------------------+
+; Fast Model Setup Summary      ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 9.690 ; 0.000         ;
++-------+-------+---------------+
+
+
++-------------------------------+
+; Fast Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 0.215 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++-------+-------+------------------------+
+; Clock ; Slack ; End Point TNS          ;
++-------+-------+------------------------+
+; clk   ; 6.812 ; 0.000                  ;
++-------+-------+------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'clk'                                                                                                                                                           ;
++-------+---------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                   ; To Node                                               ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 9.690 ; resnet_backbone:backbone_u|pix_base[0]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[6]         ; clk          ; clk         ; 15.625       ; 0.003      ; 5.970      ;
+; 9.710 ; resnet_backbone:backbone_u|pix_base[0]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[4]         ; clk          ; clk         ; 15.625       ; -0.001     ; 5.946      ;
+; 9.732 ; resnet_backbone:backbone_u|ch_base[1]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[6]         ; clk          ; clk         ; 15.625       ; 0.002      ; 5.927      ;
+; 9.736 ; resnet_backbone:backbone_u|ch_base[0]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[6]         ; clk          ; clk         ; 15.625       ; 0.002      ; 5.923      ;
+; 9.742 ; resnet_backbone:backbone_u|pix_base[0]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[3]         ; clk          ; clk         ; 15.625       ; 0.003      ; 5.918      ;
+; 9.752 ; resnet_backbone:backbone_u|ch_base[1]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[4]         ; clk          ; clk         ; 15.625       ; -0.002     ; 5.903      ;
+; 9.756 ; resnet_backbone:backbone_u|ch_base[0]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[4]         ; clk          ; clk         ; 15.625       ; -0.002     ; 5.899      ;
+; 9.784 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|maxv[19]             ; clk          ; clk         ; 15.625       ; 0.002      ; 5.875      ;
+; 9.784 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|maxv[18]             ; clk          ; clk         ; 15.625       ; 0.002      ; 5.875      ;
+; 9.784 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|maxv[17]             ; clk          ; clk         ; 15.625       ; 0.002      ; 5.875      ;
+; 9.784 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|maxv[16]             ; clk          ; clk         ; 15.625       ; 0.002      ; 5.875      ;
+; 9.784 ; resnet_backbone:backbone_u|ch_base[1]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[3]         ; clk          ; clk         ; 15.625       ; 0.002      ; 5.875      ;
+; 9.788 ; resnet_backbone:backbone_u|ch_base[0]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[3]         ; clk          ; clk         ; 15.625       ; 0.002      ; 5.871      ;
+; 9.798 ; resnet_backbone:backbone_u|pix_base[0]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[5]         ; clk          ; clk         ; 15.625       ; 0.011      ; 5.870      ;
+; 9.802 ; resnet_backbone:backbone_u|pix_base[0]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[2]         ; clk          ; clk         ; 15.625       ; 0.003      ; 5.858      ;
+; 9.814 ; resnet_backbone:backbone_u|pix_base[0]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[7]         ; clk          ; clk         ; 15.625       ; -0.001     ; 5.842      ;
+; 9.814 ; resnet_backbone:backbone_u|pix_base[0]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[0]         ; clk          ; clk         ; 15.625       ; 0.009      ; 5.852      ;
+; 9.819 ; resnet_backbone:backbone_u|pix_base[0]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[1]         ; clk          ; clk         ; 15.625       ; -0.007     ; 5.831      ;
+; 9.829 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|maxv[19]             ; clk          ; clk         ; 15.625       ; 0.008      ; 5.836      ;
+; 9.829 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|maxv[18]             ; clk          ; clk         ; 15.625       ; 0.008      ; 5.836      ;
+; 9.829 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|maxv[17]             ; clk          ; clk         ; 15.625       ; 0.008      ; 5.836      ;
+; 9.829 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|maxv[16]             ; clk          ; clk         ; 15.625       ; 0.008      ; 5.836      ;
+; 9.840 ; resnet_backbone:backbone_u|ch_base[1]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[5]         ; clk          ; clk         ; 15.625       ; 0.010      ; 5.827      ;
+; 9.844 ; resnet_backbone:backbone_u|ch_base[0]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[5]         ; clk          ; clk         ; 15.625       ; 0.010      ; 5.823      ;
+; 9.844 ; resnet_backbone:backbone_u|ch_base[1]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[2]         ; clk          ; clk         ; 15.625       ; 0.002      ; 5.815      ;
+; 9.848 ; resnet_backbone:backbone_u|ch_base[0]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[2]         ; clk          ; clk         ; 15.625       ; 0.002      ; 5.811      ;
+; 9.856 ; resnet_backbone:backbone_u|pix_base[1]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[6]         ; clk          ; clk         ; 15.625       ; 0.003      ; 5.804      ;
+; 9.856 ; resnet_backbone:backbone_u|ch_base[1]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[0]         ; clk          ; clk         ; 15.625       ; 0.008      ; 5.809      ;
+; 9.860 ; resnet_backbone:backbone_u|ch_base[0]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[7]         ; clk          ; clk         ; 15.625       ; -0.002     ; 5.795      ;
+; 9.860 ; resnet_backbone:backbone_u|ch_base[0]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[0]         ; clk          ; clk         ; 15.625       ; 0.008      ; 5.805      ;
+; 9.861 ; resnet_backbone:backbone_u|ch_base[1]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[1]         ; clk          ; clk         ; 15.625       ; -0.008     ; 5.788      ;
+; 9.865 ; resnet_backbone:backbone_u|ch_base[0]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[1]         ; clk          ; clk         ; 15.625       ; -0.008     ; 5.784      ;
+; 9.866 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|maxv[19]             ; clk          ; clk         ; 15.625       ; 0.008      ; 5.799      ;
+; 9.866 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|maxv[18]             ; clk          ; clk         ; 15.625       ; 0.008      ; 5.799      ;
+; 9.866 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|maxv[17]             ; clk          ; clk         ; 15.625       ; 0.008      ; 5.799      ;
+; 9.866 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|maxv[16]             ; clk          ; clk         ; 15.625       ; 0.008      ; 5.799      ;
+; 9.870 ; resnet_backbone:backbone_u|ch_base[1]       ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[7]         ; clk          ; clk         ; 15.625       ; -0.002     ; 5.785      ;
+; 9.876 ; resnet_backbone:backbone_u|pix_base[1]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[4]         ; clk          ; clk         ; 15.625       ; -0.001     ; 5.780      ;
+; 9.904 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|maxv[0]              ; clk          ; clk         ; 15.625       ; -0.017     ; 5.736      ;
+; 9.904 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|maxv[1]              ; clk          ; clk         ; 15.625       ; -0.017     ; 5.736      ;
+; 9.904 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|maxv[2]              ; clk          ; clk         ; 15.625       ; -0.017     ; 5.736      ;
+; 9.904 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|maxv[3]              ; clk          ; clk         ; 15.625       ; -0.017     ; 5.736      ;
+; 9.904 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|maxv[4]              ; clk          ; clk         ; 15.625       ; -0.017     ; 5.736      ;
+; 9.906 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|maxv[7]              ; clk          ; clk         ; 15.625       ; -0.017     ; 5.734      ;
+; 9.906 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|maxv[15]             ; clk          ; clk         ; 15.625       ; -0.017     ; 5.734      ;
+; 9.906 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|maxv[21]             ; clk          ; clk         ; 15.625       ; -0.017     ; 5.734      ;
+; 9.906 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|idx[0]               ; clk          ; clk         ; 15.625       ; -0.017     ; 5.734      ;
+; 9.906 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|idx[1]               ; clk          ; clk         ; 15.625       ; -0.017     ; 5.734      ;
+; 9.906 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|idx[2]               ; clk          ; clk         ; 15.625       ; -0.017     ; 5.734      ;
+; 9.906 ; head_top:head_u|argmax_unit:am_u|j_cnt[1]   ; head_top:head_u|argmax_unit:am_u|idx[3]               ; clk          ; clk         ; 15.625       ; -0.017     ; 5.734      ;
+; 9.906 ; head_top:head_u|fc_layer:fc_u|logit_r[5][1] ; head_top:head_u|argmax_unit:am_u|maxv[19]             ; clk          ; clk         ; 15.625       ; 0.002      ; 5.753      ;
+; 9.906 ; head_top:head_u|fc_layer:fc_u|logit_r[5][1] ; head_top:head_u|argmax_unit:am_u|maxv[18]             ; clk          ; clk         ; 15.625       ; 0.002      ; 5.753      ;
+; 9.906 ; head_top:head_u|fc_layer:fc_u|logit_r[5][1] ; head_top:head_u|argmax_unit:am_u|maxv[17]             ; clk          ; clk         ; 15.625       ; 0.002      ; 5.753      ;
+; 9.906 ; head_top:head_u|fc_layer:fc_u|logit_r[5][1] ; head_top:head_u|argmax_unit:am_u|maxv[16]             ; clk          ; clk         ; 15.625       ; 0.002      ; 5.753      ;
+; 9.908 ; resnet_backbone:backbone_u|pix_base[1]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[3]         ; clk          ; clk         ; 15.625       ; 0.003      ; 5.752      ;
+; 9.921 ; head_top:head_u|argmax_unit:am_u|j_cnt[3]   ; head_top:head_u|argmax_unit:am_u|maxv[19]             ; clk          ; clk         ; 15.625       ; 0.008      ; 5.744      ;
+; 9.921 ; head_top:head_u|argmax_unit:am_u|j_cnt[3]   ; head_top:head_u|argmax_unit:am_u|maxv[18]             ; clk          ; clk         ; 15.625       ; 0.008      ; 5.744      ;
+; 9.921 ; head_top:head_u|argmax_unit:am_u|j_cnt[3]   ; head_top:head_u|argmax_unit:am_u|maxv[17]             ; clk          ; clk         ; 15.625       ; 0.008      ; 5.744      ;
+; 9.921 ; head_top:head_u|argmax_unit:am_u|j_cnt[3]   ; head_top:head_u|argmax_unit:am_u|maxv[16]             ; clk          ; clk         ; 15.625       ; 0.008      ; 5.744      ;
+; 9.945 ; resnet_backbone:backbone_u|pass_r[0]        ; resnet_backbone:backbone_u|fmap_reg:fm_u|regs[164][2] ; clk          ; clk         ; 15.625       ; -0.014     ; 5.698      ;
+; 9.946 ; head_top:head_u|fc_layer:fc_u|logit_r[2][1] ; head_top:head_u|argmax_unit:am_u|maxv[19]             ; clk          ; clk         ; 15.625       ; 0.014      ; 5.725      ;
+; 9.946 ; head_top:head_u|fc_layer:fc_u|logit_r[2][1] ; head_top:head_u|argmax_unit:am_u|maxv[18]             ; clk          ; clk         ; 15.625       ; 0.014      ; 5.725      ;
+; 9.946 ; head_top:head_u|fc_layer:fc_u|logit_r[2][1] ; head_top:head_u|argmax_unit:am_u|maxv[17]             ; clk          ; clk         ; 15.625       ; 0.014      ; 5.725      ;
+; 9.946 ; head_top:head_u|fc_layer:fc_u|logit_r[2][1] ; head_top:head_u|argmax_unit:am_u|maxv[16]             ; clk          ; clk         ; 15.625       ; 0.014      ; 5.725      ;
+; 9.948 ; resnet_backbone:backbone_u|pix_base[2]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[6]         ; clk          ; clk         ; 15.625       ; 0.003      ; 5.712      ;
+; 9.949 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|maxv[0]              ; clk          ; clk         ; 15.625       ; -0.011     ; 5.697      ;
+; 9.949 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|maxv[1]              ; clk          ; clk         ; 15.625       ; -0.011     ; 5.697      ;
+; 9.949 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|maxv[2]              ; clk          ; clk         ; 15.625       ; -0.011     ; 5.697      ;
+; 9.949 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|maxv[3]              ; clk          ; clk         ; 15.625       ; -0.011     ; 5.697      ;
+; 9.949 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|maxv[4]              ; clk          ; clk         ; 15.625       ; -0.011     ; 5.697      ;
+; 9.951 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|maxv[7]              ; clk          ; clk         ; 15.625       ; -0.011     ; 5.695      ;
+; 9.951 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|maxv[15]             ; clk          ; clk         ; 15.625       ; -0.011     ; 5.695      ;
+; 9.951 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|maxv[21]             ; clk          ; clk         ; 15.625       ; -0.011     ; 5.695      ;
+; 9.951 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|idx[0]               ; clk          ; clk         ; 15.625       ; -0.011     ; 5.695      ;
+; 9.951 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|idx[1]               ; clk          ; clk         ; 15.625       ; -0.011     ; 5.695      ;
+; 9.951 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|idx[2]               ; clk          ; clk         ; 15.625       ; -0.011     ; 5.695      ;
+; 9.951 ; head_top:head_u|argmax_unit:am_u|j_cnt[2]   ; head_top:head_u|argmax_unit:am_u|idx[3]               ; clk          ; clk         ; 15.625       ; -0.011     ; 5.695      ;
+; 9.964 ; resnet_backbone:backbone_u|pix_base[1]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[5]         ; clk          ; clk         ; 15.625       ; 0.011      ; 5.704      ;
+; 9.966 ; head_top:head_u|fc_layer:fc_u|logit_r[6][1] ; head_top:head_u|argmax_unit:am_u|maxv[19]             ; clk          ; clk         ; 15.625       ; 0.002      ; 5.693      ;
+; 9.966 ; head_top:head_u|fc_layer:fc_u|logit_r[6][1] ; head_top:head_u|argmax_unit:am_u|maxv[18]             ; clk          ; clk         ; 15.625       ; 0.002      ; 5.693      ;
+; 9.966 ; head_top:head_u|fc_layer:fc_u|logit_r[6][1] ; head_top:head_u|argmax_unit:am_u|maxv[17]             ; clk          ; clk         ; 15.625       ; 0.002      ; 5.693      ;
+; 9.966 ; head_top:head_u|fc_layer:fc_u|logit_r[6][1] ; head_top:head_u|argmax_unit:am_u|maxv[16]             ; clk          ; clk         ; 15.625       ; 0.002      ; 5.693      ;
+; 9.968 ; resnet_backbone:backbone_u|pix_base[2]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[4]         ; clk          ; clk         ; 15.625       ; -0.001     ; 5.688      ;
+; 9.968 ; resnet_backbone:backbone_u|pix_base[1]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[2]         ; clk          ; clk         ; 15.625       ; 0.003      ; 5.692      ;
+; 9.980 ; resnet_backbone:backbone_u|pix_base[1]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[0]         ; clk          ; clk         ; 15.625       ; 0.009      ; 5.686      ;
+; 9.984 ; resnet_backbone:backbone_u|pix_base[1]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[7]         ; clk          ; clk         ; 15.625       ; -0.001     ; 5.672      ;
+; 9.985 ; resnet_backbone:backbone_u|pix_base[1]      ; resnet_backbone:backbone_u|fmap_reg:fm_u|q[1]         ; clk          ; clk         ; 15.625       ; -0.007     ; 5.665      ;
+; 9.986 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|maxv[0]              ; clk          ; clk         ; 15.625       ; -0.011     ; 5.660      ;
+; 9.986 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|maxv[1]              ; clk          ; clk         ; 15.625       ; -0.011     ; 5.660      ;
+; 9.986 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|maxv[2]              ; clk          ; clk         ; 15.625       ; -0.011     ; 5.660      ;
+; 9.986 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|maxv[3]              ; clk          ; clk         ; 15.625       ; -0.011     ; 5.660      ;
+; 9.986 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|maxv[4]              ; clk          ; clk         ; 15.625       ; -0.011     ; 5.660      ;
+; 9.987 ; resnet_backbone:backbone_u|pass_r[0]        ; resnet_backbone:backbone_u|fmap_reg:fm_u|regs[628][1] ; clk          ; clk         ; 15.625       ; -0.002     ; 5.668      ;
+; 9.987 ; resnet_backbone:backbone_u|pass_r[0]        ; resnet_backbone:backbone_u|fmap_reg:fm_u|regs[628][4] ; clk          ; clk         ; 15.625       ; -0.002     ; 5.668      ;
+; 9.988 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|maxv[7]              ; clk          ; clk         ; 15.625       ; -0.011     ; 5.658      ;
+; 9.988 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|maxv[15]             ; clk          ; clk         ; 15.625       ; -0.011     ; 5.658      ;
+; 9.988 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|maxv[21]             ; clk          ; clk         ; 15.625       ; -0.011     ; 5.658      ;
+; 9.988 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|idx[0]               ; clk          ; clk         ; 15.625       ; -0.011     ; 5.658      ;
+; 9.988 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|idx[1]               ; clk          ; clk         ; 15.625       ; -0.011     ; 5.658      ;
+; 9.988 ; head_top:head_u|argmax_unit:am_u|j_cnt[0]   ; head_top:head_u|argmax_unit:am_u|idx[2]               ; clk          ; clk         ; 15.625       ; -0.011     ; 5.658      ;
++-------+---------------------------------------------+-------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'clk'                                                                                                                                                            ;
++-------+--------------------------------------------------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                        ; To Node                                          ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+--------------------------------------------------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.215 ; resnet_backbone:backbone_u|pass_r[0]             ; resnet_backbone:backbone_u|pass_r[0]             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|pass_r[3]             ; resnet_backbone:backbone_u|pass_r[3]             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ox[0]                 ; resnet_backbone:backbone_u|ox[0]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ox[2]                 ; resnet_backbone:backbone_u|ox[2]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ox[3]                 ; resnet_backbone:backbone_u|ox[3]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ox[1]                 ; resnet_backbone:backbone_u|ox[1]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|oy[2]                 ; resnet_backbone:backbone_u|oy[2]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|oy[3]                 ; resnet_backbone:backbone_u|oy[3]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|oy[0]                 ; resnet_backbone:backbone_u|oy[0]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|oy[1]                 ; resnet_backbone:backbone_u|oy[1]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|row_base[0]           ; resnet_backbone:backbone_u|row_base[0]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|c[0]                  ; resnet_backbone:backbone_u|c[0]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|c[1]                  ; resnet_backbone:backbone_u|c[1]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|c[2]                  ; resnet_backbone:backbone_u|c[2]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|c[3]                  ; resnet_backbone:backbone_u|c[3]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|iy0[0]                ; resnet_backbone:backbone_u|iy0[0]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ky[0]                 ; resnet_backbone:backbone_u|ky[0]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|iy[0]                 ; resnet_backbone:backbone_u|iy[0]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|iy[1]                 ; resnet_backbone:backbone_u|iy[1]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|iy0[2]                ; resnet_backbone:backbone_u|iy0[2]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|kx[1]                 ; resnet_backbone:backbone_u|kx[1]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|kx[0]                 ; resnet_backbone:backbone_u|kx[0]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ix0[0]                ; resnet_backbone:backbone_u|ix0[0]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ix[0]                 ; resnet_backbone:backbone_u|ix[0]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ix[1]                 ; resnet_backbone:backbone_u|ix[1]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ix0[2]                ; resnet_backbone:backbone_u|ix0[2]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|iy[4]                 ; resnet_backbone:backbone_u|iy[4]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|st.S_MULW             ; resnet_backbone:backbone_u|st.S_MULW             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ix[4]                 ; resnet_backbone:backbone_u|ix[4]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ky[1]                 ; resnet_backbone:backbone_u|ky[1]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ch_base[0]            ; resnet_backbone:backbone_u|ch_base[0]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ch_base[1]            ; resnet_backbone:backbone_u|ch_base[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ch_base[2]            ; resnet_backbone:backbone_u|ch_base[2]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|koff[4]               ; resnet_backbone:backbone_u|koff[4]               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|out_ptr[0]            ; resnet_backbone:backbone_u|out_ptr[0]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|out_ptr[1]            ; resnet_backbone:backbone_u|out_ptr[1]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|out_ptr[2]            ; resnet_backbone:backbone_u|out_ptr[2]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|out_ptr[3]            ; resnet_backbone:backbone_u|out_ptr[3]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|out_ptr[4]            ; resnet_backbone:backbone_u|out_ptr[4]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|out_ptr[5]            ; resnet_backbone:backbone_u|out_ptr[5]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|out_ptr[6]            ; resnet_backbone:backbone_u|out_ptr[6]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|out_ptr[7]            ; resnet_backbone:backbone_u|out_ptr[7]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|out_ptr[8]            ; resnet_backbone:backbone_u|out_ptr[8]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|out_ptr[9]            ; resnet_backbone:backbone_u|out_ptr[9]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|out_ptr[10]           ; resnet_backbone:backbone_u|out_ptr[10]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ch_base[5]            ; resnet_backbone:backbone_u|ch_base[5]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|koff[5]               ; resnet_backbone:backbone_u|koff[5]               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|b_ptr[0]              ; resnet_backbone:backbone_u|b_ptr[0]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|b_ptr[1]              ; resnet_backbone:backbone_u|b_ptr[1]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|b_ptr[4]              ; resnet_backbone:backbone_u|b_ptr[4]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|b_ptr[5]              ; resnet_backbone:backbone_u|b_ptr[5]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|b_ptr[6]              ; resnet_backbone:backbone_u|b_ptr[6]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|w_ptr[1]              ; resnet_backbone:backbone_u|w_ptr[1]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|w_ptr[2]              ; resnet_backbone:backbone_u|w_ptr[2]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|w_ptr[3]              ; resnet_backbone:backbone_u|w_ptr[3]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|w_ptr[4]              ; resnet_backbone:backbone_u|w_ptr[4]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|w_ptr[5]              ; resnet_backbone:backbone_u|w_ptr[5]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|w_ptr[6]              ; resnet_backbone:backbone_u|w_ptr[6]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|b_ptr[7]              ; resnet_backbone:backbone_u|b_ptr[7]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|b_ptr[8]              ; resnet_backbone:backbone_u|b_ptr[8]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|w_ptr[7]              ; resnet_backbone:backbone_u|w_ptr[7]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|w_ptr[8]              ; resnet_backbone:backbone_u|w_ptr[8]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|w_ptr[9]              ; resnet_backbone:backbone_u|w_ptr[9]              ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|b_ptr[10]             ; resnet_backbone:backbone_u|b_ptr[10]             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|w_ptr[10]             ; resnet_backbone:backbone_u|w_ptr[10]             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|b_ptr[11]             ; resnet_backbone:backbone_u|b_ptr[11]             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|w_ptr[11]             ; resnet_backbone:backbone_u|w_ptr[11]             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|w_ptr[12]             ; resnet_backbone:backbone_u|w_ptr[12]             ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|koff[6]               ; resnet_backbone:backbone_u|koff[6]               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|row_base[6]           ; resnet_backbone:backbone_u|row_base[6]           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|ch_base[7]            ; resnet_backbone:backbone_u|ch_base[7]            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|koff[7]               ; resnet_backbone:backbone_u|koff[7]               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[0]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[0]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[1]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[1]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|acc[0]                ; resnet_backbone:backbone_u|acc[0]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|acc[1]                ; resnet_backbone:backbone_u|acc[1]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[2]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[2]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|acc[2]                ; resnet_backbone:backbone_u|acc[2]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[3]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[3]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|acc[3]                ; resnet_backbone:backbone_u|acc[3]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[4]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|acc[4]                ; resnet_backbone:backbone_u|acc[4]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[5]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[5]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|acc[5]                ; resnet_backbone:backbone_u|acc[5]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[6]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[6]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|acc[6]                ; resnet_backbone:backbone_u|acc[6]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[7]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[8]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[8]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|acc[7]                ; resnet_backbone:backbone_u|acc[7]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|acc[8]                ; resnet_backbone:backbone_u|acc[8]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[9]  ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[9]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|acc[9]                ; resnet_backbone:backbone_u|acc[9]                ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[10] ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[10] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[11] ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[11] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|acc[11]               ; resnet_backbone:backbone_u|acc[11]               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[12] ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[12] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[13] ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[13] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[14] ; resnet_backbone:backbone_u|mul_seq:mul_u|acc[14] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|acc[12]               ; resnet_backbone:backbone_u|acc[12]               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; resnet_backbone:backbone_u|acc[14]               ; resnet_backbone:backbone_u|acc[14]               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
++-------+--------------------------------------------------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'clk'                                                                                        ;
++-------+--------------+----------------+------------------+-------+------------+----------------------------------------------+
+; Slack ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                                       ;
++-------+--------------+----------------+------------------+-------+------------+----------------------------------------------+
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; full_d                                       ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|busy        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|done        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|idx[0]      ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|idx[1]      ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|idx[2]      ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|idx[3]      ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|j_cnt[0]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|j_cnt[1]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|j_cnt[2]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|j_cnt[3]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[0]     ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[10]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[11]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[12]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[13]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[14]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[15]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[16]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[17]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[18]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[19]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[1]     ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[20]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[21]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[22]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[23]    ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[2]     ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[3]     ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[4]     ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[5]     ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[6]     ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[7]     ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[8]     ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|argmax_unit:am_u|maxv[9]     ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|busy_r                       ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[0]         ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[10]        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[11]        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[12]        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[13]        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[14]        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[15]        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[16]        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[17]        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[18]        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[19]        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[1]         ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[20]        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[21]        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[22]        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[23]        ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[2]         ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[3]         ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[4]         ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[5]         ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[6]         ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[7]         ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[8]         ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|acc[9]         ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|done           ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|i_cnt[0]       ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|i_cnt[1]       ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|i_cnt[2]       ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|i_cnt[3]       ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|j_cnt[0]       ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|j_cnt[1]       ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|j_cnt[2]       ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|j_cnt[3]       ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][0]  ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][10] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][11] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][12] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][13] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][14] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][15] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][16] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][17] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][18] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][19] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][1]  ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][20] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][21] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][22] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][23] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][2]  ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][3]  ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][4]  ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][5]  ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][6]  ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][7]  ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][8]  ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[0][9]  ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[1][0]  ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[1][10] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[1][11] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[1][12] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[1][13] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[1][14] ;
+; 6.812 ; 7.812        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; head_top:head_u|fc_layer:fc_u|logit_r[1][15] ;
++-------+--------------+----------------+------------------+-------+------------+----------------------------------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; KEY[*]    ; clk        ; 2.217 ; 2.217 ; Rise       ; clk             ;
+;  KEY[0]   ; clk        ; 0.398 ; 0.398 ; Rise       ; clk             ;
+;  KEY[1]   ; clk        ; 2.217 ; 2.217 ; Rise       ; clk             ;
+;  KEY[2]   ; clk        ; 2.088 ; 2.088 ; Rise       ; clk             ;
+; SW[*]     ; clk        ; 1.897 ; 1.897 ; Rise       ; clk             ;
+;  SW[0]    ; clk        ; 1.849 ; 1.849 ; Rise       ; clk             ;
+;  SW[1]    ; clk        ; 1.897 ; 1.897 ; Rise       ; clk             ;
+;  SW[2]    ; clk        ; 1.744 ; 1.744 ; Rise       ; clk             ;
+;  SW[3]    ; clk        ; 1.819 ; 1.819 ; Rise       ; clk             ;
+;  SW[4]    ; clk        ; 1.841 ; 1.841 ; Rise       ; clk             ;
+;  SW[5]    ; clk        ; 1.585 ; 1.585 ; Rise       ; clk             ;
+;  SW[6]    ; clk        ; 1.779 ; 1.779 ; Rise       ; clk             ;
+;  SW[7]    ; clk        ; 1.738 ; 1.738 ; Rise       ; clk             ;
+;  SW[8]    ; clk        ; 1.818 ; 1.818 ; Rise       ; clk             ;
+;  SW[9]    ; clk        ; 1.815 ; 1.815 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY[*]    ; clk        ; 0.125  ; 0.125  ; Rise       ; clk             ;
+;  KEY[0]   ; clk        ; 0.125  ; 0.125  ; Rise       ; clk             ;
+;  KEY[1]   ; clk        ; -2.097 ; -2.097 ; Rise       ; clk             ;
+;  KEY[2]   ; clk        ; -1.968 ; -1.968 ; Rise       ; clk             ;
+; SW[*]     ; clk        ; -1.465 ; -1.465 ; Rise       ; clk             ;
+;  SW[0]    ; clk        ; -1.729 ; -1.729 ; Rise       ; clk             ;
+;  SW[1]    ; clk        ; -1.777 ; -1.777 ; Rise       ; clk             ;
+;  SW[2]    ; clk        ; -1.624 ; -1.624 ; Rise       ; clk             ;
+;  SW[3]    ; clk        ; -1.699 ; -1.699 ; Rise       ; clk             ;
+;  SW[4]    ; clk        ; -1.721 ; -1.721 ; Rise       ; clk             ;
+;  SW[5]    ; clk        ; -1.465 ; -1.465 ; Rise       ; clk             ;
+;  SW[6]    ; clk        ; -1.659 ; -1.659 ; Rise       ; clk             ;
+;  SW[7]    ; clk        ; -1.618 ; -1.618 ; Rise       ; clk             ;
+;  SW[8]    ; clk        ; -1.698 ; -1.698 ; Rise       ; clk             ;
+;  SW[9]    ; clk        ; -1.695 ; -1.695 ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; HEX0[*]   ; clk        ; 6.247 ; 6.247 ; Rise       ; clk             ;
+;  HEX0[0]  ; clk        ; 6.247 ; 6.247 ; Rise       ; clk             ;
+;  HEX0[1]  ; clk        ; 6.098 ; 6.098 ; Rise       ; clk             ;
+;  HEX0[2]  ; clk        ; 6.086 ; 6.086 ; Rise       ; clk             ;
+;  HEX0[3]  ; clk        ; 6.090 ; 6.090 ; Rise       ; clk             ;
+;  HEX0[4]  ; clk        ; 6.209 ; 6.209 ; Rise       ; clk             ;
+;  HEX0[5]  ; clk        ; 6.060 ; 6.060 ; Rise       ; clk             ;
+;  HEX0[6]  ; clk        ; 6.090 ; 6.090 ; Rise       ; clk             ;
+; HEX1[*]   ; clk        ; 6.235 ; 6.235 ; Rise       ; clk             ;
+;  HEX1[0]  ; clk        ; 5.915 ; 5.915 ; Rise       ; clk             ;
+;  HEX1[1]  ; clk        ; 5.957 ; 5.957 ; Rise       ; clk             ;
+;  HEX1[2]  ; clk        ; 6.106 ; 6.106 ; Rise       ; clk             ;
+;  HEX1[3]  ; clk        ; 5.989 ; 5.989 ; Rise       ; clk             ;
+;  HEX1[4]  ; clk        ; 6.235 ; 6.235 ; Rise       ; clk             ;
+;  HEX1[5]  ; clk        ; 6.027 ; 6.027 ; Rise       ; clk             ;
+;  HEX1[6]  ; clk        ; 6.205 ; 6.205 ; Rise       ; clk             ;
+; HEX2[*]   ; clk        ; 6.521 ; 6.521 ; Rise       ; clk             ;
+;  HEX2[0]  ; clk        ; 6.521 ; 6.521 ; Rise       ; clk             ;
+;  HEX2[1]  ; clk        ; 6.249 ; 6.249 ; Rise       ; clk             ;
+;  HEX2[2]  ; clk        ; 6.388 ; 6.388 ; Rise       ; clk             ;
+;  HEX2[3]  ; clk        ; 6.475 ; 6.475 ; Rise       ; clk             ;
+;  HEX2[4]  ; clk        ; 6.479 ; 6.479 ; Rise       ; clk             ;
+;  HEX2[5]  ; clk        ; 6.355 ; 6.355 ; Rise       ; clk             ;
+;  HEX2[6]  ; clk        ; 6.350 ; 6.350 ; Rise       ; clk             ;
+; HEX3[*]   ; clk        ; 7.123 ; 7.123 ; Rise       ; clk             ;
+;  HEX3[0]  ; clk        ; 6.748 ; 6.748 ; Rise       ; clk             ;
+;  HEX3[1]  ; clk        ; 6.286 ; 6.286 ; Rise       ; clk             ;
+;  HEX3[2]  ; clk        ; 6.289 ; 6.289 ; Rise       ; clk             ;
+;  HEX3[3]  ; clk        ; 6.290 ; 6.290 ; Rise       ; clk             ;
+;  HEX3[4]  ; clk        ; 6.375 ; 6.375 ; Rise       ; clk             ;
+;  HEX3[5]  ; clk        ; 6.295 ; 6.295 ; Rise       ; clk             ;
+;  HEX3[6]  ; clk        ; 7.123 ; 7.123 ; Rise       ; clk             ;
+; LEDG[*]   ; clk        ; 7.455 ; 7.455 ; Rise       ; clk             ;
+;  LEDG[0]  ; clk        ; 5.747 ; 5.747 ; Rise       ; clk             ;
+;  LEDG[1]  ; clk        ; 7.455 ; 7.455 ; Rise       ; clk             ;
+;  LEDG[2]  ; clk        ; 4.597 ; 4.597 ; Rise       ; clk             ;
+;  LEDG[3]  ; clk        ; 4.485 ; 4.485 ; Rise       ; clk             ;
+; LEDR[*]   ; clk        ; 6.669 ; 6.669 ; Rise       ; clk             ;
+;  LEDR[0]  ; clk        ; 5.948 ; 5.948 ; Rise       ; clk             ;
+;  LEDR[1]  ; clk        ; 6.005 ; 6.005 ; Rise       ; clk             ;
+;  LEDR[2]  ; clk        ; 6.082 ; 6.082 ; Rise       ; clk             ;
+;  LEDR[3]  ; clk        ; 6.537 ; 6.537 ; Rise       ; clk             ;
+;  LEDR[4]  ; clk        ; 5.776 ; 5.776 ; Rise       ; clk             ;
+;  LEDR[5]  ; clk        ; 5.964 ; 5.964 ; Rise       ; clk             ;
+;  LEDR[6]  ; clk        ; 5.649 ; 5.649 ; Rise       ; clk             ;
+;  LEDR[7]  ; clk        ; 6.021 ; 6.021 ; Rise       ; clk             ;
+;  LEDR[8]  ; clk        ; 5.990 ; 5.990 ; Rise       ; clk             ;
+;  LEDR[9]  ; clk        ; 6.669 ; 6.669 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; HEX0[*]   ; clk        ; 5.235 ; 5.235 ; Rise       ; clk             ;
+;  HEX0[0]  ; clk        ; 5.422 ; 5.422 ; Rise       ; clk             ;
+;  HEX0[1]  ; clk        ; 5.266 ; 5.266 ; Rise       ; clk             ;
+;  HEX0[2]  ; clk        ; 5.266 ; 5.266 ; Rise       ; clk             ;
+;  HEX0[3]  ; clk        ; 5.270 ; 5.270 ; Rise       ; clk             ;
+;  HEX0[4]  ; clk        ; 5.387 ; 5.387 ; Rise       ; clk             ;
+;  HEX0[5]  ; clk        ; 5.235 ; 5.235 ; Rise       ; clk             ;
+;  HEX0[6]  ; clk        ; 5.271 ; 5.271 ; Rise       ; clk             ;
+; HEX1[*]   ; clk        ; 4.159 ; 4.159 ; Rise       ; clk             ;
+;  HEX1[0]  ; clk        ; 4.662 ; 4.662 ; Rise       ; clk             ;
+;  HEX1[1]  ; clk        ; 4.499 ; 4.499 ; Rise       ; clk             ;
+;  HEX1[2]  ; clk        ; 4.506 ; 4.506 ; Rise       ; clk             ;
+;  HEX1[3]  ; clk        ; 4.557 ; 4.557 ; Rise       ; clk             ;
+;  HEX1[4]  ; clk        ; 4.159 ; 4.159 ; Rise       ; clk             ;
+;  HEX1[5]  ; clk        ; 4.391 ; 4.391 ; Rise       ; clk             ;
+;  HEX1[6]  ; clk        ; 4.221 ; 4.221 ; Rise       ; clk             ;
+; HEX2[*]   ; clk        ; 4.470 ; 4.470 ; Rise       ; clk             ;
+;  HEX2[0]  ; clk        ; 4.738 ; 4.738 ; Rise       ; clk             ;
+;  HEX2[1]  ; clk        ; 4.470 ; 4.470 ; Rise       ; clk             ;
+;  HEX2[2]  ; clk        ; 4.604 ; 4.604 ; Rise       ; clk             ;
+;  HEX2[3]  ; clk        ; 4.690 ; 4.690 ; Rise       ; clk             ;
+;  HEX2[4]  ; clk        ; 4.695 ; 4.695 ; Rise       ; clk             ;
+;  HEX2[5]  ; clk        ; 4.573 ; 4.573 ; Rise       ; clk             ;
+;  HEX2[6]  ; clk        ; 4.568 ; 4.568 ; Rise       ; clk             ;
+; HEX3[*]   ; clk        ; 4.674 ; 4.674 ; Rise       ; clk             ;
+;  HEX3[0]  ; clk        ; 5.293 ; 5.293 ; Rise       ; clk             ;
+;  HEX3[1]  ; clk        ; 4.674 ; 4.674 ; Rise       ; clk             ;
+;  HEX3[2]  ; clk        ; 4.684 ; 4.684 ; Rise       ; clk             ;
+;  HEX3[3]  ; clk        ; 4.689 ; 4.689 ; Rise       ; clk             ;
+;  HEX3[4]  ; clk        ; 4.764 ; 4.764 ; Rise       ; clk             ;
+;  HEX3[5]  ; clk        ; 4.684 ; 4.684 ; Rise       ; clk             ;
+;  HEX3[6]  ; clk        ; 5.668 ; 5.668 ; Rise       ; clk             ;
+; LEDG[*]   ; clk        ; 4.295 ; 4.295 ; Rise       ; clk             ;
+;  LEDG[0]  ; clk        ; 5.616 ; 5.616 ; Rise       ; clk             ;
+;  LEDG[1]  ; clk        ; 4.295 ; 4.295 ; Rise       ; clk             ;
+;  LEDG[2]  ; clk        ; 4.597 ; 4.597 ; Rise       ; clk             ;
+;  LEDG[3]  ; clk        ; 4.371 ; 4.371 ; Rise       ; clk             ;
+; LEDR[*]   ; clk        ; 4.153 ; 4.153 ; Rise       ; clk             ;
+;  LEDR[0]  ; clk        ; 4.501 ; 4.501 ; Rise       ; clk             ;
+;  LEDR[1]  ; clk        ; 4.369 ; 4.369 ; Rise       ; clk             ;
+;  LEDR[2]  ; clk        ; 4.510 ; 4.510 ; Rise       ; clk             ;
+;  LEDR[3]  ; clk        ; 4.654 ; 4.654 ; Rise       ; clk             ;
+;  LEDR[4]  ; clk        ; 4.474 ; 4.474 ; Rise       ; clk             ;
+;  LEDR[5]  ; clk        ; 4.488 ; 4.488 ; Rise       ; clk             ;
+;  LEDR[6]  ; clk        ; 4.153 ; 4.153 ; Rise       ; clk             ;
+;  LEDR[7]  ; clk        ; 4.446 ; 4.446 ; Rise       ; clk             ;
+;  LEDR[8]  ; clk        ; 4.643 ; 4.643 ; Rise       ; clk             ;
+;  LEDR[9]  ; clk        ; 4.404 ; 4.404 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++----------------------------------------------------+
+; Propagation Delay                                  ;
++------------+-------------+-------+----+----+-------+
+; Input Port ; Output Port ; RR    ; RF ; FR ; FF    ;
++------------+-------------+-------+----+----+-------+
+; SW[0]      ; LEDR[0]     ; 5.564 ;    ;    ; 5.564 ;
+; SW[1]      ; LEDR[1]     ; 5.465 ;    ;    ; 5.465 ;
+; SW[2]      ; LEDR[2]     ; 5.540 ;    ;    ; 5.540 ;
+; SW[3]      ; LEDR[3]     ; 5.696 ;    ;    ; 5.696 ;
+; SW[4]      ; LEDR[4]     ; 5.545 ;    ;    ; 5.545 ;
+; SW[5]      ; LEDR[5]     ; 5.489 ;    ;    ; 5.489 ;
+; SW[6]      ; LEDR[6]     ; 5.402 ;    ;    ; 5.402 ;
+; SW[7]      ; LEDR[7]     ; 5.365 ;    ;    ; 5.365 ;
+; SW[8]      ; LEDR[8]     ; 5.719 ;    ;    ; 5.719 ;
+; SW[9]      ; LEDR[9]     ; 5.694 ;    ;    ; 5.694 ;
++------------+-------------+-------+----+----+-------+
+
+
++----------------------------------------------------+
+; Minimum Propagation Delay                          ;
++------------+-------------+-------+----+----+-------+
+; Input Port ; Output Port ; RR    ; RF ; FR ; FF    ;
++------------+-------------+-------+----+----+-------+
+; SW[0]      ; LEDR[0]     ; 5.564 ;    ;    ; 5.564 ;
+; SW[1]      ; LEDR[1]     ; 5.465 ;    ;    ; 5.465 ;
+; SW[2]      ; LEDR[2]     ; 5.540 ;    ;    ; 5.540 ;
+; SW[3]      ; LEDR[3]     ; 5.696 ;    ;    ; 5.696 ;
+; SW[4]      ; LEDR[4]     ; 5.545 ;    ;    ; 5.545 ;
+; SW[5]      ; LEDR[5]     ; 5.489 ;    ;    ; 5.489 ;
+; SW[6]      ; LEDR[6]     ; 5.402 ;    ;    ; 5.402 ;
+; SW[7]      ; LEDR[7]     ; 5.365 ;    ;    ; 5.365 ;
+; SW[8]      ; LEDR[8]     ; 5.719 ;    ;    ; 5.719 ;
+; SW[9]      ; LEDR[9]     ; 5.694 ;    ;    ; 5.694 ;
++------------+-------------+-------+----+----+-------+
+
+
++------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                          ;
++------------------+--------+-------+----------+---------+---------------------+
+; Clock            ; Setup  ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+--------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -0.374 ; 0.215 ; N/A      ; N/A     ; 6.701               ;
+;  clk             ; -0.374 ; 0.215 ; N/A      ; N/A     ; 6.701               ;
+; Design-wide TNS  ; -1.768 ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  clk             ; -1.768 ; 0.000 ; N/A      ; N/A     ; 0.000               ;
++------------------+--------+-------+----------+---------+---------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; KEY[*]    ; clk        ; 5.024 ; 5.024 ; Rise       ; clk             ;
+;  KEY[0]   ; clk        ; 2.015 ; 2.015 ; Rise       ; clk             ;
+;  KEY[1]   ; clk        ; 5.024 ; 5.024 ; Rise       ; clk             ;
+;  KEY[2]   ; clk        ; 4.665 ; 4.665 ; Rise       ; clk             ;
+; SW[*]     ; clk        ; 4.238 ; 4.238 ; Rise       ; clk             ;
+;  SW[0]    ; clk        ; 4.212 ; 4.212 ; Rise       ; clk             ;
+;  SW[1]    ; clk        ; 4.238 ; 4.238 ; Rise       ; clk             ;
+;  SW[2]    ; clk        ; 3.853 ; 3.853 ; Rise       ; clk             ;
+;  SW[3]    ; clk        ; 4.005 ; 4.005 ; Rise       ; clk             ;
+;  SW[4]    ; clk        ; 4.174 ; 4.174 ; Rise       ; clk             ;
+;  SW[5]    ; clk        ; 3.493 ; 3.493 ; Rise       ; clk             ;
+;  SW[6]    ; clk        ; 3.947 ; 3.947 ; Rise       ; clk             ;
+;  SW[7]    ; clk        ; 3.879 ; 3.879 ; Rise       ; clk             ;
+;  SW[8]    ; clk        ; 3.906 ; 3.906 ; Rise       ; clk             ;
+;  SW[9]    ; clk        ; 4.004 ; 4.004 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY[*]    ; clk        ; 0.125  ; 0.125  ; Rise       ; clk             ;
+;  KEY[0]   ; clk        ; 0.125  ; 0.125  ; Rise       ; clk             ;
+;  KEY[1]   ; clk        ; -2.097 ; -2.097 ; Rise       ; clk             ;
+;  KEY[2]   ; clk        ; -1.968 ; -1.968 ; Rise       ; clk             ;
+; SW[*]     ; clk        ; -1.465 ; -1.465 ; Rise       ; clk             ;
+;  SW[0]    ; clk        ; -1.729 ; -1.729 ; Rise       ; clk             ;
+;  SW[1]    ; clk        ; -1.777 ; -1.777 ; Rise       ; clk             ;
+;  SW[2]    ; clk        ; -1.624 ; -1.624 ; Rise       ; clk             ;
+;  SW[3]    ; clk        ; -1.699 ; -1.699 ; Rise       ; clk             ;
+;  SW[4]    ; clk        ; -1.721 ; -1.721 ; Rise       ; clk             ;
+;  SW[5]    ; clk        ; -1.465 ; -1.465 ; Rise       ; clk             ;
+;  SW[6]    ; clk        ; -1.659 ; -1.659 ; Rise       ; clk             ;
+;  SW[7]    ; clk        ; -1.618 ; -1.618 ; Rise       ; clk             ;
+;  SW[8]    ; clk        ; -1.698 ; -1.698 ; Rise       ; clk             ;
+;  SW[9]    ; clk        ; -1.695 ; -1.695 ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; HEX0[*]   ; clk        ; 13.424 ; 13.424 ; Rise       ; clk             ;
+;  HEX0[0]  ; clk        ; 13.424 ; 13.424 ; Rise       ; clk             ;
+;  HEX0[1]  ; clk        ; 13.036 ; 13.036 ; Rise       ; clk             ;
+;  HEX0[2]  ; clk        ; 13.034 ; 13.034 ; Rise       ; clk             ;
+;  HEX0[3]  ; clk        ; 13.023 ; 13.023 ; Rise       ; clk             ;
+;  HEX0[4]  ; clk        ; 13.357 ; 13.357 ; Rise       ; clk             ;
+;  HEX0[5]  ; clk        ; 12.995 ; 12.995 ; Rise       ; clk             ;
+;  HEX0[6]  ; clk        ; 13.026 ; 13.026 ; Rise       ; clk             ;
+; HEX1[*]   ; clk        ; 13.376 ; 13.376 ; Rise       ; clk             ;
+;  HEX1[0]  ; clk        ; 12.593 ; 12.593 ; Rise       ; clk             ;
+;  HEX1[1]  ; clk        ; 12.752 ; 12.752 ; Rise       ; clk             ;
+;  HEX1[2]  ; clk        ; 13.039 ; 13.039 ; Rise       ; clk             ;
+;  HEX1[3]  ; clk        ; 12.802 ; 12.802 ; Rise       ; clk             ;
+;  HEX1[4]  ; clk        ; 13.376 ; 13.376 ; Rise       ; clk             ;
+;  HEX1[5]  ; clk        ; 12.926 ; 12.926 ; Rise       ; clk             ;
+;  HEX1[6]  ; clk        ; 13.332 ; 13.332 ; Rise       ; clk             ;
+; HEX2[*]   ; clk        ; 14.456 ; 14.456 ; Rise       ; clk             ;
+;  HEX2[0]  ; clk        ; 14.456 ; 14.456 ; Rise       ; clk             ;
+;  HEX2[1]  ; clk        ; 13.738 ; 13.738 ; Rise       ; clk             ;
+;  HEX2[2]  ; clk        ; 14.082 ; 14.082 ; Rise       ; clk             ;
+;  HEX2[3]  ; clk        ; 14.394 ; 14.394 ; Rise       ; clk             ;
+;  HEX2[4]  ; clk        ; 14.405 ; 14.405 ; Rise       ; clk             ;
+;  HEX2[5]  ; clk        ; 14.070 ; 14.070 ; Rise       ; clk             ;
+;  HEX2[6]  ; clk        ; 14.071 ; 14.071 ; Rise       ; clk             ;
+; HEX3[*]   ; clk        ; 15.952 ; 15.952 ; Rise       ; clk             ;
+;  HEX3[0]  ; clk        ; 15.064 ; 15.064 ; Rise       ; clk             ;
+;  HEX3[1]  ; clk        ; 13.364 ; 13.364 ; Rise       ; clk             ;
+;  HEX3[2]  ; clk        ; 13.366 ; 13.366 ; Rise       ; clk             ;
+;  HEX3[3]  ; clk        ; 13.367 ; 13.367 ; Rise       ; clk             ;
+;  HEX3[4]  ; clk        ; 13.616 ; 13.616 ; Rise       ; clk             ;
+;  HEX3[5]  ; clk        ; 13.371 ; 13.371 ; Rise       ; clk             ;
+;  HEX3[6]  ; clk        ; 15.952 ; 15.952 ; Rise       ; clk             ;
+; LEDG[*]   ; clk        ; 17.044 ; 17.044 ; Rise       ; clk             ;
+;  LEDG[0]  ; clk        ; 12.049 ; 12.049 ; Rise       ; clk             ;
+;  LEDG[1]  ; clk        ; 17.044 ; 17.044 ; Rise       ; clk             ;
+;  LEDG[2]  ; clk        ; 8.917  ; 8.917  ; Rise       ; clk             ;
+;  LEDG[3]  ; clk        ; 8.781  ; 8.781  ; Rise       ; clk             ;
+; LEDR[*]   ; clk        ; 14.710 ; 14.710 ; Rise       ; clk             ;
+;  LEDR[0]  ; clk        ; 12.811 ; 12.811 ; Rise       ; clk             ;
+;  LEDR[1]  ; clk        ; 13.169 ; 13.169 ; Rise       ; clk             ;
+;  LEDR[2]  ; clk        ; 13.317 ; 13.317 ; Rise       ; clk             ;
+;  LEDR[3]  ; clk        ; 14.467 ; 14.467 ; Rise       ; clk             ;
+;  LEDR[4]  ; clk        ; 12.459 ; 12.459 ; Rise       ; clk             ;
+;  LEDR[5]  ; clk        ; 13.001 ; 13.001 ; Rise       ; clk             ;
+;  LEDR[6]  ; clk        ; 12.105 ; 12.105 ; Rise       ; clk             ;
+;  LEDR[7]  ; clk        ; 12.958 ; 12.958 ; Rise       ; clk             ;
+;  LEDR[8]  ; clk        ; 12.935 ; 12.935 ; Rise       ; clk             ;
+;  LEDR[9]  ; clk        ; 14.710 ; 14.710 ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; HEX0[*]   ; clk        ; 5.235 ; 5.235 ; Rise       ; clk             ;
+;  HEX0[0]  ; clk        ; 5.422 ; 5.422 ; Rise       ; clk             ;
+;  HEX0[1]  ; clk        ; 5.266 ; 5.266 ; Rise       ; clk             ;
+;  HEX0[2]  ; clk        ; 5.266 ; 5.266 ; Rise       ; clk             ;
+;  HEX0[3]  ; clk        ; 5.270 ; 5.270 ; Rise       ; clk             ;
+;  HEX0[4]  ; clk        ; 5.387 ; 5.387 ; Rise       ; clk             ;
+;  HEX0[5]  ; clk        ; 5.235 ; 5.235 ; Rise       ; clk             ;
+;  HEX0[6]  ; clk        ; 5.271 ; 5.271 ; Rise       ; clk             ;
+; HEX1[*]   ; clk        ; 4.159 ; 4.159 ; Rise       ; clk             ;
+;  HEX1[0]  ; clk        ; 4.662 ; 4.662 ; Rise       ; clk             ;
+;  HEX1[1]  ; clk        ; 4.499 ; 4.499 ; Rise       ; clk             ;
+;  HEX1[2]  ; clk        ; 4.506 ; 4.506 ; Rise       ; clk             ;
+;  HEX1[3]  ; clk        ; 4.557 ; 4.557 ; Rise       ; clk             ;
+;  HEX1[4]  ; clk        ; 4.159 ; 4.159 ; Rise       ; clk             ;
+;  HEX1[5]  ; clk        ; 4.391 ; 4.391 ; Rise       ; clk             ;
+;  HEX1[6]  ; clk        ; 4.221 ; 4.221 ; Rise       ; clk             ;
+; HEX2[*]   ; clk        ; 4.470 ; 4.470 ; Rise       ; clk             ;
+;  HEX2[0]  ; clk        ; 4.738 ; 4.738 ; Rise       ; clk             ;
+;  HEX2[1]  ; clk        ; 4.470 ; 4.470 ; Rise       ; clk             ;
+;  HEX2[2]  ; clk        ; 4.604 ; 4.604 ; Rise       ; clk             ;
+;  HEX2[3]  ; clk        ; 4.690 ; 4.690 ; Rise       ; clk             ;
+;  HEX2[4]  ; clk        ; 4.695 ; 4.695 ; Rise       ; clk             ;
+;  HEX2[5]  ; clk        ; 4.573 ; 4.573 ; Rise       ; clk             ;
+;  HEX2[6]  ; clk        ; 4.568 ; 4.568 ; Rise       ; clk             ;
+; HEX3[*]   ; clk        ; 4.674 ; 4.674 ; Rise       ; clk             ;
+;  HEX3[0]  ; clk        ; 5.293 ; 5.293 ; Rise       ; clk             ;
+;  HEX3[1]  ; clk        ; 4.674 ; 4.674 ; Rise       ; clk             ;
+;  HEX3[2]  ; clk        ; 4.684 ; 4.684 ; Rise       ; clk             ;
+;  HEX3[3]  ; clk        ; 4.689 ; 4.689 ; Rise       ; clk             ;
+;  HEX3[4]  ; clk        ; 4.764 ; 4.764 ; Rise       ; clk             ;
+;  HEX3[5]  ; clk        ; 4.684 ; 4.684 ; Rise       ; clk             ;
+;  HEX3[6]  ; clk        ; 5.668 ; 5.668 ; Rise       ; clk             ;
+; LEDG[*]   ; clk        ; 4.295 ; 4.295 ; Rise       ; clk             ;
+;  LEDG[0]  ; clk        ; 5.616 ; 5.616 ; Rise       ; clk             ;
+;  LEDG[1]  ; clk        ; 4.295 ; 4.295 ; Rise       ; clk             ;
+;  LEDG[2]  ; clk        ; 4.597 ; 4.597 ; Rise       ; clk             ;
+;  LEDG[3]  ; clk        ; 4.371 ; 4.371 ; Rise       ; clk             ;
+; LEDR[*]   ; clk        ; 4.153 ; 4.153 ; Rise       ; clk             ;
+;  LEDR[0]  ; clk        ; 4.501 ; 4.501 ; Rise       ; clk             ;
+;  LEDR[1]  ; clk        ; 4.369 ; 4.369 ; Rise       ; clk             ;
+;  LEDR[2]  ; clk        ; 4.510 ; 4.510 ; Rise       ; clk             ;
+;  LEDR[3]  ; clk        ; 4.654 ; 4.654 ; Rise       ; clk             ;
+;  LEDR[4]  ; clk        ; 4.474 ; 4.474 ; Rise       ; clk             ;
+;  LEDR[5]  ; clk        ; 4.488 ; 4.488 ; Rise       ; clk             ;
+;  LEDR[6]  ; clk        ; 4.153 ; 4.153 ; Rise       ; clk             ;
+;  LEDR[7]  ; clk        ; 4.446 ; 4.446 ; Rise       ; clk             ;
+;  LEDR[8]  ; clk        ; 4.643 ; 4.643 ; Rise       ; clk             ;
+;  LEDR[9]  ; clk        ; 4.404 ; 4.404 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++------------------------------------------------------+
+; Progagation Delay                                    ;
++------------+-------------+--------+----+----+--------+
+; Input Port ; Output Port ; RR     ; RF ; FR ; FF     ;
++------------+-------------+--------+----+----+--------+
+; SW[0]      ; LEDR[0]     ; 11.057 ;    ;    ; 11.057 ;
+; SW[1]      ; LEDR[1]     ; 10.834 ;    ;    ; 10.834 ;
+; SW[2]      ; LEDR[2]     ; 11.048 ;    ;    ; 11.048 ;
+; SW[3]      ; LEDR[3]     ; 11.352 ;    ;    ; 11.352 ;
+; SW[4]      ; LEDR[4]     ; 11.000 ;    ;    ; 11.000 ;
+; SW[5]      ; LEDR[5]     ; 10.833 ;    ;    ; 10.833 ;
+; SW[6]      ; LEDR[6]     ; 10.523 ;    ;    ; 10.523 ;
+; SW[7]      ; LEDR[7]     ; 10.419 ;    ;    ; 10.419 ;
+; SW[8]      ; LEDR[8]     ; 11.317 ;    ;    ; 11.317 ;
+; SW[9]      ; LEDR[9]     ; 11.383 ;    ;    ; 11.383 ;
++------------+-------------+--------+----+----+--------+
+
+
++----------------------------------------------------+
+; Minimum Progagation Delay                          ;
++------------+-------------+-------+----+----+-------+
+; Input Port ; Output Port ; RR    ; RF ; FR ; FF    ;
++------------+-------------+-------+----+----+-------+
+; SW[0]      ; LEDR[0]     ; 5.564 ;    ;    ; 5.564 ;
+; SW[1]      ; LEDR[1]     ; 5.465 ;    ;    ; 5.465 ;
+; SW[2]      ; LEDR[2]     ; 5.540 ;    ;    ; 5.540 ;
+; SW[3]      ; LEDR[3]     ; 5.696 ;    ;    ; 5.696 ;
+; SW[4]      ; LEDR[4]     ; 5.545 ;    ;    ; 5.545 ;
+; SW[5]      ; LEDR[5]     ; 5.489 ;    ;    ; 5.489 ;
+; SW[6]      ; LEDR[6]     ; 5.402 ;    ;    ; 5.402 ;
+; SW[7]      ; LEDR[7]     ; 5.365 ;    ;    ; 5.365 ;
+; SW[8]      ; LEDR[8]     ; 5.719 ;    ;    ; 5.719 ;
+; SW[9]      ; LEDR[9]     ; 5.694 ;    ;    ; 5.694 ;
++------------+-------------+-------+----+----+-------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 2195755  ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 2195755  ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 13    ; 13   ;
+; Unconstrained Input Port Paths  ; 1328  ; 1328 ;
+; Unconstrained Output Ports      ; 42    ; 42   ;
+; Unconstrained Output Port Paths ; 577   ; 577  ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Sun Dec 20 15:14:08 2026
+Info: Command: quartus_sta input_board_64 -c input_board_64
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (332104): Reading SDC File: 'input_board_64.sdc'
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -0.374
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -0.374        -1.768 clk 
+Info (332146): Worst-case hold slack is 0.445
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.445         0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 6.701
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     6.701         0.000 clk 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Info (332146): Worst-case setup slack is 9.690
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     9.690         0.000 clk 
+Info (332146): Worst-case hold slack is 0.215
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.215         0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 6.812
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     6.812         0.000 clk 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 2 warnings
+    Info: Peak virtual memory: 717 megabytes
+    Info: Processing ended: Sun Dec 20 15:14:10 2026
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:02
+
+

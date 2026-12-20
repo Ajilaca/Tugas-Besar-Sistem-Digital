@@ -13,7 +13,7 @@ use modelsim_lib.util.all;
 entity tb_resnet is
     generic (N_IMG : integer := 1000;    -- jumlah gambar maksimum yang diuji (berhenti di akhir file)
              I0    : integer := 0;       -- lewati I0 gambar pertama (untuk menjalankan beberapa simulasi paralel)
-             DUMP  : boolean := false);  -- tulis semua penulisan RAM ke ram_writes.txt (debug)
+             DUMP  : boolean := false);  -- tulis semua penulisan feature map ke fmap_writes.txt (debug)
 end entity tb_resnet;
 
 architecture sim of tb_resnet is
@@ -30,23 +30,21 @@ architecture sim of tb_resnet is
     signal finished : boolean := false;
     signal spy_we   : std_logic;
     signal spy_wa   : std_logic_vector(10 downto 0);
-    signal spy_wd   : std_logic_vector(11 downto 0);
-    signal spy_pass : std_logic_vector(3 downto 0);
+    signal spy_wd   : std_logic_vector(7 downto 0);    -- nilai 8 bit yang disimpan
 begin
-    -- debug: catat setiap penulisan RAM feature map (pass, alamat, nilai)
+    -- debug: catat setiap penulisan register feature map (pass, alamat, nilai 8 bit Q3.5)
     gen_dump : if DUMP generate
         process
-            file fd : text open write_mode is "ram_writes.txt";
+            file fd : text open write_mode is "fmap_writes.txt";
             variable lo : line;
         begin
-            init_signal_spy("/tb_resnet/bb/ram_we", "/tb_resnet/spy_we");
+            init_signal_spy("/tb_resnet/bb/fm_we", "/tb_resnet/spy_we");
             init_signal_spy("/tb_resnet/bb/waddr", "/tb_resnet/spy_wa");
-            init_signal_spy("/tb_resnet/bb/v_reg", "/tb_resnet/spy_wd");
-            init_signal_spy("/tb_resnet/bb/pass_r", "/tb_resnet/spy_pass");
+            init_signal_spy("/tb_resnet/bb/fm_wdata", "/tb_resnet/spy_wd");
             loop
                 wait until rising_edge(clk);
                 if spy_we = '1' then
-                    write(lo, to_integer(unsigned(spy_pass))); write(lo, ' ');
+                    write(lo, to_integer(unsigned(pass_no))); write(lo, ' ');
                     write(lo, to_integer(unsigned(spy_wa))); write(lo, ' ');
                     write(lo, to_integer(signed(spy_wd)));
                     writeline(fd, lo);

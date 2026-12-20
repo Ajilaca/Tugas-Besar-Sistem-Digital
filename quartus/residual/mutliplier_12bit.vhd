@@ -1,78 +1,74 @@
+-- Pengali sekuensial shift-and-add (struktur asli Brian: akumulator digeser kanan tiap langkah).
+-- Diperbaiki agar bit-exact dengan model Python:
+--   * bit yang tergeser keluar dari akumulator tidak dibuang, tetapi masuk ke register pengali (lo),
+--     sehingga hasil akhirnya hasil kali PENUH (tidak dipotong ke 12 bit, tidak ada pembulatan per langkah);
+--   * pengali b cukup 7 bit tanpa tanda: input perkalian di backbone selalu >= 0 (keluaran ReLU atau
+--     gambar 0/1) dan disimpan sebagai Q3.5 8 bit, jadi 7 langkah (7 clock), bukan 12;
+--   * penjumlahan memakai rca_n (full_adder tim), bukan operator '+'.
+--   prod = a * b   (a: bobot Q5.7 signed 12 bit, b: isi feature map 0..127, prod: signed 19 bit)
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.numeric_std.all;
 
 entity multiplier_12bit is
     port (
         clk   : in  std_logic;
         rst_n : in  std_logic;
-        start : in  std_logic;
-        a     : in  signed(11 downto 0); -- Q4.7 multiplicand
-        b     : in  signed(11 downto 0); -- Q4.7 multiplier
-        prod  : out signed(11 downto 0); -- Q4.7 product
-        done  : out std_logic
+        start : in  std_logic;                      -- pulsa 1 clock, diabaikan saat sibuk
+        a     : in  std_logic_vector(11 downto 0);  -- multiplicand (bobot), signed
+        b     : in  std_logic_vector(6 downto 0);   -- multiplier (isi feature map), unsigned
+        prod  : out std_logic_vector(18 downto 0);  -- hasil kali penuh, signed
+        done  : out std_logic                       -- pulsa 1 clock saat prod valid
     );
 end entity multiplier_12bit;
 
 architecture rtl of multiplier_12bit is
-    -- 18 bit accumulator (dari Q9.14, kita tau bahwa product = A * B / 2^7 karena kuantisasi (ada rumusnya sendiri), maka berlaku juga prod = A >> 5 * B / 2^12 sehingga 
-	 -- A dapat dialign, yakni ke A >> 5.
-	 intermediate overflow and aligns Q4.7
-    signal acc       : signed(17 downto 0);
-    signal b_reg     : std_logic_vector(11 downto 0);
-    signal count     : unsigned(3 downto 0);
-    signal busy      : std_logic;
+    signal a_reg  : std_logic_vector(12 downto 0);  -- a diperpanjang tanda ke 13 bit
+    signal hi     : std_logic_vector(12 downto 0);  -- bagian atas hasil (akumulator)
+    signal lo     : std_logic_vector(6 downto 0);   -- sisa pengali + bit hasil yang tergeser keluar
+    signal count  : std_logic_vector(2 downto 0);
+    signal busy   : std_logic;
 
-    signal a_aligned : signed(17 downto 0);
-    signal next_sum  : signed(17 downto 0);
+    signal addend   : std_logic_vector(12 downto 0);
+    signal next_sum : std_logic_vector(12 downto 0);
+    signal count_n  : std_logic_vector(2 downto 0);
+    signal last     : std_logic;
 begin
-    -- make register a aligned by padding to max 18 bit (Q9.14) by left shift
-    a_aligned <= a(11) & a & "00000";
+    addend <= a_reg when lo(0) = '1' else (others => '0');
 
-    comb_proc : process(acc, a_aligned, b_reg, count)
-    begin
-        if b_reg(to_integer(count)) = '1' then
-            if count = 11 then
-                next_sum <= acc - a_aligned; 
-            else
-                next_sum <= acc + a_aligned; 
-            end if;
-        else
-            next_sum <= acc;
-        end if;
-    end process comb_proc;
+    add_u : entity work.rca_n generic map (N => 13)
+        port map (a => hi, b => addend, cin => '0', sum => next_sum, cout => open, overflow => open);
+    inc_u : entity work.rca_n generic map (N => 3)
+        port map (a => count, b => "000", cin => '1', sum => count_n, cout => open, overflow => open);
 
-    seq_proc : process(clk, rst_n)
+    last <= '1' when count = "110" else '0';
+
+    seq_proc : process (clk, rst_n)
     begin
         if rst_n = '0' then
-            acc   <= (others => '0');
-            b_reg <= (others => '0');
-            count <= (others => '0');
-            busy  <= '0';
-            done  <= '0';
+            a_reg <= (others => '0'); hi <= (others => '0'); lo <= (others => '0');
+            count <= (others => '0'); busy <= '0'; done <= '0';
         elsif rising_edge(clk) then
             done <= '0';
-
             if start = '1' and busy = '0' then
-                acc   <= (others => '0');
-                b_reg <= std_logic_vector(b);
+                a_reg <= a(11) & a;
+                hi    <= (others => '0');
+                lo    <= b;
                 count <= (others => '0');
                 busy  <= '1';
             elsif busy = '1' then
-                -- right shift agar bisa tambahin ke belakangnya
-                acc <= next_sum(17) & next_sum(17 downto 1);
-
-                if count = 11 then
+                -- geser kanan {hi, lo}: bit 0 hasil penjumlahan masuk ke lo (tidak dibuang)
+                hi <= next_sum(12) & next_sum(12 downto 1);
+                lo <= next_sum(0) & lo(6 downto 1);
+                if last = '1' then
                     busy <= '0';
                     done <= '1';
                 else
-                    count <= count + 1;
+                    count <= count_n;
                 end if;
             end if;
         end if;
     end process seq_proc;
 
-    -- slicing
-    prod <= acc(11 downto 0);
-
+    -- |a*b| < 2^18, jadi hi muat 12 bit: hasil = hi(11..0) & lo
+    prod <= hi(11 downto 0) & lo;
 end architecture rtl;

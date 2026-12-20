@@ -10,6 +10,8 @@ Semua file ditulis kompatibel dengan VHDL-93/2002 supaya bisa dipakai di Quartus
 | `uart_tx.vhd` | Pengirim UART 8N1. Mengabaikan `start` saat `busy` |
 | `cordic_uart_top.vhd` | Top-level: menyambungkan UART ke core, clamp input ke ±1,1 rad, LED status |
 
+`cordic_hyp_pkg.vhd` dan `cordic_hyp.vhd` juga disalin ke [../quartus/residual](../quartus/residual) untuk menghitung e^x di softmax ResNet (`exp_cordic.vhd`). Isinya sama persis, hanya ditambah satu baris komentar asal file. Kalau core di sini diubah, salin ulang ke sana.
+
 ## Urutan compile
 
 Urutan harus dipatuhi karena ada dependensi package:

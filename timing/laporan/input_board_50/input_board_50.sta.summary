@@ -3,7 +3,7 @@ TimeQuest Timing Analyzer Summary
 ------------------------------------------------------------
 
 Type  : Slow Model Setup 'clk'
-Slack : 1.391
+Slack : 2.915
 TNS   : 0.000
 
 Type  : Slow Model Hold 'clk'
@@ -11,15 +11,11 @@ Slack : 0.445
 TNS   : 0.000
 
 Type  : Slow Model Minimum Pulse Width 'clk'
-Slack : 7.436
-TNS   : 0.000
-
-Type  : Slow Model Minimum Pulse Width 'altera_reserved_tck'
-Slack : 97.531
+Slack : 8.889
 TNS   : 0.000
 
 Type  : Fast Model Setup 'clk'
-Slack : 13.159
+Slack : 13.536
 TNS   : 0.000
 
 Type  : Fast Model Hold 'clk'
@@ -27,11 +23,7 @@ Slack : 0.215
 TNS   : 0.000
 
 Type  : Fast Model Minimum Pulse Width 'clk'
-Slack : 7.873
-TNS   : 0.000
-
-Type  : Fast Model Minimum Pulse Width 'altera_reserved_tck'
-Slack : 97.778
+Slack : 9.000
 TNS   : 0.000
 
 ------------------------------------------------------------

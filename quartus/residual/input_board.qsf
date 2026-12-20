@@ -2,8 +2,14 @@
 set_global_assignment -name TOP_LEVEL_ENTITY input_board_top
 set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_input
 set_global_assignment -name SDC_FILE input_board.sdc
+# tanpa blok memori M4K: ROM bobot jadi logika, feature map jadi register
+set_global_assignment -name AUTO_ROM_RECOGNITION OFF
+set_global_assignment -name AUTO_RAM_RECOGNITION OFF
 set_global_assignment -name VHDL_FILE full_adder.vhd
 set_global_assignment -name VHDL_FILE rca_n.vhd
+set_global_assignment -name VHDL_FILE rca_12bit.vhd
+set_global_assignment -name VHDL_FILE comparator_12bit.vhd
+set_global_assignment -name VHDL_FILE dff_12bit.vhd
 set_global_assignment -name VHDL_FILE head_types_pkg.vhd
 set_global_assignment -name VHDL_FILE head_const_pkg.vhd
 set_global_assignment -name VHDL_FILE mul_seq.vhd
@@ -15,14 +21,16 @@ set_global_assignment -name VHDL_FILE exp_cordic.vhd
 set_global_assignment -name VHDL_FILE softmax_pct.vhd
 set_global_assignment -name VHDL_FILE head_top.vhd
 set_global_assignment -name VHDL_FILE backbone_const_pkg.vhd
-set_global_assignment -name VHDL_FILE weight_rom.vhd
-set_global_assignment -name VHDL_FILE fmap_ram.vhd
+set_global_assignment -name VHDL_FILE weight_const.vhd
+set_global_assignment -name VHDL_FILE fmap_reg.vhd
+set_global_assignment -name VHDL_FILE mutliplier_12bit.vhd
+set_global_assignment -name VHDL_FILE residual_stage_datapath.vhd
+set_global_assignment -name VHDL_FILE residual_stage_fsm.vhd
 set_global_assignment -name VHDL_FILE resnet_backbone.vhd
 set_global_assignment -name VHDL_FILE input_loader_10x10.vhd
 set_global_assignment -name VHDL_FILE sample_match.vhd
 set_global_assignment -name VHDL_FILE bin2bcd_2d.vhd
 set_global_assignment -name VHDL_FILE seg7_dec.vhd
-set_global_assignment -name VHDL_FILE debug_probe.vhd
 set_global_assignment -name VHDL_FILE input_board_top.vhd
 set_global_assignment -name FAMILY "Cyclone II"
 set_global_assignment -name DEVICE EP2C20F484C7

@@ -7,6 +7,7 @@ Hanya dipakai di PC (tidak masuk FPGA). Menghasilkan:
 
 Inferensi integer di sini meniru export_q57_gap_sum.py (tanpa torch):
   conv: acc = sum(a*w) + (b<<7); out = (acc+64)>>7; ReLU; clamp [-2048,2047]
+  simpan feature map: 8 bit Q3.5 = clamp((out+2)>>2, -128, 127), dibaca lagi sebagai << 2
   GAP : sum9 (tanpa dibagi 9, fc.weight sudah /9)
   FC  : logit = sum9 . w + (b<<7)   (skala 2^14, tanpa >>7)
 
@@ -54,15 +55,25 @@ def conv_q57(x, w, b, stride, pad, relu):
     return np.clip(out, -2048, 2047)
 
 
+def simpan8(x):
+    """Feature map disimpan 8 bit (Q3.5) di register, bukan blok memori M4K:
+    q = clamp((x + 2) >> 2, -128, 127), lalu dibaca kembali sebagai Q5.7 (q << 2)."""
+    return np.clip((x + 2) >> 2, -128, 127) << 2
+
+
 def forward_sum9(img01):
-    """img01: 10x10 nilai 0/1 -> input Q5.7 (0 atau 128). Hasil: sum9 (16 nilai, Q7.7)."""
+    """img01: 10x10 nilai 0/1 -> input Q5.7 (0 atau 128). Hasil: sum9 (16 nilai, Q7.7).
+    Semua nilai yang disimpan di feature map (lalu dibaca lagi) melewati simpan8().
+    Keluaran layer3 langsung dijumlahkan GAP dalam 12 bit, tidak disimpan."""
     h = (np.asarray(img01, dtype=np.int64) * 128)[None]
-    h = conv_q57(h, P["conv1.weight"], P["conv1.bias"], 1, 1, True)
+    h = simpan8(conv_q57(h, P["conv1.weight"], P["conv1.bias"], 1, 1, True))
     for st, s in [("layer1", 1), ("layer2", 2), ("layer3", 2)]:
-        o1 = conv_q57(h, P[f"{st}.conv1.weight"], P[f"{st}.conv1.bias"], s, 1, True)
+        o1 = simpan8(conv_q57(h, P[f"{st}.conv1.weight"], P[f"{st}.conv1.bias"], s, 1, True))
         o2 = conv_q57(o1, P[f"{st}.conv2.weight"], P[f"{st}.conv2.bias"], 1, 1, False)
-        sc = conv_q57(h, P[f"{st}.shortcut.weight"], P[f"{st}.shortcut.bias"], 2, 0, False) if s == 2 else h
+        sc = simpan8(conv_q57(h, P[f"{st}.shortcut.weight"], P[f"{st}.shortcut.bias"], 2, 0, False)) if s == 2 else h
         h = np.clip(np.maximum(o2 + sc, 0), -2048, 2047)
+        if st != "layer3":
+            h = simpan8(h)
     return h.sum(axis=(1, 2))
 
 

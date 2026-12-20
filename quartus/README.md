@@ -10,6 +10,9 @@ Tiap revisi terdiri dari tiga file: `.qpf` (project), `.qsf` (setting dan pin), 
 |---|---|---|---|
 | `cordic_hyp` | `cordic_hyp` (core saja, 64 pin otomatis) | 50 MHz | `output/` |
 | `cordic_uart_top` | `cordic_uart_top` (core + UART, pin DE1 sudah di-assign) | 50 MHz | `output_uart/` |
+| [`residual/input_board`](residual/) | `input_board_top` (Tiny ResNet-8 utuh, bagian 1-11, switch dan 7-segment DE1) | 50 MHz | `residual/output_input/` |
+
+Revisi `input_board` adalah sistem utama tugas besar dan ada di subfolder [residual/](residual/). Arsitektur, cara pakai, resource (18.094 LE, 96 %, tanpa M4K), dan timing-nya dijelaskan di [residual/README.md](residual/README.md). Tabel di bawah hanya untuk revisi CORDIC.
 
 Revisi `cu_<MHz>` (clock 50 sampai 200 MHz) dulu dipakai untuk mencari frekuensi maksimum dan di-compile sebelum pin DE1 di-assign, jadi pin-nya ditempatkan otomatis oleh Fitter. File revisinya sudah dihapus agar folder rapi. Hasilnya tetap ada di tabel di bawah, dan sapuan bisa diulang dengan `timing/sapuan_frekuensi.py` (lihat `timing/README.md`). Untuk program yang dipakai di board, gunakan revisi `cordic_uart_top`.
 

@@ -56,7 +56,6 @@ architecture rtl of input_board_top is
     signal hex0_d, d2, d3      : std_logic_vector(3 downto 0);
     signal blank_hi            : std_logic;
     signal hex0_s, hex1_s, hex2_s, hex3_s : std_logic_vector(6 downto 0);
-    signal probe_v             : std_logic_vector(136 downto 0);
 begin
     rst_n <= KEY(0);
 
@@ -167,9 +166,4 @@ begin
     HEX0 <= hex0_s; HEX1 <= hex1_s; HEX2 <= hex2_s; HEX3 <= hex3_s;
 
     LEDG <= "0000" & busy & valid & found & full;
-
-    -- DEBUG SAJA (tidak memengaruhi fungsi): isi sinyal bisa dibaca dari PC lewat JTAG,
-    -- lihat debug_probe.vhd. Boleh dihapus untuk versi final.
-    probe_v <= valid & pct_r & pred_r & image & row_cnt & view_r & found & idx & full & SW;
-    dbg_u : entity work.debug_probe port map (probe => probe_v);
 end architecture rtl;
