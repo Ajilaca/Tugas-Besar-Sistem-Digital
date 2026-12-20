@@ -83,3 +83,5 @@ set_global_assignment -name VHDL_FILE mux_12bit.vhd
 set_global_assignment -name VHDL_FILE comparator_12bit.vhd
 set_global_assignment -name VHDL_FILE reg_10_row.vhd
 set_global_assignment -name VHDL_FILE reg_map_10x10.vhd
+set_global_assignment -name VHDL_FILE convolution1_datapath.vhd
+set_global_assignment -name VHDL_FILE convolution1_fsm.vhd

@@ -285,18 +285,13 @@ begin
     dff_w_3_3_2_1 : entity work.dff_12bit port map (clk => clk, d => "111110100001", en => en_param, q => w_3_3_2_1); --  -95
     dff_w_3_3_2_2 : entity work.dff_12bit port map (clk => clk, d => "111111011001", en => en_param, q => w_3_3_2_2); --  -39
 
-    -- =========================================================================
-    -- layer1.conv1.bias (shape: 4 x dff_12bit, Q5.7)
-    -- Source: training/tiny_resnet8/weights_q57/layers/layer1__conv1__bias_q57_bin.txt
-    -- =========================================================================
+    -- bias
     dff_b_0 : entity work.dff_12bit port map (clk => clk, d => "111111110101", en => en_param, q => b_0); --  -11
     dff_b_1 : entity work.dff_12bit port map (clk => clk, d => "000000010111", en => en_param, q => b_1); --  +23
     dff_b_2 : entity work.dff_12bit port map (clk => clk, d => "000000000010", en => en_param, q => b_2); --   +2
     dff_b_3 : entity work.dff_12bit port map (clk => clk, d => "000000101100", en => en_param, q => b_3); --  +44
 
-    -- =========================================================================
-    -- Input feature map registers (4 x reg_map_10x10 = 400 x dff_12bit)
-    -- =========================================================================
+    -- input
     in_we0 <= '1' when (in_we = '1' and in_wr_ch = "00") else '0';
     in_we1 <= '1' when (in_we = '1' and in_wr_ch = "01") else '0';
     in_we2 <= '1' when (in_we = '1' and in_wr_ch = "10") else '0';
@@ -314,9 +309,7 @@ begin
         in_q3 when "11",
         (others => '0') when others;
 
-    -- =========================================================================
-    -- Output feature map registers (4 x reg_map_10x10 = 400 x dff_12bit)
-    -- =========================================================================
+    -- output
     out_we0 <= '1' when (en_out_reg = '1' and out_ch = "00") else '0';
     out_we1 <= '1' when (en_out_reg = '1' and out_ch = "01") else '0';
     out_we2 <= '1' when (en_out_reg = '1' and out_ch = "10") else '0';
@@ -334,9 +327,7 @@ begin
         out_q3 when "11",
         (others => '0') when others;
 
-    -- =========================================================================
-    -- Operand selection (pixel with zero-padding, weight, bias)
-    -- =========================================================================
+    -- operand selection
     sel_pixel <= (others => '0') when in_pad_zero = '1' else in_map_q;
 
     w_sel_key <= std_logic_vector(out_ch) & std_logic_vector(in_ch) & std_logic_vector(k_row) & std_logic_vector(k_col);
