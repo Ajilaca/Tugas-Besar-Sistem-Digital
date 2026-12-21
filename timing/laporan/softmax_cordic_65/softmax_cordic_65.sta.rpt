@@ -1,0 +1,1489 @@
+TimeQuest Timing Analyzer report for softmax_cordic_65
+Mon Dec 21 14:04:50 2026
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow Model Fmax Summary
+  7. Slow Model Setup Summary
+  8. Slow Model Hold Summary
+  9. Slow Model Recovery Summary
+ 10. Slow Model Removal Summary
+ 11. Slow Model Minimum Pulse Width Summary
+ 12. Slow Model Setup: 'clk'
+ 13. Slow Model Hold: 'clk'
+ 14. Slow Model Minimum Pulse Width: 'clk'
+ 15. Setup Times
+ 16. Hold Times
+ 17. Clock to Output Times
+ 18. Minimum Clock to Output Times
+ 19. Propagation Delay
+ 20. Minimum Propagation Delay
+ 21. Fast Model Setup Summary
+ 22. Fast Model Hold Summary
+ 23. Fast Model Recovery Summary
+ 24. Fast Model Removal Summary
+ 25. Fast Model Minimum Pulse Width Summary
+ 26. Fast Model Setup: 'clk'
+ 27. Fast Model Hold: 'clk'
+ 28. Fast Model Minimum Pulse Width: 'clk'
+ 29. Setup Times
+ 30. Hold Times
+ 31. Clock to Output Times
+ 32. Minimum Clock to Output Times
+ 33. Propagation Delay
+ 34. Minimum Propagation Delay
+ 35. Multicorner Timing Analysis Summary
+ 36. Setup Times
+ 37. Hold Times
+ 38. Clock to Output Times
+ 39. Minimum Clock to Output Times
+ 40. Progagation Delay
+ 41. Minimum Progagation Delay
+ 42. Setup Transfers
+ 43. Hold Transfers
+ 44. Report TCCS
+ 45. Report RSKM
+ 46. Unconstrained Paths
+ 47. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; softmax_cordic_65                                                 ;
+; Device Family      ; Cyclone II                                                        ;
+; Device Name        ; EP2C20F484C7                                                      ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Unavailable                                                       ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 20     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++-----------------------------------------------------------+
+; SDC File List                                             ;
++-----------------------+--------+--------------------------+
+; SDC File Path         ; Status ; Read at                  ;
++-----------------------+--------+--------------------------+
+; softmax_cordic_65.sdc ; OK     ; Mon Dec 21 14:04:50 2026 ;
++-----------------------+--------+--------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                              ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+; Clock Name ; Type ; Period ; Frequency ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets      ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+; clk        ; Base ; 15.385 ; 65.0 MHz  ; 0.000 ; 7.692 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { CLOCK_50 } ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+
+
++------------------------------------------------+
+; Slow Model Fmax Summary                        ;
++----------+-----------------+------------+------+
+; Fmax     ; Restricted Fmax ; Clock Name ; Note ;
++----------+-----------------+------------+------+
+; 60.0 MHz ; 60.0 MHz        ; clk        ;      ;
++----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++--------------------------------+
+; Slow Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; clk   ; -1.281 ; -7.626        ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Slow Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 0.445 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++-------+-------+------------------------+
+; Clock ; Slack ; End Point TNS          ;
++-------+-------+------------------------+
+; clk   ; 6.581 ; 0.000                  ;
++-------+-------+------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'clk'                                                                                                          ;
++--------+-------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node               ; To Node                 ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+; -1.281 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.014      ; 16.718     ;
+; -1.255 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.010      ; 16.688     ;
+; -1.239 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.014      ; 16.676     ;
+; -1.235 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.010      ; 16.668     ;
+; -1.106 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.014      ; 16.543     ;
+; -1.048 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.015      ; 16.486     ;
+; -1.045 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.010      ; 16.478     ;
+; -1.025 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.010      ; 16.458     ;
+; -1.015 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.014      ; 16.452     ;
+; -1.006 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.015      ; 16.444     ;
+; -1.001 ; smx_datapath:u_dp|x[13] ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; -0.002     ; 16.422     ;
+; -0.992 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.010      ; 16.425     ;
+; -0.972 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.010      ; 16.405     ;
+; -0.873 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.015      ; 16.311     ;
+; -0.872 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.010      ; 16.305     ;
+; -0.853 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.014      ; 16.290     ;
+; -0.852 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.010      ; 16.285     ;
+; -0.845 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; 0.010      ; 16.278     ;
+; -0.815 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.014      ; 16.252     ;
+; -0.798 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.010      ; 16.231     ;
+; -0.782 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.015      ; 16.220     ;
+; -0.778 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.010      ; 16.211     ;
+; -0.773 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.014      ; 16.210     ;
+; -0.768 ; smx_datapath:u_dp|x[13] ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; -0.001     ; 16.190     ;
+; -0.730 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|x[17] ; clk          ; clk         ; 15.385       ; 0.009      ; 16.162     ;
+; -0.702 ; smx_datapath:u_dp|x[5]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.012      ; 16.137     ;
+; -0.698 ; smx_datapath:u_dp|x[8]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.012      ; 16.133     ;
+; -0.697 ; smx_datapath:u_dp|x[4]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.005      ; 16.125     ;
+; -0.640 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.014      ; 16.077     ;
+; -0.635 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; 0.010      ; 16.068     ;
+; -0.620 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.015      ; 16.058     ;
+; -0.610 ; smx_datapath:u_dp|x[15] ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.004      ; 16.037     ;
+; -0.582 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; 0.010      ; 16.015     ;
+; -0.564 ; smx_datapath:u_dp|x[3]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.005      ; 15.992     ;
+; -0.563 ; smx_datapath:u_dp|x[2]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; -0.002     ; 15.984     ;
+; -0.549 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.014      ; 15.986     ;
+; -0.535 ; smx_datapath:u_dp|x[13] ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; -0.002     ; 15.956     ;
+; -0.520 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|x[17] ; clk          ; clk         ; 15.385       ; 0.009      ; 15.952     ;
+; -0.469 ; smx_datapath:u_dp|x[5]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.013      ; 15.905     ;
+; -0.467 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|x[17] ; clk          ; clk         ; 15.385       ; 0.009      ; 15.899     ;
+; -0.465 ; smx_datapath:u_dp|x[8]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.013      ; 15.901     ;
+; -0.464 ; smx_datapath:u_dp|x[4]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.006      ; 15.893     ;
+; -0.462 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; 0.010      ; 15.895     ;
+; -0.417 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.014      ; 15.854     ;
+; -0.388 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; 0.010      ; 15.821     ;
+; -0.387 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.014      ; 15.824     ;
+; -0.377 ; smx_datapath:u_dp|x[15] ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.005      ; 15.805     ;
+; -0.375 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.014      ; 15.812     ;
+; -0.347 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|x[17] ; clk          ; clk         ; 15.385       ; 0.009      ; 15.779     ;
+; -0.342 ; smx_datapath:u_dp|y[15] ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; -0.005     ; 15.760     ;
+; -0.331 ; smx_datapath:u_dp|x[3]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.006      ; 15.760     ;
+; -0.330 ; smx_datapath:u_dp|x[2]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; -0.001     ; 15.752     ;
+; -0.322 ; smx_datapath:u_dp|y[15] ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; -0.005     ; 15.740     ;
+; -0.280 ; smx_datapath:u_dp|y[4]  ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.012      ; 15.715     ;
+; -0.275 ; smx_datapath:u_dp|y[9]  ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.002      ; 15.700     ;
+; -0.273 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|x[17] ; clk          ; clk         ; 15.385       ; 0.009      ; 15.705     ;
+; -0.260 ; smx_datapath:u_dp|y[4]  ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.012      ; 15.695     ;
+; -0.255 ; smx_datapath:u_dp|y[9]  ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.002      ; 15.680     ;
+; -0.255 ; smx_datapath:u_dp|x[10] ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.013      ; 15.691     ;
+; -0.242 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.014      ; 15.679     ;
+; -0.236 ; smx_datapath:u_dp|x[5]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.012      ; 15.671     ;
+; -0.232 ; smx_datapath:u_dp|x[8]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.012      ; 15.667     ;
+; -0.231 ; smx_datapath:u_dp|x[4]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.005      ; 15.659     ;
+; -0.177 ; smx_datapath:u_dp|x[12] ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.012      ; 15.612     ;
+; -0.167 ; smx_datapath:u_dp|x[11] ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.013      ; 15.603     ;
+; -0.151 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.014      ; 15.588     ;
+; -0.145 ; smx_datapath:u_dp|x[14] ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.013      ; 15.581     ;
+; -0.144 ; smx_datapath:u_dp|x[15] ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.004      ; 15.571     ;
+; -0.139 ; smx_datapath:u_dp|x[9]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.013      ; 15.575     ;
+; -0.137 ; smx_datapath:u_dp|x[13] ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; -0.002     ; 15.558     ;
+; -0.135 ; smx_datapath:u_dp|y[8]  ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.001      ; 15.559     ;
+; -0.115 ; smx_datapath:u_dp|y[8]  ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.001      ; 15.539     ;
+; -0.098 ; smx_datapath:u_dp|y[10] ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.001      ; 15.522     ;
+; -0.098 ; smx_datapath:u_dp|x[3]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.005      ; 15.526     ;
+; -0.097 ; smx_datapath:u_dp|x[2]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; -0.002     ; 15.518     ;
+; -0.078 ; smx_datapath:u_dp|y[10] ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.001      ; 15.502     ;
+; -0.072 ; smx_datapath:u_dp|y[12] ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; -0.002     ; 15.493     ;
+; -0.052 ; smx_datapath:u_dp|y[12] ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; -0.002     ; 15.473     ;
+; -0.029 ; smx_datapath:u_dp|y[13] ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; -0.002     ; 15.450     ;
+; -0.026 ; smx_datapath:u_dp|x[16] ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; -0.002     ; 15.447     ;
+; -0.022 ; smx_datapath:u_dp|x[10] ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.014      ; 15.459     ;
+; -0.009 ; smx_datapath:u_dp|y[13] ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; -0.002     ; 15.430     ;
+; 0.000  ; smx_datapath:u_dp|y[11] ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.002      ; 15.425     ;
+; 0.011  ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.014      ; 15.426     ;
+; 0.020  ; smx_datapath:u_dp|y[11] ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.002      ; 15.405     ;
+; 0.056  ; smx_datapath:u_dp|x[12] ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.013      ; 15.380     ;
+; 0.066  ; smx_datapath:u_dp|x[11] ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.014      ; 15.371     ;
+; 0.068  ; smx_datapath:u_dp|y[15] ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; -0.005     ; 15.350     ;
+; 0.088  ; smx_datapath:u_dp|x[14] ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.014      ; 15.349     ;
+; 0.094  ; smx_datapath:u_dp|x[9]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.014      ; 15.343     ;
+; 0.119  ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|x[16] ; clk          ; clk         ; 15.385       ; 0.016      ; 15.320     ;
+; 0.130  ; smx_datapath:u_dp|y[4]  ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; 0.012      ; 15.305     ;
+; 0.135  ; smx_datapath:u_dp|y[9]  ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; 0.002      ; 15.290     ;
+; 0.138  ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|y[16] ; clk          ; clk         ; 15.385       ; 0.014      ; 15.299     ;
+; 0.151  ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|y[15] ; clk          ; clk         ; 15.385       ; 0.015      ; 15.287     ;
+; 0.162  ; smx_datapath:u_dp|x[5]  ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.012      ; 15.273     ;
+; 0.166  ; smx_datapath:u_dp|x[8]  ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.012      ; 15.269     ;
+; 0.167  ; smx_datapath:u_dp|x[4]  ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.005      ; 15.261     ;
+; 0.180  ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|y[16] ; clk          ; clk         ; 15.385       ; 0.014      ; 15.257     ;
+; 0.183  ; smx_datapath:u_dp|y[15] ; smx_datapath:u_dp|x[17] ; clk          ; clk         ; 15.385       ; -0.006     ; 15.234     ;
++--------+-------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'clk'                                                                                                                  ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                   ; To Node                     ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; 0.445 ; smx_input:u_in|cnt[0]       ; smx_input:u_in|cnt[0]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_input:u_in|cnt[1]       ; smx_input:u_in|cnt[1]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_input:u_in|cnt[2]       ; smx_input:u_in|cnt[2]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_input:u_in|cnt[3]       ; smx_input:u_in|cnt[3]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|k[0]     ; smx_display:u_disp|k[0]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|k[1]     ; smx_display:u_disp|k[1]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|k[2]     ; smx_display:u_disp|k[2]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|k[3]     ; smx_display:u_disp|k[3]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|j[1]      ; smx_datapath:u_dp|j[1]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|j[2]      ; smx_datapath:u_dp|j[2]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|j[3]      ; smx_datapath:u_dp|j[3]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|r[1]      ; smx_datapath:u_dp|r[1]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|r[2]      ; smx_datapath:u_dp|r[2]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|r[3]      ; smx_datapath:u_dp|r[3]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|r[5]      ; smx_datapath:u_dp|r[5]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|r[6]      ; smx_datapath:u_dp|r[6]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|r[7]      ; smx_datapath:u_dp|r[7]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|r[8]      ; smx_datapath:u_dp|r[8]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|r[10]     ; smx_datapath:u_dp|r[10]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|r[11]     ; smx_datapath:u_dp|r[11]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|r[13]     ; smx_datapath:u_dp|r[13]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|r[14]     ; smx_datapath:u_dp|r[14]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|r[16]     ; smx_datapath:u_dp|r[16]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|r[19]     ; smx_datapath:u_dp|r[19]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|r[20]     ; smx_datapath:u_dp|r[20]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|q[0]      ; smx_datapath:u_dp|q[0]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|q[2]      ; smx_datapath:u_dp|q[2]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|q[4]      ; smx_datapath:u_dp|q[4]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|q[3]      ; smx_datapath:u_dp|q[3]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_fsm:u_fsm|st.S_HSET     ; smx_fsm:u_fsm|st.S_HSET     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_fsm:u_fsm|st.S_ITER     ; smx_fsm:u_fsm|st.S_ITER     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_fsm:u_fsm|st.S_INIT     ; smx_fsm:u_fsm|st.S_INIT     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_fsm:u_fsm|st.S_DONE     ; smx_fsm:u_fsm|st.S_DONE     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_fsm:u_fsm|st.S_ACC      ; smx_fsm:u_fsm|st.S_ACC      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|j[0]      ; smx_datapath:u_dp|j[0]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[17]     ; smx_datapath:u_dp|s[17]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[16]     ; smx_datapath:u_dp|s[16]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[15]     ; smx_datapath:u_dp|s[15]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[14]     ; smx_datapath:u_dp|s[14]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[12]     ; smx_datapath:u_dp|s[12]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[11]     ; smx_datapath:u_dp|s[11]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[8]      ; smx_datapath:u_dp|s[8]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[7]      ; smx_datapath:u_dp|s[7]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[6]      ; smx_datapath:u_dp|s[6]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[5]      ; smx_datapath:u_dp|s[5]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[0]      ; smx_datapath:u_dp|s[0]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[1]      ; smx_datapath:u_dp|s[1]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[2]      ; smx_datapath:u_dp|s[2]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[3]      ; smx_datapath:u_dp|s[3]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[9]      ; smx_datapath:u_dp|s[9]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[13]     ; smx_datapath:u_dp|s[13]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[4]      ; smx_datapath:u_dp|s[4]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[10]     ; smx_datapath:u_dp|s[10]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|e[20]     ; smx_datapath:u_dp|e[20]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[19]     ; smx_datapath:u_dp|s[19]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|s[18]     ; smx_datapath:u_dp|s[18]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_datapath:u_dp|z[0]      ; smx_datapath:u_dp|z[0]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|sreg[17] ; smx_display:u_disp|sreg[17] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|sreg[16] ; smx_display:u_disp|sreg[16] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|sreg[15] ; smx_display:u_disp|sreg[15] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|sreg[21] ; smx_display:u_disp|sreg[21] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|sreg[20] ; smx_display:u_disp|sreg[20] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|sreg[19] ; smx_display:u_disp|sreg[19] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|sreg[25] ; smx_display:u_disp|sreg[25] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|sreg[24] ; smx_display:u_disp|sreg[24] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|sreg[23] ; smx_display:u_disp|sreg[23] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|sreg[29] ; smx_display:u_disp|sreg[29] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|sreg[28] ; smx_display:u_disp|sreg[28] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; smx_display:u_disp|sreg[27] ; smx_display:u_disp|sreg[27] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.612 ; smx_display:u_disp|sreg[10] ; smx_display:u_disp|sreg[11] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.898      ;
+; 0.621 ; smx_display:u_disp|sreg[11] ; smx_display:u_disp|sreg[12] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.907      ;
+; 0.635 ; smx_display:u_disp|sreg[17] ; smx_display:u_disp|sreg[16] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.921      ;
+; 0.648 ; smx_datapath:u_dp|e[6]      ; smx_datapath:u_dp|s[6]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.934      ;
+; 0.648 ; smx_display:u_disp|sreg[14] ; smx_display:u_disp|sreg[17] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.934      ;
+; 0.649 ; smx_datapath:u_dp|e[6]      ; smx_datapath:u_dp|e[5]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.935      ;
+; 0.650 ; smx_display:u_disp|sreg[14] ; smx_display:u_disp|sreg[18] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.936      ;
+; 0.650 ; smx_display:u_disp|sreg[14] ; smx_display:u_disp|sreg[15] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.936      ;
+; 0.651 ; smx_fsm:u_fsm|st.S_ITER     ; smx_datapath:u_dp|z[5]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.937      ;
+; 0.663 ; smx_fsm:u_fsm|st.S_ACC      ; smx_datapath:u_dp|j[0]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.949      ;
+; 0.665 ; smx_datapath:u_dp|e[1]      ; smx_datapath:u_dp|s[1]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.951      ;
+; 0.667 ; smx_datapath:u_dp|e[2]      ; smx_datapath:u_dp|s[2]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.953      ;
+; 0.667 ; smx_datapath:u_dp|e[3]      ; smx_datapath:u_dp|s[3]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.953      ;
+; 0.679 ; smx_datapath:u_dp|j[0]      ; smx_fsm:u_fsm|st.S_DSET     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.965      ;
+; 0.681 ; smx_datapath:u_dp|r[2]      ; smx_datapath:u_dp|r[3]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.967      ;
+; 0.682 ; smx_datapath:u_dp|r[1]      ; smx_datapath:u_dp|r[2]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.968      ;
+; 0.708 ; smx_input:u_in|cnt[0]       ; smx_input:u_in|cnt[1]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.994      ;
+; 0.709 ; smx_input:u_in|cnt[0]       ; smx_input:u_in|cnt[2]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.995      ;
+; 0.719 ; smx_display:u_disp|sreg[20] ; smx_display:u_disp|sreg[19] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.005      ;
+; 0.720 ; smx_display:u_disp|sreg[19] ; smx_display:u_disp|sreg[20] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.006      ;
+; 0.728 ; smx_display:u_disp|sreg[19] ; smx_display:u_disp|sreg[22] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.014      ;
+; 0.728 ; smx_display:u_disp|sreg[19] ; smx_display:u_disp|sreg[21] ; clk          ; clk         ; 0.000        ; 0.000      ; 1.014      ;
+; 0.763 ; smx_input:u_in|s0           ; smx_input:u_in|s1           ; clk          ; clk         ; 0.000        ; 0.000      ; 1.049      ;
+; 0.767 ; smx_display:u_disp|sreg[6]  ; smx_display:u_disp|sreg[7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.053      ;
+; 0.768 ; smx_display:u_disp|sreg[8]  ; smx_display:u_disp|sreg[9]  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.054      ;
+; 0.770 ; smx_display:u_disp|sreg[3]  ; smx_display:u_disp|sreg[4]  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.056      ;
+; 0.771 ; smx_display:u_disp|sreg[2]  ; smx_display:u_disp|sreg[3]  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.057      ;
+; 0.771 ; smx_display:u_disp|sreg[5]  ; smx_display:u_disp|sreg[6]  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.057      ;
+; 0.771 ; smx_display:u_disp|sreg[7]  ; smx_display:u_disp|sreg[8]  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.057      ;
+; 0.778 ; smx_datapath:u_dp|s[16]     ; smx_datapath:u_dp|x[16]     ; clk          ; clk         ; 0.000        ; 0.000      ; 1.064      ;
+; 0.779 ; smx_datapath:u_dp|e[9]      ; smx_datapath:u_dp|e0[9]     ; clk          ; clk         ; 0.000        ; 0.000      ; 1.065      ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'clk'                                                                    ;
++-------+--------------+----------------+------------------+-------+------------+--------------------------+
+; Slack ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                   ;
++-------+--------------+----------------+------------------+-------+------------+--------------------------+
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[0]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[10] ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[11] ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[12] ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[13] ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[14] ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[15] ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[16] ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[17] ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[18] ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[19] ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[1]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[20] ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[2]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[3]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[4]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[5]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[6]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[7]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[8]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[9]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[0]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[10]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[11]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[12]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[13]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[14]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[15]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[16]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[17]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[18]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[19]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[1]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[20]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[2]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[3]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[4]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[5]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[6]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[7]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[8]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[9]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|i[0]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|i[1]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|i[2]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|i[3]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|j[0]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|j[1]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|j[2]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|j[3]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|m      ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[0]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[10]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[11]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[12]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[13]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[1]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[2]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[3]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[4]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[5]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[6]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[7]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[8]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[9]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|q[0]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|q[1]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|q[2]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|q[3]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|q[4]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[10]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[11]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[12]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[13]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[14]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[15]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[16]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[17]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[18]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[19]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[1]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[20]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[2]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[3]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[4]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[5]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[6]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[7]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[8]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[9]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[0]   ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[10]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[11]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[12]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[13]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[14]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[15]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[16]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[17]  ;
+; 6.581 ; 7.692        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[18]  ;
++-------+--------------+----------------+------------------+-------+------------+--------------------------+
+
+
++-------------------------------------------------------------------------+
+; Setup Times                                                             ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY[*]    ; clk        ; 3.907  ; 3.907  ; Rise       ; clk             ;
+;  KEY[1]   ; clk        ; 3.907  ; 3.907  ; Rise       ; clk             ;
+; SW[*]     ; clk        ; 11.944 ; 11.944 ; Rise       ; clk             ;
+;  SW[0]    ; clk        ; 10.732 ; 10.732 ; Rise       ; clk             ;
+;  SW[1]    ; clk        ; 11.016 ; 11.016 ; Rise       ; clk             ;
+;  SW[2]    ; clk        ; 11.944 ; 11.944 ; Rise       ; clk             ;
+;  SW[3]    ; clk        ; 10.075 ; 10.075 ; Rise       ; clk             ;
+;  SW[4]    ; clk        ; 9.824  ; 9.824  ; Rise       ; clk             ;
+;  SW[5]    ; clk        ; 8.746  ; 8.746  ; Rise       ; clk             ;
+;  SW[6]    ; clk        ; 7.230  ; 7.230  ; Rise       ; clk             ;
+;  SW[7]    ; clk        ; 6.747  ; 6.747  ; Rise       ; clk             ;
+;  SW[8]    ; clk        ; 7.204  ; 7.204  ; Rise       ; clk             ;
+;  SW[9]    ; clk        ; 9.165  ; 9.165  ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY[*]    ; clk        ; -3.659 ; -3.659 ; Rise       ; clk             ;
+;  KEY[1]   ; clk        ; -3.659 ; -3.659 ; Rise       ; clk             ;
+; SW[*]     ; clk        ; -3.612 ; -3.612 ; Rise       ; clk             ;
+;  SW[0]    ; clk        ; -3.880 ; -3.880 ; Rise       ; clk             ;
+;  SW[1]    ; clk        ; -3.991 ; -3.991 ; Rise       ; clk             ;
+;  SW[2]    ; clk        ; -4.374 ; -4.374 ; Rise       ; clk             ;
+;  SW[3]    ; clk        ; -3.757 ; -3.757 ; Rise       ; clk             ;
+;  SW[4]    ; clk        ; -4.058 ; -4.058 ; Rise       ; clk             ;
+;  SW[5]    ; clk        ; -3.702 ; -3.702 ; Rise       ; clk             ;
+;  SW[6]    ; clk        ; -3.825 ; -3.825 ; Rise       ; clk             ;
+;  SW[7]    ; clk        ; -3.906 ; -3.906 ; Rise       ; clk             ;
+;  SW[8]    ; clk        ; -3.612 ; -3.612 ; Rise       ; clk             ;
+;  SW[9]    ; clk        ; -3.844 ; -3.844 ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; HEX0[*]   ; clk        ; 8.032  ; 8.032  ; Rise       ; clk             ;
+;  HEX0[0]  ; clk        ; 7.885  ; 7.885  ; Rise       ; clk             ;
+;  HEX0[1]  ; clk        ; 7.650  ; 7.650  ; Rise       ; clk             ;
+;  HEX0[2]  ; clk        ; 7.711  ; 7.711  ; Rise       ; clk             ;
+;  HEX0[3]  ; clk        ; 8.011  ; 8.011  ; Rise       ; clk             ;
+;  HEX0[4]  ; clk        ; 7.875  ; 7.875  ; Rise       ; clk             ;
+;  HEX0[5]  ; clk        ; 7.693  ; 7.693  ; Rise       ; clk             ;
+;  HEX0[6]  ; clk        ; 8.032  ; 8.032  ; Rise       ; clk             ;
+; HEX1[*]   ; clk        ; 8.414  ; 8.414  ; Rise       ; clk             ;
+;  HEX1[0]  ; clk        ; 8.045  ; 8.045  ; Rise       ; clk             ;
+;  HEX1[1]  ; clk        ; 8.018  ; 8.018  ; Rise       ; clk             ;
+;  HEX1[2]  ; clk        ; 8.091  ; 8.091  ; Rise       ; clk             ;
+;  HEX1[3]  ; clk        ; 8.081  ; 8.081  ; Rise       ; clk             ;
+;  HEX1[4]  ; clk        ; 8.311  ; 8.311  ; Rise       ; clk             ;
+;  HEX1[5]  ; clk        ; 8.414  ; 8.414  ; Rise       ; clk             ;
+;  HEX1[6]  ; clk        ; 8.408  ; 8.408  ; Rise       ; clk             ;
+; HEX2[*]   ; clk        ; 8.440  ; 8.440  ; Rise       ; clk             ;
+;  HEX2[0]  ; clk        ; 8.440  ; 8.440  ; Rise       ; clk             ;
+;  HEX2[1]  ; clk        ; 8.046  ; 8.046  ; Rise       ; clk             ;
+;  HEX2[2]  ; clk        ; 8.284  ; 8.284  ; Rise       ; clk             ;
+;  HEX2[3]  ; clk        ; 8.407  ; 8.407  ; Rise       ; clk             ;
+;  HEX2[4]  ; clk        ; 8.063  ; 8.063  ; Rise       ; clk             ;
+;  HEX2[5]  ; clk        ; 8.077  ; 8.077  ; Rise       ; clk             ;
+;  HEX2[6]  ; clk        ; 8.406  ; 8.406  ; Rise       ; clk             ;
+; HEX3[*]   ; clk        ; 11.011 ; 11.011 ; Rise       ; clk             ;
+;  HEX3[0]  ; clk        ; 10.412 ; 10.412 ; Rise       ; clk             ;
+;  HEX3[1]  ; clk        ; 10.702 ; 10.702 ; Rise       ; clk             ;
+;  HEX3[2]  ; clk        ; 10.995 ; 10.995 ; Rise       ; clk             ;
+;  HEX3[3]  ; clk        ; 11.011 ; 11.011 ; Rise       ; clk             ;
+;  HEX3[4]  ; clk        ; 9.214  ; 9.214  ; Rise       ; clk             ;
+;  HEX3[5]  ; clk        ; 10.454 ; 10.454 ; Rise       ; clk             ;
+;  HEX3[6]  ; clk        ; 9.638  ; 9.638  ; Rise       ; clk             ;
+; LEDG[*]   ; clk        ; 9.176  ; 9.176  ; Rise       ; clk             ;
+;  LEDG[0]  ; clk        ; 9.176  ; 9.176  ; Rise       ; clk             ;
+;  LEDG[1]  ; clk        ; 8.502  ; 8.502  ; Rise       ; clk             ;
+;  LEDG[2]  ; clk        ; 7.657  ; 7.657  ; Rise       ; clk             ;
+;  LEDG[4]  ; clk        ; 8.067  ; 8.067  ; Rise       ; clk             ;
+;  LEDG[5]  ; clk        ; 8.022  ; 8.022  ; Rise       ; clk             ;
+;  LEDG[6]  ; clk        ; 7.949  ; 7.949  ; Rise       ; clk             ;
+;  LEDG[7]  ; clk        ; 7.702  ; 7.702  ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; HEX0[*]   ; clk        ; 7.271 ; 7.271 ; Rise       ; clk             ;
+;  HEX0[0]  ; clk        ; 7.510 ; 7.510 ; Rise       ; clk             ;
+;  HEX0[1]  ; clk        ; 7.271 ; 7.271 ; Rise       ; clk             ;
+;  HEX0[2]  ; clk        ; 7.333 ; 7.333 ; Rise       ; clk             ;
+;  HEX0[3]  ; clk        ; 7.617 ; 7.617 ; Rise       ; clk             ;
+;  HEX0[4]  ; clk        ; 7.475 ; 7.475 ; Rise       ; clk             ;
+;  HEX0[5]  ; clk        ; 7.312 ; 7.312 ; Rise       ; clk             ;
+;  HEX0[6]  ; clk        ; 7.647 ; 7.647 ; Rise       ; clk             ;
+; HEX1[*]   ; clk        ; 7.072 ; 7.072 ; Rise       ; clk             ;
+;  HEX1[0]  ; clk        ; 7.118 ; 7.118 ; Rise       ; clk             ;
+;  HEX1[1]  ; clk        ; 7.072 ; 7.072 ; Rise       ; clk             ;
+;  HEX1[2]  ; clk        ; 7.144 ; 7.144 ; Rise       ; clk             ;
+;  HEX1[3]  ; clk        ; 7.148 ; 7.148 ; Rise       ; clk             ;
+;  HEX1[4]  ; clk        ; 7.364 ; 7.364 ; Rise       ; clk             ;
+;  HEX1[5]  ; clk        ; 7.468 ; 7.468 ; Rise       ; clk             ;
+;  HEX1[6]  ; clk        ; 7.474 ; 7.474 ; Rise       ; clk             ;
+; HEX2[*]   ; clk        ; 7.240 ; 7.240 ; Rise       ; clk             ;
+;  HEX2[0]  ; clk        ; 7.634 ; 7.634 ; Rise       ; clk             ;
+;  HEX2[1]  ; clk        ; 7.240 ; 7.240 ; Rise       ; clk             ;
+;  HEX2[2]  ; clk        ; 7.480 ; 7.480 ; Rise       ; clk             ;
+;  HEX2[3]  ; clk        ; 7.598 ; 7.598 ; Rise       ; clk             ;
+;  HEX2[4]  ; clk        ; 7.249 ; 7.249 ; Rise       ; clk             ;
+;  HEX2[5]  ; clk        ; 7.268 ; 7.268 ; Rise       ; clk             ;
+;  HEX2[6]  ; clk        ; 7.596 ; 7.596 ; Rise       ; clk             ;
+; HEX3[*]   ; clk        ; 7.950 ; 7.950 ; Rise       ; clk             ;
+;  HEX3[0]  ; clk        ; 8.618 ; 8.618 ; Rise       ; clk             ;
+;  HEX3[1]  ; clk        ; 7.950 ; 7.950 ; Rise       ; clk             ;
+;  HEX3[2]  ; clk        ; 8.470 ; 8.470 ; Rise       ; clk             ;
+;  HEX3[3]  ; clk        ; 8.203 ; 8.203 ; Rise       ; clk             ;
+;  HEX3[4]  ; clk        ; 8.882 ; 8.882 ; Rise       ; clk             ;
+;  HEX3[5]  ; clk        ; 8.327 ; 8.327 ; Rise       ; clk             ;
+;  HEX3[6]  ; clk        ; 8.327 ; 8.327 ; Rise       ; clk             ;
+; LEDG[*]   ; clk        ; 7.657 ; 7.657 ; Rise       ; clk             ;
+;  LEDG[0]  ; clk        ; 8.855 ; 8.855 ; Rise       ; clk             ;
+;  LEDG[1]  ; clk        ; 8.400 ; 8.400 ; Rise       ; clk             ;
+;  LEDG[2]  ; clk        ; 7.657 ; 7.657 ; Rise       ; clk             ;
+;  LEDG[4]  ; clk        ; 8.067 ; 8.067 ; Rise       ; clk             ;
+;  LEDG[5]  ; clk        ; 8.022 ; 8.022 ; Rise       ; clk             ;
+;  LEDG[6]  ; clk        ; 7.949 ; 7.949 ; Rise       ; clk             ;
+;  LEDG[7]  ; clk        ; 7.702 ; 7.702 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++----------------------------------------------------+
+; Propagation Delay                                  ;
++------------+-------------+-------+----+----+-------+
+; Input Port ; Output Port ; RR    ; RF ; FR ; FF    ;
++------------+-------------+-------+----+----+-------+
+; SW[0]      ; LEDR[0]     ; 9.321 ;    ;    ; 9.321 ;
+; SW[1]      ; LEDR[1]     ; 9.487 ;    ;    ; 9.487 ;
+; SW[2]      ; LEDR[2]     ; 9.380 ;    ;    ; 9.380 ;
+; SW[3]      ; LEDR[3]     ; 9.446 ;    ;    ; 9.446 ;
+; SW[4]      ; LEDR[4]     ; 9.339 ;    ;    ; 9.339 ;
+; SW[5]      ; LEDR[5]     ; 9.527 ;    ;    ; 9.527 ;
+; SW[6]      ; LEDR[6]     ; 9.596 ;    ;    ; 9.596 ;
+; SW[7]      ; LEDR[7]     ; 9.391 ;    ;    ; 9.391 ;
+; SW[8]      ; LEDR[8]     ; 8.512 ;    ;    ; 8.512 ;
+; SW[9]      ; LEDR[9]     ; 9.900 ;    ;    ; 9.900 ;
++------------+-------------+-------+----+----+-------+
+
+
++----------------------------------------------------+
+; Minimum Propagation Delay                          ;
++------------+-------------+-------+----+----+-------+
+; Input Port ; Output Port ; RR    ; RF ; FR ; FF    ;
++------------+-------------+-------+----+----+-------+
+; SW[0]      ; LEDR[0]     ; 9.321 ;    ;    ; 9.321 ;
+; SW[1]      ; LEDR[1]     ; 9.487 ;    ;    ; 9.487 ;
+; SW[2]      ; LEDR[2]     ; 9.380 ;    ;    ; 9.380 ;
+; SW[3]      ; LEDR[3]     ; 9.446 ;    ;    ; 9.446 ;
+; SW[4]      ; LEDR[4]     ; 9.339 ;    ;    ; 9.339 ;
+; SW[5]      ; LEDR[5]     ; 9.527 ;    ;    ; 9.527 ;
+; SW[6]      ; LEDR[6]     ; 9.596 ;    ;    ; 9.596 ;
+; SW[7]      ; LEDR[7]     ; 9.391 ;    ;    ; 9.391 ;
+; SW[8]      ; LEDR[8]     ; 8.512 ;    ;    ; 8.512 ;
+; SW[9]      ; LEDR[9]     ; 9.900 ;    ;    ; 9.900 ;
++------------+-------------+-------+----+----+-------+
+
+
++-------------------------------+
+; Fast Model Setup Summary      ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 9.401 ; 0.000         ;
++-------+-------+---------------+
+
+
++-------------------------------+
+; Fast Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 0.215 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++-------+-------+------------------------+
+; Clock ; Slack ; End Point TNS          ;
++-------+-------+------------------------+
+; clk   ; 6.692 ; 0.000                  ;
++-------+-------+------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'clk'                                                                                                         ;
++-------+-------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node               ; To Node                 ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+; 9.401 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.010      ; 6.026      ;
+; 9.448 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.976      ;
+; 9.464 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.960      ;
+; 9.469 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.958      ;
+; 9.470 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.957      ;
+; 9.487 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.011      ; 5.941      ;
+; 9.493 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.934      ;
+; 9.500 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.924      ;
+; 9.516 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.908      ;
+; 9.536 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.888      ;
+; 9.552 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.872      ;
+; 9.555 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.011      ; 5.873      ;
+; 9.556 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.011      ; 5.872      ;
+; 9.558 ; smx_datapath:u_dp|x[13] ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; -0.002     ; 5.857      ;
+; 9.559 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.868      ;
+; 9.563 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.864      ;
+; 9.568 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.856      ;
+; 9.579 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.011      ; 5.849      ;
+; 9.584 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.840      ;
+; 9.600 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.824      ;
+; 9.601 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.823      ;
+; 9.616 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.808      ;
+; 9.625 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|x[17] ; clk          ; clk         ; 15.385       ; 0.006      ; 5.798      ;
+; 9.631 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.796      ;
+; 9.632 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.795      ;
+; 9.644 ; smx_datapath:u_dp|x[13] ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; -0.001     ; 5.772      ;
+; 9.645 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.011      ; 5.783      ;
+; 9.653 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.771      ;
+; 9.655 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.772      ;
+; 9.656 ; smx_datapath:u_dp|x[5]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.008      ; 5.769      ;
+; 9.657 ; smx_datapath:u_dp|x[4]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.004      ; 5.764      ;
+; 9.670 ; smx_datapath:u_dp|x[8]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.008      ; 5.755      ;
+; 9.677 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|x[17] ; clk          ; clk         ; 15.385       ; 0.006      ; 5.746      ;
+; 9.689 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.735      ;
+; 9.691 ; smx_datapath:u_dp|x[15] ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.003      ; 5.729      ;
+; 9.701 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.726      ;
+; 9.705 ; smx_datapath:u_dp|x[2]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; -0.002     ; 5.710      ;
+; 9.713 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|x[17] ; clk          ; clk         ; 15.385       ; 0.006      ; 5.710      ;
+; 9.720 ; smx_datapath:u_dp|x[13] ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; -0.002     ; 5.695      ;
+; 9.721 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.706      ;
+; 9.721 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.703      ;
+; 9.725 ; smx_datapath:u_dp|x[3]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.004      ; 5.696      ;
+; 9.742 ; smx_datapath:u_dp|x[5]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.009      ; 5.684      ;
+; 9.743 ; smx_datapath:u_dp|x[4]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.005      ; 5.679      ;
+; 9.745 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|x[17] ; clk          ; clk         ; 15.385       ; 0.006      ; 5.678      ;
+; 9.753 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; 0.007      ; 5.671      ;
+; 9.756 ; smx_datapath:u_dp|x[8]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.009      ; 5.670      ;
+; 9.769 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.658      ;
+; 9.770 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.657      ;
+; 9.777 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|x[17] ; clk          ; clk         ; 15.385       ; 0.006      ; 5.646      ;
+; 9.777 ; smx_datapath:u_dp|x[15] ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.004      ; 5.644      ;
+; 9.788 ; smx_datapath:u_dp|y[15] ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; -0.004     ; 5.625      ;
+; 9.791 ; smx_datapath:u_dp|x[2]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; -0.001     ; 5.625      ;
+; 9.793 ; smx_datapath:u_dp|i[2]  ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.634      ;
+; 9.800 ; smx_datapath:u_dp|y[9]  ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.002      ; 5.619      ;
+; 9.804 ; smx_datapath:u_dp|y[15] ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; -0.004     ; 5.609      ;
+; 9.811 ; smx_datapath:u_dp|x[3]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.005      ; 5.611      ;
+; 9.816 ; smx_datapath:u_dp|y[9]  ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.002      ; 5.603      ;
+; 9.818 ; smx_datapath:u_dp|x[5]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.008      ; 5.607      ;
+; 9.819 ; smx_datapath:u_dp|x[4]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.004      ; 5.602      ;
+; 9.832 ; smx_datapath:u_dp|x[8]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.008      ; 5.593      ;
+; 9.839 ; smx_datapath:u_dp|x[10] ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.588      ;
+; 9.840 ; smx_datapath:u_dp|y[4]  ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.009      ; 5.586      ;
+; 9.853 ; smx_datapath:u_dp|x[15] ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.003      ; 5.567      ;
+; 9.856 ; smx_datapath:u_dp|y[4]  ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.009      ; 5.570      ;
+; 9.858 ; smx_datapath:u_dp|x[11] ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.569      ;
+; 9.858 ; smx_datapath:u_dp|x[13] ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; -0.002     ; 5.557      ;
+; 9.859 ; smx_datapath:u_dp|y[8]  ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.001      ; 5.559      ;
+; 9.859 ; smx_datapath:u_dp|i[0]  ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.568      ;
+; 9.861 ; smx_datapath:u_dp|y[12] ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; -0.002     ; 5.554      ;
+; 9.862 ; smx_datapath:u_dp|y[10] ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.001      ; 5.556      ;
+; 9.867 ; smx_datapath:u_dp|x[2]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; -0.002     ; 5.548      ;
+; 9.870 ; smx_datapath:u_dp|x[12] ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.009      ; 5.556      ;
+; 9.875 ; smx_datapath:u_dp|y[8]  ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.001      ; 5.543      ;
+; 9.877 ; smx_datapath:u_dp|y[12] ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; -0.002     ; 5.538      ;
+; 9.877 ; smx_datapath:u_dp|x[9]  ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.550      ;
+; 9.878 ; smx_datapath:u_dp|y[10] ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.001      ; 5.540      ;
+; 9.878 ; smx_datapath:u_dp|y[13] ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; -0.002     ; 5.537      ;
+; 9.883 ; smx_datapath:u_dp|x[16] ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; -0.002     ; 5.532      ;
+; 9.887 ; smx_datapath:u_dp|x[3]  ; smx_datapath:u_dp|y[18] ; clk          ; clk         ; 15.385       ; 0.004      ; 5.534      ;
+; 9.894 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|y[15] ; clk          ; clk         ; 15.385       ; 0.011      ; 5.534      ;
+; 9.894 ; smx_datapath:u_dp|y[13] ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; -0.002     ; 5.521      ;
+; 9.894 ; smx_datapath:u_dp|x[14] ; smx_datapath:u_dp|y[20] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.533      ;
+; 9.896 ; smx_datapath:u_dp|y[11] ; smx_datapath:u_dp|x[19] ; clk          ; clk         ; 15.385       ; 0.002      ; 5.523      ;
+; 9.901 ; smx_datapath:u_dp|i[3]  ; smx_datapath:u_dp|y[16] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.526      ;
+; 9.912 ; smx_datapath:u_dp|y[11] ; smx_datapath:u_dp|x[20] ; clk          ; clk         ; 15.385       ; 0.002      ; 5.507      ;
+; 9.925 ; smx_datapath:u_dp|x[10] ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.011      ; 5.503      ;
+; 9.941 ; smx_datapath:u_dp|y[15] ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; -0.004     ; 5.472      ;
+; 9.944 ; smx_datapath:u_dp|x[11] ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.011      ; 5.484      ;
+; 9.947 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|x[16] ; clk          ; clk         ; 15.385       ; 0.012      ; 5.482      ;
+; 9.953 ; smx_datapath:u_dp|y[9]  ; smx_datapath:u_dp|x[18] ; clk          ; clk         ; 15.385       ; 0.002      ; 5.466      ;
+; 9.956 ; smx_datapath:u_dp|x[5]  ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.008      ; 5.469      ;
+; 9.956 ; smx_datapath:u_dp|x[12] ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.471      ;
+; 9.957 ; smx_datapath:u_dp|x[4]  ; smx_datapath:u_dp|y[17] ; clk          ; clk         ; 15.385       ; 0.004      ; 5.464      ;
+; 9.962 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|y[15] ; clk          ; clk         ; 15.385       ; 0.011      ; 5.466      ;
+; 9.963 ; smx_datapath:u_dp|x[9]  ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; 0.011      ; 5.465      ;
+; 9.963 ; smx_datapath:u_dp|i[1]  ; smx_datapath:u_dp|y[15] ; clk          ; clk         ; 15.385       ; 0.011      ; 5.465      ;
+; 9.965 ; smx_datapath:u_dp|y[15] ; smx_datapath:u_dp|x[17] ; clk          ; clk         ; 15.385       ; -0.005     ; 5.447      ;
+; 9.969 ; smx_datapath:u_dp|x[16] ; smx_datapath:u_dp|y[19] ; clk          ; clk         ; 15.385       ; -0.001     ; 5.447      ;
+; 9.969 ; smx_datapath:u_dp|m     ; smx_datapath:u_dp|y[16] ; clk          ; clk         ; 15.385       ; 0.010      ; 5.458      ;
++-------+-------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'clk'                                                                                                                  ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                   ; To Node                     ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; 0.215 ; smx_input:u_in|cnt[0]       ; smx_input:u_in|cnt[0]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_input:u_in|cnt[1]       ; smx_input:u_in|cnt[1]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_input:u_in|cnt[2]       ; smx_input:u_in|cnt[2]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_input:u_in|cnt[3]       ; smx_input:u_in|cnt[3]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|k[0]     ; smx_display:u_disp|k[0]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|k[1]     ; smx_display:u_disp|k[1]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|k[2]     ; smx_display:u_disp|k[2]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|k[3]     ; smx_display:u_disp|k[3]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|j[1]      ; smx_datapath:u_dp|j[1]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|j[2]      ; smx_datapath:u_dp|j[2]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|j[3]      ; smx_datapath:u_dp|j[3]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|r[1]      ; smx_datapath:u_dp|r[1]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|r[2]      ; smx_datapath:u_dp|r[2]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|r[3]      ; smx_datapath:u_dp|r[3]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|r[5]      ; smx_datapath:u_dp|r[5]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|r[6]      ; smx_datapath:u_dp|r[6]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|r[7]      ; smx_datapath:u_dp|r[7]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|r[8]      ; smx_datapath:u_dp|r[8]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|r[10]     ; smx_datapath:u_dp|r[10]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|r[11]     ; smx_datapath:u_dp|r[11]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|r[13]     ; smx_datapath:u_dp|r[13]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|r[14]     ; smx_datapath:u_dp|r[14]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|r[16]     ; smx_datapath:u_dp|r[16]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|r[19]     ; smx_datapath:u_dp|r[19]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|r[20]     ; smx_datapath:u_dp|r[20]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|q[0]      ; smx_datapath:u_dp|q[0]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|q[2]      ; smx_datapath:u_dp|q[2]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|q[4]      ; smx_datapath:u_dp|q[4]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|q[3]      ; smx_datapath:u_dp|q[3]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_fsm:u_fsm|st.S_HSET     ; smx_fsm:u_fsm|st.S_HSET     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_fsm:u_fsm|st.S_ITER     ; smx_fsm:u_fsm|st.S_ITER     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_fsm:u_fsm|st.S_INIT     ; smx_fsm:u_fsm|st.S_INIT     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_fsm:u_fsm|st.S_DONE     ; smx_fsm:u_fsm|st.S_DONE     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_fsm:u_fsm|st.S_ACC      ; smx_fsm:u_fsm|st.S_ACC      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|j[0]      ; smx_datapath:u_dp|j[0]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[17]     ; smx_datapath:u_dp|s[17]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[16]     ; smx_datapath:u_dp|s[16]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[15]     ; smx_datapath:u_dp|s[15]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[14]     ; smx_datapath:u_dp|s[14]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[12]     ; smx_datapath:u_dp|s[12]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[11]     ; smx_datapath:u_dp|s[11]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[8]      ; smx_datapath:u_dp|s[8]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[7]      ; smx_datapath:u_dp|s[7]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[6]      ; smx_datapath:u_dp|s[6]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[5]      ; smx_datapath:u_dp|s[5]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[0]      ; smx_datapath:u_dp|s[0]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[1]      ; smx_datapath:u_dp|s[1]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[2]      ; smx_datapath:u_dp|s[2]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[3]      ; smx_datapath:u_dp|s[3]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[9]      ; smx_datapath:u_dp|s[9]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[13]     ; smx_datapath:u_dp|s[13]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[4]      ; smx_datapath:u_dp|s[4]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[10]     ; smx_datapath:u_dp|s[10]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|e[20]     ; smx_datapath:u_dp|e[20]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[19]     ; smx_datapath:u_dp|s[19]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|s[18]     ; smx_datapath:u_dp|s[18]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_datapath:u_dp|z[0]      ; smx_datapath:u_dp|z[0]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|sreg[17] ; smx_display:u_disp|sreg[17] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|sreg[16] ; smx_display:u_disp|sreg[16] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|sreg[15] ; smx_display:u_disp|sreg[15] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|sreg[21] ; smx_display:u_disp|sreg[21] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|sreg[20] ; smx_display:u_disp|sreg[20] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|sreg[19] ; smx_display:u_disp|sreg[19] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|sreg[25] ; smx_display:u_disp|sreg[25] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|sreg[24] ; smx_display:u_disp|sreg[24] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|sreg[23] ; smx_display:u_disp|sreg[23] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|sreg[29] ; smx_display:u_disp|sreg[29] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|sreg[28] ; smx_display:u_disp|sreg[28] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; smx_display:u_disp|sreg[27] ; smx_display:u_disp|sreg[27] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.236 ; smx_display:u_disp|sreg[10] ; smx_display:u_disp|sreg[11] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.388      ;
+; 0.241 ; smx_display:u_disp|sreg[11] ; smx_display:u_disp|sreg[12] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.393      ;
+; 0.246 ; smx_display:u_disp|sreg[17] ; smx_display:u_disp|sreg[16] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.398      ;
+; 0.253 ; smx_datapath:u_dp|e[6]      ; smx_datapath:u_dp|s[6]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.405      ;
+; 0.254 ; smx_datapath:u_dp|e[6]      ; smx_datapath:u_dp|e[5]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.406      ;
+; 0.255 ; smx_display:u_disp|sreg[14] ; smx_display:u_disp|sreg[17] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.407      ;
+; 0.256 ; smx_fsm:u_fsm|st.S_ITER     ; smx_datapath:u_dp|z[5]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.408      ;
+; 0.256 ; smx_display:u_disp|sreg[14] ; smx_display:u_disp|sreg[18] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.408      ;
+; 0.256 ; smx_display:u_disp|sreg[14] ; smx_display:u_disp|sreg[15] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.408      ;
+; 0.260 ; smx_fsm:u_fsm|st.S_ACC      ; smx_datapath:u_dp|j[0]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.412      ;
+; 0.261 ; smx_datapath:u_dp|e[1]      ; smx_datapath:u_dp|s[1]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.413      ;
+; 0.263 ; smx_datapath:u_dp|e[2]      ; smx_datapath:u_dp|s[2]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.415      ;
+; 0.263 ; smx_datapath:u_dp|e[3]      ; smx_datapath:u_dp|s[3]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.415      ;
+; 0.270 ; smx_datapath:u_dp|j[0]      ; smx_fsm:u_fsm|st.S_DSET     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.422      ;
+; 0.273 ; smx_datapath:u_dp|r[1]      ; smx_datapath:u_dp|r[2]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.425      ;
+; 0.274 ; smx_datapath:u_dp|r[2]      ; smx_datapath:u_dp|r[3]      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.426      ;
+; 0.285 ; smx_input:u_in|cnt[0]       ; smx_input:u_in|cnt[1]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.437      ;
+; 0.286 ; smx_input:u_in|cnt[0]       ; smx_input:u_in|cnt[2]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.438      ;
+; 0.293 ; smx_datapath:u_dp|s[16]     ; smx_datapath:u_dp|x[16]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.445      ;
+; 0.295 ; smx_display:u_disp|sreg[20] ; smx_display:u_disp|sreg[19] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.447      ;
+; 0.296 ; smx_display:u_disp|sreg[19] ; smx_display:u_disp|sreg[20] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.448      ;
+; 0.298 ; smx_datapath:u_dp|e[12]     ; smx_datapath:u_dp|e[11]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.450      ;
+; 0.301 ; smx_datapath:u_dp|e[18]     ; smx_datapath:u_dp|e[17]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.453      ;
+; 0.303 ; smx_datapath:u_dp|e[17]     ; smx_datapath:u_dp|e[16]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.455      ;
+; 0.303 ; smx_datapath:u_dp|e[11]     ; smx_datapath:u_dp|e[10]     ; clk          ; clk         ; 0.000        ; 0.000      ; 0.455      ;
+; 0.303 ; smx_display:u_disp|sreg[19] ; smx_display:u_disp|sreg[22] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.455      ;
+; 0.303 ; smx_display:u_disp|sreg[19] ; smx_display:u_disp|sreg[21] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.455      ;
+; 0.323 ; smx_display:u_disp|sreg[21] ; smx_display:u_disp|sreg[22] ; clk          ; clk         ; 0.000        ; 0.000      ; 0.475      ;
+; 0.324 ; smx_input:u_in|s0           ; smx_input:u_in|s1           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.476      ;
+; 0.327 ; smx_display:u_disp|sreg[6]  ; smx_display:u_disp|sreg[7]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.479      ;
+; 0.327 ; smx_display:u_disp|sreg[8]  ; smx_display:u_disp|sreg[9]  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.479      ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'clk'                                                                    ;
++-------+--------------+----------------+------------------+-------+------------+--------------------------+
+; Slack ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                   ;
++-------+--------------+----------------+------------------+-------+------------+--------------------------+
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[0]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[10] ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[11] ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[12] ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[13] ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[14] ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[15] ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[16] ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[17] ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[18] ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[19] ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[1]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[20] ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[2]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[3]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[4]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[5]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[6]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[7]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[8]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e0[9]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[0]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[10]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[11]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[12]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[13]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[14]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[15]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[16]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[17]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[18]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[19]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[1]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[20]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[2]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[3]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[4]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[5]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[6]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[7]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[8]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|e[9]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|i[0]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|i[1]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|i[2]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|i[3]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|j[0]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|j[1]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|j[2]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|j[3]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|m      ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[0]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[10]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[11]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[12]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[13]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[1]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[2]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[3]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[4]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[5]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[6]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[7]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[8]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|p[9]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|q[0]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|q[1]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|q[2]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|q[3]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|q[4]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[10]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[11]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[12]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[13]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[14]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[15]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[16]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[17]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[18]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[19]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[1]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[20]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[2]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[3]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[4]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[5]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[6]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[7]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[8]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|r[9]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[0]   ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[10]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[11]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[12]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[13]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[14]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[15]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[16]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[17]  ;
+; 6.692 ; 7.692        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; smx_datapath:u_dp|s[18]  ;
++-------+--------------+----------------+------------------+-------+------------+--------------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; KEY[*]    ; clk        ; 1.783 ; 1.783 ; Rise       ; clk             ;
+;  KEY[1]   ; clk        ; 1.783 ; 1.783 ; Rise       ; clk             ;
+; SW[*]     ; clk        ; 4.834 ; 4.834 ; Rise       ; clk             ;
+;  SW[0]    ; clk        ; 4.342 ; 4.342 ; Rise       ; clk             ;
+;  SW[1]    ; clk        ; 4.400 ; 4.400 ; Rise       ; clk             ;
+;  SW[2]    ; clk        ; 4.834 ; 4.834 ; Rise       ; clk             ;
+;  SW[3]    ; clk        ; 4.080 ; 4.080 ; Rise       ; clk             ;
+;  SW[4]    ; clk        ; 4.019 ; 4.019 ; Rise       ; clk             ;
+;  SW[5]    ; clk        ; 3.663 ; 3.663 ; Rise       ; clk             ;
+;  SW[6]    ; clk        ; 3.088 ; 3.088 ; Rise       ; clk             ;
+;  SW[7]    ; clk        ; 2.906 ; 2.906 ; Rise       ; clk             ;
+;  SW[8]    ; clk        ; 3.094 ; 3.094 ; Rise       ; clk             ;
+;  SW[9]    ; clk        ; 3.734 ; 3.734 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY[*]    ; clk        ; -1.663 ; -1.663 ; Rise       ; clk             ;
+;  KEY[1]   ; clk        ; -1.663 ; -1.663 ; Rise       ; clk             ;
+; SW[*]     ; clk        ; -1.641 ; -1.641 ; Rise       ; clk             ;
+;  SW[0]    ; clk        ; -1.782 ; -1.782 ; Rise       ; clk             ;
+;  SW[1]    ; clk        ; -1.769 ; -1.769 ; Rise       ; clk             ;
+;  SW[2]    ; clk        ; -1.992 ; -1.992 ; Rise       ; clk             ;
+;  SW[3]    ; clk        ; -1.701 ; -1.701 ; Rise       ; clk             ;
+;  SW[4]    ; clk        ; -1.849 ; -1.849 ; Rise       ; clk             ;
+;  SW[5]    ; clk        ; -1.688 ; -1.688 ; Rise       ; clk             ;
+;  SW[6]    ; clk        ; -1.743 ; -1.743 ; Rise       ; clk             ;
+;  SW[7]    ; clk        ; -1.791 ; -1.791 ; Rise       ; clk             ;
+;  SW[8]    ; clk        ; -1.641 ; -1.641 ; Rise       ; clk             ;
+;  SW[9]    ; clk        ; -1.777 ; -1.777 ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; HEX0[*]   ; clk        ; 4.119 ; 4.119 ; Rise       ; clk             ;
+;  HEX0[0]  ; clk        ; 4.063 ; 4.063 ; Rise       ; clk             ;
+;  HEX0[1]  ; clk        ; 3.966 ; 3.966 ; Rise       ; clk             ;
+;  HEX0[2]  ; clk        ; 4.011 ; 4.011 ; Rise       ; clk             ;
+;  HEX0[3]  ; clk        ; 4.116 ; 4.116 ; Rise       ; clk             ;
+;  HEX0[4]  ; clk        ; 4.046 ; 4.046 ; Rise       ; clk             ;
+;  HEX0[5]  ; clk        ; 3.992 ; 3.992 ; Rise       ; clk             ;
+;  HEX0[6]  ; clk        ; 4.119 ; 4.119 ; Rise       ; clk             ;
+; HEX1[*]   ; clk        ; 4.300 ; 4.300 ; Rise       ; clk             ;
+;  HEX1[0]  ; clk        ; 4.142 ; 4.142 ; Rise       ; clk             ;
+;  HEX1[1]  ; clk        ; 4.130 ; 4.130 ; Rise       ; clk             ;
+;  HEX1[2]  ; clk        ; 4.185 ; 4.185 ; Rise       ; clk             ;
+;  HEX1[3]  ; clk        ; 4.176 ; 4.176 ; Rise       ; clk             ;
+;  HEX1[4]  ; clk        ; 4.260 ; 4.260 ; Rise       ; clk             ;
+;  HEX1[5]  ; clk        ; 4.300 ; 4.300 ; Rise       ; clk             ;
+;  HEX1[6]  ; clk        ; 4.292 ; 4.292 ; Rise       ; clk             ;
+; HEX2[*]   ; clk        ; 4.352 ; 4.352 ; Rise       ; clk             ;
+;  HEX2[0]  ; clk        ; 4.352 ; 4.352 ; Rise       ; clk             ;
+;  HEX2[1]  ; clk        ; 4.183 ; 4.183 ; Rise       ; clk             ;
+;  HEX2[2]  ; clk        ; 4.278 ; 4.278 ; Rise       ; clk             ;
+;  HEX2[3]  ; clk        ; 4.319 ; 4.319 ; Rise       ; clk             ;
+;  HEX2[4]  ; clk        ; 4.189 ; 4.189 ; Rise       ; clk             ;
+;  HEX2[5]  ; clk        ; 4.198 ; 4.198 ; Rise       ; clk             ;
+;  HEX2[6]  ; clk        ; 4.331 ; 4.331 ; Rise       ; clk             ;
+; HEX3[*]   ; clk        ; 5.350 ; 5.350 ; Rise       ; clk             ;
+;  HEX3[0]  ; clk        ; 5.128 ; 5.128 ; Rise       ; clk             ;
+;  HEX3[1]  ; clk        ; 5.239 ; 5.239 ; Rise       ; clk             ;
+;  HEX3[2]  ; clk        ; 5.347 ; 5.347 ; Rise       ; clk             ;
+;  HEX3[3]  ; clk        ; 5.350 ; 5.350 ; Rise       ; clk             ;
+;  HEX3[4]  ; clk        ; 4.719 ; 4.719 ; Rise       ; clk             ;
+;  HEX3[5]  ; clk        ; 5.120 ; 5.120 ; Rise       ; clk             ;
+;  HEX3[6]  ; clk        ; 4.845 ; 4.845 ; Rise       ; clk             ;
+; LEDG[*]   ; clk        ; 4.671 ; 4.671 ; Rise       ; clk             ;
+;  LEDG[0]  ; clk        ; 4.671 ; 4.671 ; Rise       ; clk             ;
+;  LEDG[1]  ; clk        ; 4.430 ; 4.430 ; Rise       ; clk             ;
+;  LEDG[2]  ; clk        ; 4.092 ; 4.092 ; Rise       ; clk             ;
+;  LEDG[4]  ; clk        ; 4.190 ; 4.190 ; Rise       ; clk             ;
+;  LEDG[5]  ; clk        ; 4.160 ; 4.160 ; Rise       ; clk             ;
+;  LEDG[6]  ; clk        ; 4.197 ; 4.197 ; Rise       ; clk             ;
+;  LEDG[7]  ; clk        ; 4.074 ; 4.074 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; HEX0[*]   ; clk        ; 3.844 ; 3.844 ; Rise       ; clk             ;
+;  HEX0[0]  ; clk        ; 3.939 ; 3.939 ; Rise       ; clk             ;
+;  HEX0[1]  ; clk        ; 3.844 ; 3.844 ; Rise       ; clk             ;
+;  HEX0[2]  ; clk        ; 3.889 ; 3.889 ; Rise       ; clk             ;
+;  HEX0[3]  ; clk        ; 3.981 ; 3.981 ; Rise       ; clk             ;
+;  HEX0[4]  ; clk        ; 3.906 ; 3.906 ; Rise       ; clk             ;
+;  HEX0[5]  ; clk        ; 3.868 ; 3.868 ; Rise       ; clk             ;
+;  HEX0[6]  ; clk        ; 3.992 ; 3.992 ; Rise       ; clk             ;
+; HEX1[*]   ; clk        ; 3.780 ; 3.780 ; Rise       ; clk             ;
+;  HEX1[0]  ; clk        ; 3.809 ; 3.809 ; Rise       ; clk             ;
+;  HEX1[1]  ; clk        ; 3.780 ; 3.780 ; Rise       ; clk             ;
+;  HEX1[2]  ; clk        ; 3.835 ; 3.835 ; Rise       ; clk             ;
+;  HEX1[3]  ; clk        ; 3.839 ; 3.839 ; Rise       ; clk             ;
+;  HEX1[4]  ; clk        ; 3.910 ; 3.910 ; Rise       ; clk             ;
+;  HEX1[5]  ; clk        ; 3.950 ; 3.950 ; Rise       ; clk             ;
+;  HEX1[6]  ; clk        ; 3.954 ; 3.954 ; Rise       ; clk             ;
+; HEX2[*]   ; clk        ; 3.844 ; 3.844 ; Rise       ; clk             ;
+;  HEX2[0]  ; clk        ; 4.013 ; 4.013 ; Rise       ; clk             ;
+;  HEX2[1]  ; clk        ; 3.847 ; 3.847 ; Rise       ; clk             ;
+;  HEX2[2]  ; clk        ; 3.942 ; 3.942 ; Rise       ; clk             ;
+;  HEX2[3]  ; clk        ; 3.978 ; 3.978 ; Rise       ; clk             ;
+;  HEX2[4]  ; clk        ; 3.844 ; 3.844 ; Rise       ; clk             ;
+;  HEX2[5]  ; clk        ; 3.860 ; 3.860 ; Rise       ; clk             ;
+;  HEX2[6]  ; clk        ; 3.989 ; 3.989 ; Rise       ; clk             ;
+; HEX3[*]   ; clk        ; 4.183 ; 4.183 ; Rise       ; clk             ;
+;  HEX3[0]  ; clk        ; 4.428 ; 4.428 ; Rise       ; clk             ;
+;  HEX3[1]  ; clk        ; 4.183 ; 4.183 ; Rise       ; clk             ;
+;  HEX3[2]  ; clk        ; 4.372 ; 4.372 ; Rise       ; clk             ;
+;  HEX3[3]  ; clk        ; 4.277 ; 4.277 ; Rise       ; clk             ;
+;  HEX3[4]  ; clk        ; 4.532 ; 4.532 ; Rise       ; clk             ;
+;  HEX3[5]  ; clk        ; 4.309 ; 4.309 ; Rise       ; clk             ;
+;  HEX3[6]  ; clk        ; 4.314 ; 4.314 ; Rise       ; clk             ;
+; LEDG[*]   ; clk        ; 4.074 ; 4.074 ; Rise       ; clk             ;
+;  LEDG[0]  ; clk        ; 4.550 ; 4.550 ; Rise       ; clk             ;
+;  LEDG[1]  ; clk        ; 4.397 ; 4.397 ; Rise       ; clk             ;
+;  LEDG[2]  ; clk        ; 4.092 ; 4.092 ; Rise       ; clk             ;
+;  LEDG[4]  ; clk        ; 4.190 ; 4.190 ; Rise       ; clk             ;
+;  LEDG[5]  ; clk        ; 4.160 ; 4.160 ; Rise       ; clk             ;
+;  LEDG[6]  ; clk        ; 4.197 ; 4.197 ; Rise       ; clk             ;
+;  LEDG[7]  ; clk        ; 4.074 ; 4.074 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++----------------------------------------------------+
+; Propagation Delay                                  ;
++------------+-------------+-------+----+----+-------+
+; Input Port ; Output Port ; RR    ; RF ; FR ; FF    ;
++------------+-------------+-------+----+----+-------+
+; SW[0]      ; LEDR[0]     ; 4.937 ;    ;    ; 4.937 ;
+; SW[1]      ; LEDR[1]     ; 4.954 ;    ;    ; 4.954 ;
+; SW[2]      ; LEDR[2]     ; 4.967 ;    ;    ; 4.967 ;
+; SW[3]      ; LEDR[3]     ; 4.992 ;    ;    ; 4.992 ;
+; SW[4]      ; LEDR[4]     ; 4.932 ;    ;    ; 4.932 ;
+; SW[5]      ; LEDR[5]     ; 5.066 ;    ;    ; 5.066 ;
+; SW[6]      ; LEDR[6]     ; 5.026 ;    ;    ; 5.026 ;
+; SW[7]      ; LEDR[7]     ; 4.962 ;    ;    ; 4.962 ;
+; SW[8]      ; LEDR[8]     ; 4.566 ;    ;    ; 4.566 ;
+; SW[9]      ; LEDR[9]     ; 5.227 ;    ;    ; 5.227 ;
++------------+-------------+-------+----+----+-------+
+
+
++----------------------------------------------------+
+; Minimum Propagation Delay                          ;
++------------+-------------+-------+----+----+-------+
+; Input Port ; Output Port ; RR    ; RF ; FR ; FF    ;
++------------+-------------+-------+----+----+-------+
+; SW[0]      ; LEDR[0]     ; 4.937 ;    ;    ; 4.937 ;
+; SW[1]      ; LEDR[1]     ; 4.954 ;    ;    ; 4.954 ;
+; SW[2]      ; LEDR[2]     ; 4.967 ;    ;    ; 4.967 ;
+; SW[3]      ; LEDR[3]     ; 4.992 ;    ;    ; 4.992 ;
+; SW[4]      ; LEDR[4]     ; 4.932 ;    ;    ; 4.932 ;
+; SW[5]      ; LEDR[5]     ; 5.066 ;    ;    ; 5.066 ;
+; SW[6]      ; LEDR[6]     ; 5.026 ;    ;    ; 5.026 ;
+; SW[7]      ; LEDR[7]     ; 4.962 ;    ;    ; 4.962 ;
+; SW[8]      ; LEDR[8]     ; 4.566 ;    ;    ; 4.566 ;
+; SW[9]      ; LEDR[9]     ; 5.227 ;    ;    ; 5.227 ;
++------------+-------------+-------+----+----+-------+
+
+
++------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                          ;
++------------------+--------+-------+----------+---------+---------------------+
+; Clock            ; Setup  ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+--------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -1.281 ; 0.215 ; N/A      ; N/A     ; 6.581               ;
+;  clk             ; -1.281 ; 0.215 ; N/A      ; N/A     ; 6.581               ;
+; Design-wide TNS  ; -7.626 ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  clk             ; -7.626 ; 0.000 ; N/A      ; N/A     ; 0.000               ;
++------------------+--------+-------+----------+---------+---------------------+
+
+
++-------------------------------------------------------------------------+
+; Setup Times                                                             ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY[*]    ; clk        ; 3.907  ; 3.907  ; Rise       ; clk             ;
+;  KEY[1]   ; clk        ; 3.907  ; 3.907  ; Rise       ; clk             ;
+; SW[*]     ; clk        ; 11.944 ; 11.944 ; Rise       ; clk             ;
+;  SW[0]    ; clk        ; 10.732 ; 10.732 ; Rise       ; clk             ;
+;  SW[1]    ; clk        ; 11.016 ; 11.016 ; Rise       ; clk             ;
+;  SW[2]    ; clk        ; 11.944 ; 11.944 ; Rise       ; clk             ;
+;  SW[3]    ; clk        ; 10.075 ; 10.075 ; Rise       ; clk             ;
+;  SW[4]    ; clk        ; 9.824  ; 9.824  ; Rise       ; clk             ;
+;  SW[5]    ; clk        ; 8.746  ; 8.746  ; Rise       ; clk             ;
+;  SW[6]    ; clk        ; 7.230  ; 7.230  ; Rise       ; clk             ;
+;  SW[7]    ; clk        ; 6.747  ; 6.747  ; Rise       ; clk             ;
+;  SW[8]    ; clk        ; 7.204  ; 7.204  ; Rise       ; clk             ;
+;  SW[9]    ; clk        ; 9.165  ; 9.165  ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY[*]    ; clk        ; -1.663 ; -1.663 ; Rise       ; clk             ;
+;  KEY[1]   ; clk        ; -1.663 ; -1.663 ; Rise       ; clk             ;
+; SW[*]     ; clk        ; -1.641 ; -1.641 ; Rise       ; clk             ;
+;  SW[0]    ; clk        ; -1.782 ; -1.782 ; Rise       ; clk             ;
+;  SW[1]    ; clk        ; -1.769 ; -1.769 ; Rise       ; clk             ;
+;  SW[2]    ; clk        ; -1.992 ; -1.992 ; Rise       ; clk             ;
+;  SW[3]    ; clk        ; -1.701 ; -1.701 ; Rise       ; clk             ;
+;  SW[4]    ; clk        ; -1.849 ; -1.849 ; Rise       ; clk             ;
+;  SW[5]    ; clk        ; -1.688 ; -1.688 ; Rise       ; clk             ;
+;  SW[6]    ; clk        ; -1.743 ; -1.743 ; Rise       ; clk             ;
+;  SW[7]    ; clk        ; -1.791 ; -1.791 ; Rise       ; clk             ;
+;  SW[8]    ; clk        ; -1.641 ; -1.641 ; Rise       ; clk             ;
+;  SW[9]    ; clk        ; -1.777 ; -1.777 ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; HEX0[*]   ; clk        ; 8.032  ; 8.032  ; Rise       ; clk             ;
+;  HEX0[0]  ; clk        ; 7.885  ; 7.885  ; Rise       ; clk             ;
+;  HEX0[1]  ; clk        ; 7.650  ; 7.650  ; Rise       ; clk             ;
+;  HEX0[2]  ; clk        ; 7.711  ; 7.711  ; Rise       ; clk             ;
+;  HEX0[3]  ; clk        ; 8.011  ; 8.011  ; Rise       ; clk             ;
+;  HEX0[4]  ; clk        ; 7.875  ; 7.875  ; Rise       ; clk             ;
+;  HEX0[5]  ; clk        ; 7.693  ; 7.693  ; Rise       ; clk             ;
+;  HEX0[6]  ; clk        ; 8.032  ; 8.032  ; Rise       ; clk             ;
+; HEX1[*]   ; clk        ; 8.414  ; 8.414  ; Rise       ; clk             ;
+;  HEX1[0]  ; clk        ; 8.045  ; 8.045  ; Rise       ; clk             ;
+;  HEX1[1]  ; clk        ; 8.018  ; 8.018  ; Rise       ; clk             ;
+;  HEX1[2]  ; clk        ; 8.091  ; 8.091  ; Rise       ; clk             ;
+;  HEX1[3]  ; clk        ; 8.081  ; 8.081  ; Rise       ; clk             ;
+;  HEX1[4]  ; clk        ; 8.311  ; 8.311  ; Rise       ; clk             ;
+;  HEX1[5]  ; clk        ; 8.414  ; 8.414  ; Rise       ; clk             ;
+;  HEX1[6]  ; clk        ; 8.408  ; 8.408  ; Rise       ; clk             ;
+; HEX2[*]   ; clk        ; 8.440  ; 8.440  ; Rise       ; clk             ;
+;  HEX2[0]  ; clk        ; 8.440  ; 8.440  ; Rise       ; clk             ;
+;  HEX2[1]  ; clk        ; 8.046  ; 8.046  ; Rise       ; clk             ;
+;  HEX2[2]  ; clk        ; 8.284  ; 8.284  ; Rise       ; clk             ;
+;  HEX2[3]  ; clk        ; 8.407  ; 8.407  ; Rise       ; clk             ;
+;  HEX2[4]  ; clk        ; 8.063  ; 8.063  ; Rise       ; clk             ;
+;  HEX2[5]  ; clk        ; 8.077  ; 8.077  ; Rise       ; clk             ;
+;  HEX2[6]  ; clk        ; 8.406  ; 8.406  ; Rise       ; clk             ;
+; HEX3[*]   ; clk        ; 11.011 ; 11.011 ; Rise       ; clk             ;
+;  HEX3[0]  ; clk        ; 10.412 ; 10.412 ; Rise       ; clk             ;
+;  HEX3[1]  ; clk        ; 10.702 ; 10.702 ; Rise       ; clk             ;
+;  HEX3[2]  ; clk        ; 10.995 ; 10.995 ; Rise       ; clk             ;
+;  HEX3[3]  ; clk        ; 11.011 ; 11.011 ; Rise       ; clk             ;
+;  HEX3[4]  ; clk        ; 9.214  ; 9.214  ; Rise       ; clk             ;
+;  HEX3[5]  ; clk        ; 10.454 ; 10.454 ; Rise       ; clk             ;
+;  HEX3[6]  ; clk        ; 9.638  ; 9.638  ; Rise       ; clk             ;
+; LEDG[*]   ; clk        ; 9.176  ; 9.176  ; Rise       ; clk             ;
+;  LEDG[0]  ; clk        ; 9.176  ; 9.176  ; Rise       ; clk             ;
+;  LEDG[1]  ; clk        ; 8.502  ; 8.502  ; Rise       ; clk             ;
+;  LEDG[2]  ; clk        ; 7.657  ; 7.657  ; Rise       ; clk             ;
+;  LEDG[4]  ; clk        ; 8.067  ; 8.067  ; Rise       ; clk             ;
+;  LEDG[5]  ; clk        ; 8.022  ; 8.022  ; Rise       ; clk             ;
+;  LEDG[6]  ; clk        ; 7.949  ; 7.949  ; Rise       ; clk             ;
+;  LEDG[7]  ; clk        ; 7.702  ; 7.702  ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; HEX0[*]   ; clk        ; 3.844 ; 3.844 ; Rise       ; clk             ;
+;  HEX0[0]  ; clk        ; 3.939 ; 3.939 ; Rise       ; clk             ;
+;  HEX0[1]  ; clk        ; 3.844 ; 3.844 ; Rise       ; clk             ;
+;  HEX0[2]  ; clk        ; 3.889 ; 3.889 ; Rise       ; clk             ;
+;  HEX0[3]  ; clk        ; 3.981 ; 3.981 ; Rise       ; clk             ;
+;  HEX0[4]  ; clk        ; 3.906 ; 3.906 ; Rise       ; clk             ;
+;  HEX0[5]  ; clk        ; 3.868 ; 3.868 ; Rise       ; clk             ;
+;  HEX0[6]  ; clk        ; 3.992 ; 3.992 ; Rise       ; clk             ;
+; HEX1[*]   ; clk        ; 3.780 ; 3.780 ; Rise       ; clk             ;
+;  HEX1[0]  ; clk        ; 3.809 ; 3.809 ; Rise       ; clk             ;
+;  HEX1[1]  ; clk        ; 3.780 ; 3.780 ; Rise       ; clk             ;
+;  HEX1[2]  ; clk        ; 3.835 ; 3.835 ; Rise       ; clk             ;
+;  HEX1[3]  ; clk        ; 3.839 ; 3.839 ; Rise       ; clk             ;
+;  HEX1[4]  ; clk        ; 3.910 ; 3.910 ; Rise       ; clk             ;
+;  HEX1[5]  ; clk        ; 3.950 ; 3.950 ; Rise       ; clk             ;
+;  HEX1[6]  ; clk        ; 3.954 ; 3.954 ; Rise       ; clk             ;
+; HEX2[*]   ; clk        ; 3.844 ; 3.844 ; Rise       ; clk             ;
+;  HEX2[0]  ; clk        ; 4.013 ; 4.013 ; Rise       ; clk             ;
+;  HEX2[1]  ; clk        ; 3.847 ; 3.847 ; Rise       ; clk             ;
+;  HEX2[2]  ; clk        ; 3.942 ; 3.942 ; Rise       ; clk             ;
+;  HEX2[3]  ; clk        ; 3.978 ; 3.978 ; Rise       ; clk             ;
+;  HEX2[4]  ; clk        ; 3.844 ; 3.844 ; Rise       ; clk             ;
+;  HEX2[5]  ; clk        ; 3.860 ; 3.860 ; Rise       ; clk             ;
+;  HEX2[6]  ; clk        ; 3.989 ; 3.989 ; Rise       ; clk             ;
+; HEX3[*]   ; clk        ; 4.183 ; 4.183 ; Rise       ; clk             ;
+;  HEX3[0]  ; clk        ; 4.428 ; 4.428 ; Rise       ; clk             ;
+;  HEX3[1]  ; clk        ; 4.183 ; 4.183 ; Rise       ; clk             ;
+;  HEX3[2]  ; clk        ; 4.372 ; 4.372 ; Rise       ; clk             ;
+;  HEX3[3]  ; clk        ; 4.277 ; 4.277 ; Rise       ; clk             ;
+;  HEX3[4]  ; clk        ; 4.532 ; 4.532 ; Rise       ; clk             ;
+;  HEX3[5]  ; clk        ; 4.309 ; 4.309 ; Rise       ; clk             ;
+;  HEX3[6]  ; clk        ; 4.314 ; 4.314 ; Rise       ; clk             ;
+; LEDG[*]   ; clk        ; 4.074 ; 4.074 ; Rise       ; clk             ;
+;  LEDG[0]  ; clk        ; 4.550 ; 4.550 ; Rise       ; clk             ;
+;  LEDG[1]  ; clk        ; 4.397 ; 4.397 ; Rise       ; clk             ;
+;  LEDG[2]  ; clk        ; 4.092 ; 4.092 ; Rise       ; clk             ;
+;  LEDG[4]  ; clk        ; 4.190 ; 4.190 ; Rise       ; clk             ;
+;  LEDG[5]  ; clk        ; 4.160 ; 4.160 ; Rise       ; clk             ;
+;  LEDG[6]  ; clk        ; 4.197 ; 4.197 ; Rise       ; clk             ;
+;  LEDG[7]  ; clk        ; 4.074 ; 4.074 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++----------------------------------------------------+
+; Progagation Delay                                  ;
++------------+-------------+-------+----+----+-------+
+; Input Port ; Output Port ; RR    ; RF ; FR ; FF    ;
++------------+-------------+-------+----+----+-------+
+; SW[0]      ; LEDR[0]     ; 9.321 ;    ;    ; 9.321 ;
+; SW[1]      ; LEDR[1]     ; 9.487 ;    ;    ; 9.487 ;
+; SW[2]      ; LEDR[2]     ; 9.380 ;    ;    ; 9.380 ;
+; SW[3]      ; LEDR[3]     ; 9.446 ;    ;    ; 9.446 ;
+; SW[4]      ; LEDR[4]     ; 9.339 ;    ;    ; 9.339 ;
+; SW[5]      ; LEDR[5]     ; 9.527 ;    ;    ; 9.527 ;
+; SW[6]      ; LEDR[6]     ; 9.596 ;    ;    ; 9.596 ;
+; SW[7]      ; LEDR[7]     ; 9.391 ;    ;    ; 9.391 ;
+; SW[8]      ; LEDR[8]     ; 8.512 ;    ;    ; 8.512 ;
+; SW[9]      ; LEDR[9]     ; 9.900 ;    ;    ; 9.900 ;
++------------+-------------+-------+----+----+-------+
+
+
++----------------------------------------------------+
+; Minimum Progagation Delay                          ;
++------------+-------------+-------+----+----+-------+
+; Input Port ; Output Port ; RR    ; RF ; FR ; FF    ;
++------------+-------------+-------+----+----+-------+
+; SW[0]      ; LEDR[0]     ; 4.937 ;    ;    ; 4.937 ;
+; SW[1]      ; LEDR[1]     ; 4.954 ;    ;    ; 4.954 ;
+; SW[2]      ; LEDR[2]     ; 4.967 ;    ;    ; 4.967 ;
+; SW[3]      ; LEDR[3]     ; 4.992 ;    ;    ; 4.992 ;
+; SW[4]      ; LEDR[4]     ; 4.932 ;    ;    ; 4.932 ;
+; SW[5]      ; LEDR[5]     ; 5.066 ;    ;    ; 5.066 ;
+; SW[6]      ; LEDR[6]     ; 5.026 ;    ;    ; 5.026 ;
+; SW[7]      ; LEDR[7]     ; 4.962 ;    ;    ; 4.962 ;
+; SW[8]      ; LEDR[8]     ; 4.566 ;    ;    ; 4.566 ;
+; SW[9]      ; LEDR[9]     ; 5.227 ;    ;    ; 5.227 ;
++------------+-------------+-------+----+----+-------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 70122    ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 70122    ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 12    ; 12   ;
+; Unconstrained Input Port Paths  ; 616   ; 616  ;
+; Unconstrained Output Ports      ; 45    ; 45   ;
+; Unconstrained Output Port Paths ; 146   ; 146  ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Mon Dec 21 14:04:49 2026
+Info: Command: quartus_sta softmax_cordic_65 -c softmax_cordic_65
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (332104): Reading SDC File: 'softmax_cordic_65.sdc'
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -1.281
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.281        -7.626 clk 
+Info (332146): Worst-case hold slack is 0.445
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.445         0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 6.581
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     6.581         0.000 clk 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Info (332146): Worst-case setup slack is 9.401
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     9.401         0.000 clk 
+Info (332146): Worst-case hold slack is 0.215
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.215         0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 6.692
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     6.692         0.000 clk 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 2 warnings
+    Info: Peak virtual memory: 498 megabytes
+    Info: Processing ended: Mon Dec 21 14:04:50 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+

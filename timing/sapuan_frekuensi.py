@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
-"""Sapuan frekuensi clock: bandingkan kapan timing GAGAL pada CORDIC dan sistem ResNet utuh.
+"""Sapuan frekuensi clock softmax_cordic (Quartus II 13.0sp1, Cyclone II EP2C20F484C7).
 
-Dua desain dikompilasi dengan metode yang sama (Quartus II 13.0sp1, Cyclone II EP2C20F484C7):
-  - cordic_uart_top : CORDIC + UART   (quartus/cordic_uart_top.qsf)
-  - input_board     : ResNet utuh     (quartus/residual/input_board.qsf: bagian 1-11 + input + tampilan)
-Perlakuan sama dengan revisi cu_<MHz> lama: assignment pin dibuang (pin ditempatkan otomatis),
-constraint hanya create_clock, hasil diukur dari slow model (85 C). LULUS bila setup dan hold slack >= 0.
+Tiap titik: salinan qsf tanpa pin (pin ditempatkan otomatis), constraint hanya create_clock,
+hasil diukur dari slow model 85 C. LULUS bila setup dan hold slack >= 0.
+Titik dikompilasi paralel. Setelah sapuan kasar, celah antara LULUS tertinggi dan GAGAL terendah
+di atasnya diisi per 1 MHz.
 
 Pemakaian (dari folder timing):
-  python3 sapuan_frekuensi.py                  sapuan standar (±5 menit), menulis hasil/ dan README.md
-  python3 sapuan_frekuensi.py input_board 55   satu titik saja (tidak menulis laporan)
-  python3 sapuan_frekuensi.py --laporan       bangun ulang README.md dari hasil/sapuan.csv (tanpa kompilasi)
-Tiap titik punya folder proyek proyek/<desain>_<MHz>/ berisi <desain>_<MHz>.qpf/.qsf/.sdc (disimpan, bisa dibuka
-di Quartus). Tiga laporan Quartus per titik (sta.summary, sta.rpt, fit.summary) disalin ke laporan/<desain>_<MHz>/.
-Hasil build lainnya (db, out, dll.) dihapus setelah angkanya diambil. Hasil akhir: hasil/sapuan.csv dan README.md.
+  python3 sapuan_frekuensi.py            sapuan lengkap, menulis hasil/ dan README.md
+  python3 sapuan_frekuensi.py 75         satu titik saja (tanpa laporan)
+  python3 sapuan_frekuensi.py --laporan  bangun ulang README.md dari hasil/sapuan.csv
 """
 import csv
 import os
@@ -25,46 +21,33 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent
-PROYEK = HERE / "proyek"
-LAPORAN = HERE / "laporan"
-HASIL = HERE / "hasil"
+SRC = HERE.parent / "quartus" / "softmax_cordic"
+PROYEK, LAPORAN, HASIL = HERE / "proyek", HERE / "laporan", HERE / "hasil"
 QUARTUS = "/data/altera_lite/launch_quartus13.sh"
-PARALEL = 4
-
-DESAIN = {
-    "cordic_uart_top": dict(qsf=REPO / "quartus" / "cordic_uart_top.qsf", clk="clk",
-                            judul="CORDIC + UART"),
-    "input_board": dict(qsf=REPO / "quartus" / "residual" / "input_board.qsf", clk="CLOCK_50",
-                        judul="ResNet utuh (bagian 1-11)"),
-}
-# titik awal sapuan (MHz); celah antara LULUS terakhir dan GAGAL pertama diisi per 1 MHz
-TITIK = {
-    "cordic_uart_top": [50, 100, 150, 180, 190, 196, 197, 200],
-    "input_board": [50, 52, 54, 56, 58, 60, 65, 70, 80, 100],
-}
+PARALEL = 8
+DESAIN = "softmax_cordic"
+CLK = "CLOCK_50"
+TITIK = [50, 55, 60, 65, 70, 75, 80, 90, 100, 120]
 
 
-def tulis_proyek(nama, mhz, d):
-    """Proyek per titik: salinan qsf tanpa pin, path sumber relatif terhadap folder proyek."""
-    rev = f"{nama}_{mhz}"
+def tulis_proyek(mhz):
+    rev = f"{DESAIN}_{mhz}"
     w = PROYEK / rev
     w.mkdir(parents=True, exist_ok=True)
-    qdir = d["qsf"].parent
     baris = []
-    for ln in d["qsf"].read_text().splitlines():
+    for ln in (SRC / f"{DESAIN}.qsf").read_text().splitlines():
         s = ln.strip()
         if s.startswith("set_location_assignment") or "SDC_FILE" in s or "PROJECT_OUTPUT_DIRECTORY" in s:
             continue
         m = re.match(r"(set_global_assignment -name VHDL_FILE )(\S+)", s)
         if m:
-            ln = m.group(1) + os.path.relpath((qdir / m.group(2)).resolve(), w).replace(os.sep, "/")
+            ln = m.group(1) + os.path.relpath((SRC / m.group(2)).resolve(), w).replace(os.sep, "/")
         baris.append(ln)
     baris += [f"set_global_assignment -name SDC_FILE {rev}.sdc",
               "set_global_assignment -name PROJECT_OUTPUT_DIRECTORY out"]
     (w / f"{rev}.qsf").write_text("\n".join(baris) + "\n")
     periode = round(1000.0 / mhz, 3)
-    (w / f"{rev}.sdc").write_text(f"create_clock -name clk -period {periode:.3f} [get_ports {d['clk']}]\n")
+    (w / f"{rev}.sdc").write_text(f"create_clock -name clk -period {periode:.3f} [get_ports {CLK}]\n")
     (w / f"{rev}.qpf").write_text(f'PROJECT_REVISION = "{rev}"\n')
     return w, periode, rev
 
@@ -74,14 +57,13 @@ def ambil(ringkas, tipe):
     return float(m.group(1)) if m else None
 
 
-def jalankan(nama, mhz):
-    d = DESAIN[nama]
-    w, periode, rev = tulis_proyek(nama, mhz, d)
+def jalankan(mhz):
+    w, periode, rev = tulis_proyek(mhz)
     r = subprocess.run([QUARTUS, "quartus_sh", "--flow", "compile", rev], cwd=w,
                        capture_output=True, text=True)
     out = w / "out"
     if not (out / f"{rev}.sta.summary").exists():
-        raise RuntimeError(f"compile {nama} {mhz} MHz gagal:\n" + r.stdout[-1500:])
+        raise RuntimeError(f"compile {mhz} MHz gagal:\n" + r.stdout[-1500:])
     ring = (out / f"{rev}.sta.summary").read_text()
     sta = (out / f"{rev}.sta.rpt").read_text()
     fit = (out / f"{rev}.fit.summary").read_text()
@@ -95,34 +77,32 @@ def jalankan(nama, mhz):
                 kol = [c.strip() for c in ln.strip(";").split(";")]
                 dari, ke = kol[1], kol[2]
                 break
-    hasil = dict(desain=nama, mhz=mhz, periode_ns=periode,
-                 setup_slow=ambil(ring, "Type  : Slow Model Setup 'clk'"),
-                 setup_fast=ambil(ring, "Type  : Fast Model Setup 'clk'"),
-                 hold_slow=ambil(ring, "Type  : Slow Model Hold 'clk'"),
-                 fmax_mhz=float(fmax.group(1)) if fmax else None,
-                 le=int(le.group(1).replace(",", "")) if le else None,
-                 dari=dari, ke=ke)
-    hasil["status"] = "LULUS" if hasil["setup_slow"] >= 0 and hasil["hold_slow"] >= 0 else "GAGAL"
-    simpan = LAPORAN / rev                        # simpan tiga laporan Quartus agar bisa dibaca nanti
+    h = dict(mhz=mhz, periode_ns=periode,
+             setup_slow=ambil(ring, "Type  : Slow Model Setup 'clk'"),
+             setup_fast=ambil(ring, "Type  : Fast Model Setup 'clk'"),
+             hold_slow=ambil(ring, "Type  : Slow Model Hold 'clk'"),
+             fmax_mhz=float(fmax.group(1)) if fmax else None,
+             le=int(le.group(1).replace(",", "")) if le else None, dari=dari, ke=ke)
+    h["status"] = "LULUS" if h["setup_slow"] >= 0 and h["hold_slow"] >= 0 else "GAGAL"
+    simpan = LAPORAN / rev
     simpan.mkdir(parents=True, exist_ok=True)
     for ext in ("sta.summary", "sta.rpt", "fit.summary"):
         shutil.copy2(out / f"{rev}.{ext}", simpan / f"{rev}.{ext}")
-    for item in w.iterdir():                      # simpan hanya file proyek, buang hasil build
+    for item in w.iterdir():
         if item.suffix not in (".qpf", ".qsf", ".sdc"):
             shutil.rmtree(item) if item.is_dir() else item.unlink()
-    print(f"  {nama:16s} {mhz:4d} MHz  setup {hasil['setup_slow']:+7.3f}  hold {hasil['hold_slow']:+6.3f}"
-          f"  fmax {hasil['fmax_mhz']}  {hasil['status']}", flush=True)
-    return hasil
+    print(f"  {mhz:4d} MHz  setup {h['setup_slow']:+7.3f}  hold {h['hold_slow']:+6.3f}  "
+          f"fmax {h['fmax_mhz']}  {h['status']}", flush=True)
+    return h
 
 
 def sapu(daftar):
     with ThreadPoolExecutor(PARALEL) as ex:
-        return list(ex.map(lambda a: jalankan(*a), daftar))
+        return list(ex.map(jalankan, daftar))
 
 
-def isi_celah(hasil, nama):
-    """Setelah sapuan kasar: uji per 1 MHz antara LULUS tertinggi dan GAGAL terendah di atasnya."""
-    h = sorted((x for x in hasil if x["desain"] == nama), key=lambda x: x["mhz"])
+def isi_celah(hasil):
+    h = sorted(hasil, key=lambda x: x["mhz"])
     lulus = [x["mhz"] for x in h if x["status"] == "LULUS"]
     if not lulus:
         return []
@@ -131,88 +111,52 @@ def isi_celah(hasil, nama):
     if not gagal:
         return []
     ada = {x["mhz"] for x in h}
-    return [(nama, m) for m in range(lo + 1, min(gagal)) if m not in ada]
+    return [m for m in range(lo + 1, min(gagal)) if m not in ada]
 
 
 def laporan(hasil):
     HASIL.mkdir(exist_ok=True)
-    hasil = sorted(hasil, key=lambda x: (x["desain"], x["mhz"]))
-    kol = ["desain", "mhz", "periode_ns", "setup_slow", "setup_fast", "hold_slow", "fmax_mhz", "le", "status", "dari", "ke"]
+    hasil = sorted(hasil, key=lambda x: x["mhz"])
+    kol = ["mhz", "periode_ns", "setup_slow", "setup_fast", "hold_slow", "fmax_mhz", "le", "status", "dari", "ke"]
     with open(HASIL / "sapuan.csv", "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=kol)
         wr.writeheader()
         for x in hasil:
             wr.writerow({k: x[k] for k in kol})
-
-    def per(nama):
-        return {x["mhz"]: x for x in hasil if x["desain"] == nama}
-
-    c, r = per("cordic_uart_top"), per("input_board")
-    for x in hasil:
-        x["dari"], x["ke"] = x["dari"].replace("|", "\\|"), x["ke"].replace("|", "\\|")
-
-    def maks(p):
-        l = [m for m, x in p.items() if x["status"] == "LULUS"]
-        return max(l) if l else None
-
-    def gagal1(p, lo):
-        g = [m for m, x in p.items() if x["status"] == "GAGAL" and (lo is None or m > lo)]
-        return min(g) if g else None
-
-    cm, rm = maks(c), maks(r)
-    cg, rg = gagal1(c, cm), gagal1(r, rm)
-
-    def sel(p, m, kunci):
-        if m in p:
-            v = p[m][kunci]
-            return f"{v:+.3f}" if isinstance(v, float) else str(v)
-        return "-"
-
-    def st(p, m):
-        return p[m]["status"] if m in p else "-"
-
-    sem = sorted(set(c) | set(r))
-    L = []
-    L.append("# Sapuan frekuensi clock: CORDIC vs ResNet utuh\n")
-    L.append("Dibuat otomatis oleh `sapuan_frekuensi.py` (jangan edit manual). Data mentah: `hasil/sapuan.csv`.\n")
-    L.append("## Ringkasan\n")
-    L.append("| | CORDIC + UART | ResNet utuh (bagian 1-11) |")
-    L.append("|---|---|---|")
-    L.append(f"| Frekuensi tertinggi yang LULUS (hasil sapuan) | **{cm} MHz** | **{rm} MHz** |")
-    L.append(f"| Frekuensi GAGAL pertama | **{cg} MHz** | **{rg} MHz** |")
-    L.append(f"| Fmax laporan Quartus pada 50 MHz | {c[50]['fmax_mhz']} MHz | {r[50]['fmax_mhz']} MHz |")
-    L.append(f"| Logic element | {c[50]['le']:,} | {r[50]['le']:,} |")
-    if rg and cg:
-        L.append(f"| Jalur kritis di titik GAGAL pertama | `{c[cg]['dari']}` → `{c[cg]['ke']}` | `{r[rg]['dari']}` → `{r[rg]['ke']}` |")
-    L.append(f"| Jalur kritis di 50 MHz | `{c[50]['dari']}` → `{c[50]['ke']}` | `{r[50]['dari']}` → `{r[50]['ke']}` |")
-    if cm and rm:
-        L.append(f"\nCORDIC bisa dijalankan sekitar **{cm / rm:.1f}×** lebih cepat daripada sistem ResNet utuh. "
-                 f"Pada clock board 50 MHz keduanya lulus.\n")
-    L.append("## Tabel per frekuensi\n")
-    L.append("Setup/hold = slack slow model 85 C (ns). Negatif = gagal. Tanda `-` = tidak diuji di frekuensi itu.\n")
-    L.append("| MHz | Periode (ns) | CORDIC setup | CORDIC hold | CORDIC | ResNet setup | ResNet hold | ResNet |")
-    L.append("|---:|---:|---:|---:|:--:|---:|---:|:--:|")
-    for m in sem:
-        L.append(f"| {m} | {1000 / m:.3f} | {sel(c, m, 'setup_slow')} | {sel(c, m, 'hold_slow')} | {st(c, m)} | "
-                 f"{sel(r, m, 'setup_slow')} | {sel(r, m, 'hold_slow')} | {st(r, m)} |")
-    L.append("\n## Jalur kritis tiap titik (sistem ResNet)\n")
-    L.append("| MHz | Dari | Ke |")
-    L.append("|---:|---|---|")
-    for m in sorted(r):
-        L.append(f"| {m} | `{r[m]['dari']}` | `{r[m]['ke']}` |")
-    L.append("\n## Cara membaca dan batasan\n")
-    L.append("- Metode sama dengan revisi `cu_<MHz>` lama di `quartus/`: pin tidak di-assign (ditempatkan otomatis), "
-             "constraint hanya `create_clock`, I/O tidak dikonstrain. Yang diukur hanya jalur register ke register.")
-    L.append("- LULUS = setup dan hold slack slow model >= 0. Fitter memakai constraint sebagai target, jadi makin "
-             "ketat targetnya makin keras ia berusaha. Karena itu batas LULUS lebih tinggi daripada Fmax yang dilaporkan di 50 MHz.")
-    L.append("- File proyek tiap titik ada di `proyek/<desain>_<MHz>/` (`.qpf`, `.qsf`, `.sdc`). Buka `.qpf`-nya di Quartus "
-             "atau kompilasi dengan `quartus_sh --flow compile <desain>_<MHz>` dari folder itu. Hasil build tidak disimpan.")
-    L.append("- Laporan asli Quartus tiap titik ada di `laporan/<desain>_<MHz>/`: `.sta.summary` (ringkasan slack), "
-             "`.sta.rpt` (jalur terburuk, Fmax, dll.), `.fit.summary` (resource: LE, register, memori).")
-    L.append("- Hasil Fitter bisa sedikit berbeda bila desain berubah. Jalankan ulang skrip setelah mengubah VHDL.")
-    L.append("- Frekuensi lulus di sini adalah batas analisis timing, bukan jaminan board bekerja pada frekuensi itu "
-             "(clock DE1 tetap 50 MHz; frekuensi lebih tinggi butuh PLL).")
-    (HERE / "README.md").write_text("\n".join(L) + "\n")
+    p = {x["mhz"]: x for x in hasil}
+    lulus = [m for m, x in p.items() if x["status"] == "LULUS"]
+    mx = max(lulus) if lulus else None
+    g = [m for m, x in p.items() if x["status"] == "GAGAL" and (mx is None or m > mx)]
+    g1 = min(g) if g else None
+    esc = lambda s: s.replace("|", "\\|")
+    L = ["# Sapuan frekuensi clock: softmax CORDIC\n",
+         "Dibuat otomatis oleh `sapuan_frekuensi.py` (jangan edit manual). Data mentah: `hasil/sapuan.csv`.\n",
+         "## Ringkasan\n", "| | Nilai |", "|---|---|",
+         f"| Frekuensi tertinggi yang LULUS (hasil sapuan) | **{mx} MHz** |",
+         f"| Frekuensi GAGAL pertama | **{g1} MHz** |",
+         f"| Fmax laporan Quartus pada 50 MHz | {p[50]['fmax_mhz']} MHz |" if 50 in p else "",
+         f"| Logic element (50 MHz) | {p[50]['le']:,} |" if 50 in p else "",
+         f"| Jalur kritis di titik GAGAL pertama | `{esc(p[g1]['dari'])}` → `{esc(p[g1]['ke'])}` |" if g1 else "",
+         "\nClock board DE1 tetap 50 MHz, sehingga desain lulus dengan margin.\n",
+         "## Tabel per frekuensi\n",
+         "Setup/hold = slack slow model 85 C (ns). Negatif = gagal.\n",
+         "| MHz | Periode (ns) | Setup | Hold | Fmax | Status |", "|---:|---:|---:|---:|---:|:--:|"]
+    for m in sorted(p):
+        x = p[m]
+        L.append(f"| {m} | {1000 / m:.3f} | {x['setup_slow']:+.3f} | {x['hold_slow']:+.3f} | {x['fmax_mhz']} | {x['status']} |")
+    L += ["\n## Jalur kritis tiap titik\n", "| MHz | Dari | Ke |", "|---:|---|---|"]
+    for m in sorted(p):
+        L.append(f"| {m} | `{esc(p[m]['dari'])}` | `{esc(p[m]['ke'])}` |")
+    L += ["\n## Cara membaca dan batasan\n",
+          "- Pin tidak di-assign (ditempatkan otomatis), constraint hanya `create_clock`, I/O tidak dikonstrain. "
+          "Yang diukur hanya jalur register ke register.",
+          "- LULUS = setup dan hold slack slow model >= 0. Fitter memakai constraint sebagai target, jadi makin ketat "
+          "targetnya makin keras ia berusaha; batas LULUS bisa lebih tinggi daripada Fmax yang dilaporkan di 50 MHz.",
+          "- File proyek tiap titik ada di `proyek/softmax_cordic_<MHz>/`. Buka `.qpf` di Quartus atau jalankan "
+          "`quartus_sh --flow compile softmax_cordic_<MHz>` dari folder itu.",
+          "- Laporan asli Quartus tiap titik ada di `laporan/softmax_cordic_<MHz>/` (`.sta.summary`, `.sta.rpt`, `.fit.summary`).",
+          "- Ini batas analisis timing, bukan jaminan board bekerja pada frekuensi itu (clock DE1 50 MHz; lebih tinggi butuh PLL)."]
+    (HERE / "README.md").write_text("\n".join(l for l in L if l != "") .replace("\n#", "\n\n#").replace("\n|", "\n|") + "\n")
 
 
 def baca_csv():
@@ -229,18 +173,17 @@ def baca_csv():
 def main():
     if len(sys.argv) == 2 and sys.argv[1] == "--laporan":
         laporan(baca_csv())
-        return
-    if len(sys.argv) == 3:
-        jalankan(sys.argv[1], int(sys.argv[2]))
-        return
-    print("Sapuan kasar:")
-    hasil = sapu([(n, m) for n, ms in TITIK.items() for m in ms])
-    celah = [x for n in DESAIN for x in isi_celah(hasil, n)]
-    if celah:
-        print("Mengisi celah per 1 MHz:")
-        hasil += sapu(celah)
-    laporan(hasil)
-    print("Selesai: hasil/sapuan.csv dan README.md")
+    elif len(sys.argv) == 2:
+        jalankan(int(sys.argv[1]))
+    else:
+        print(f"Sapuan kasar ({PARALEL} paralel):")
+        hasil = sapu(TITIK)
+        celah = isi_celah(hasil)
+        if celah:
+            print("Mengisi celah per 1 MHz:")
+            hasil += sapu(celah)
+        laporan(hasil)
+        print("Selesai: hasil/sapuan.csv dan README.md")
 
 
 if __name__ == "__main__":

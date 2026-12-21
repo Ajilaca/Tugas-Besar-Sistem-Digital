@@ -1,0 +1,22 @@
+set_global_assignment -name TOP_LEVEL_ENTITY softmax_cordic_top
+set_global_assignment -name AUTO_ROM_RECOGNITION OFF
+set_global_assignment -name AUTO_RAM_RECOGNITION OFF
+set_global_assignment -name AUTO_SHIFT_REGISTER_RECOGNITION OFF
+set_global_assignment -name VHDL_FILE ../../../quartus/softmax_cordic/full_adder.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/softmax_cordic/rca_n.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/softmax_cordic/seg7_dec.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/softmax_cordic/smx_pkg.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/softmax_cordic/smx_input.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/softmax_cordic/smx_datapath.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/softmax_cordic/smx_fsm.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/softmax_cordic/smx_display.vhd
+set_global_assignment -name VHDL_FILE ../../../quartus/softmax_cordic/softmax_cordic_top.vhd
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name DEVICE EP2C20F484C7
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+
+set_global_assignment -name LAST_QUARTUS_VERSION "13.0 SP1"
+set_global_assignment -name SDC_FILE softmax_cordic_62.sdc
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY out

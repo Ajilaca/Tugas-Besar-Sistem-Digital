@@ -1,25 +1,13 @@
-# Quartus: hasil generate (bisa dibuat ulang dengan compile)
-quartus/db/
-quartus/incremental_db/
-quartus/out_*/
-quartus/output/
-quartus/output_uart/*
-# tetap simpan file program siap pakai untuk board
-!quartus/output_uart/cordic_uart_top.sof
-*.qws
+# Quartus: hasil build (bisa dibuat ulang dengan compile)
+quartus/softmax_cordic/db/
+quartus/softmax_cordic/incremental_db/
 
-# ModelSim: library kerja dan log (bisa dibuat ulang)
-sim13/work/
-sim13/transcript
-quartus/residual/tb/hasil/
+# ModelSim dan hasil simulasi (bisa dibuat ulang)
+quartus/softmax_cordic/tb/hasil/
 *.wlf
-vsim.wlf
 
 # Python
 __pycache__/
 *.pyc
-training/.venv/
-training/data/
-
 
 .vscode/
