@@ -1,0 +1,17 @@
+# Satu baris = 10 bilangan bertanda (-512..511), urutan sesuai tekanan KEY1. Baris "nama:" opsional.
+nama: sama_semua
+0 0 0 0 0 0 0 0 0 0
+nama: x0_paling_besar
+5 0 0 0 0 0 0 0 0 0
+nama: x0_paling_kecil
+-512 511 511 511 511 511 511 511 511 511
+nama: x0_dominan_ekstrem
+511 -512 -512 -512 -512 -512 -512 -512 -512 -512
+nama: naik_1_sampai_10
+1 2 3 4 5 6 7 8 9 10
+nama: campuran
+3 1 2 -1 0 0 2 3 -5 1
+nama: negatif_sama
+-7 -7 -7 -7 -7 -7 -7 -7 -7 -7
+nama: selisih_saturasi
+0 0 0 0 0 0 0 0 0 16
